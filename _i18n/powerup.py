@@ -121,6 +121,12 @@ TABLE = {
     '"<tr><th>레벨</th><th>별의모래</th><th>사탕</th><th>사탕XL</th><th>여기서 50까지</th></tr>"': (
         '"<tr><th>Level</th><th>Stardust</th><th>Candy</th><th>Candy XL</th><th>From here to 50</th></tr>"',
         '"<tr><th>レベル</th><th>ほしのすな</th><th>アメ</th><th>アメXL</th><th>ここから50まで</th></tr>"'),
+    # 2026-11-27 반응 다듬기(단계 줄·결과 링크·발밑 도구함)
+    'data-fx-step="포켓몬"': ('data-fx-step="Pokémon"', 'data-fx-step="ポケモン"'),
+    'data-fx-step="지금 레벨"': ('data-fx-step="Now"', 'data-fx-step="今のレベル"'),
+    'data-fx-step="목표"': ('data-fx-step="Goal"', 'data-fx-step="目標"'),
+    '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
+    '<a href="../">도구함</a>': ('<a href="/en/">Tools</a>', '<a href="/ja/">ツール</a>'),
 }
 DESC = ('Pokémon GO power-up cost calculator: Stardust, Candy and Candy XL to reach any level, from just the number on the Power Up button. Shadow, Purified and Lucky included.',
         'ポケモンGOの強化コスト計算機。強化ボタンの数字だけで、目標レベルまでのほしのすな・アメ・アメXLがわかります。シャドウ・ライト・キラにも対応。')

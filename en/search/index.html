@@ -27,7 +27,7 @@
 <style>
   :root {
     --ink: #0F0D1C; --surface: #1A1830; --surface-2: #221F3D; --line: #34305A;
-    --text: #F1EEFA; --dim: #A29DBE; --faint: #6C6790;
+    --text: #F1EEFA; --dim: #A29DBE; --faint: #9893B8;
     --green: #6BF2A6; --green-deep: #0E3B27;
     --red: #FF7A87; --red-deep: #3A1A26;
     --gold: #FFD166; --gold-deep: #3A331A;
@@ -42,9 +42,9 @@
   @media (prefers-color-scheme: light) {
     :root {
       --ink: #F6F4FB; --surface: #FFFFFF; --surface-2: #EFECF7; --line: #D9D3EA;
-      --text: #1B1730; --dim: #5C567A; --faint: #918BAE;
-      --green: #0B8A50; --green-deep: #E0F5EA; --red: #D03A4C; --red-deep: #FCE4E7;
-      --gold: #9A6B00; --gold-deep: #FBF0CF; --lilac: #7446C8; --lilac-deep: #EDE4FB; --sky: #1670B8; --sky-deep: #E0EFFA;
+      --text: #1B1730; --dim: #5C567A; --faint: #686283;
+      --green: #08774A; --green-deep: #E0F5EA; --red: #B42C3E; --red-deep: #FCE4E7;
+      --gold: #7F5800; --gold-deep: #FBF0CF; --lilac: #7446C8; --lilac-deep: #EDE4FB; --sky: #145F9C; --sky-deep: #E0EFFA;
       --on-green: #FFFFFF; --on-gold: #FFFFFF; --red-line: #F1B5BD; --gold-line: #E6CF8A; --green-line: #A9DFC2; --game-line: #D9D3EA;
       color-scheme: light;
     }
@@ -63,13 +63,13 @@
   header + section { margin-top: -26px; }
   .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
   .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .brand .home { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
   .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
   .brand .home:hover { border-color: currentColor; }
   .brand .here { color: var(--faint); }
   .brand b { color: var(--gold); }
   .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
-  .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
   .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
   .about { display: grid; gap: 10px; }
@@ -79,7 +79,7 @@
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
-  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
 
   .btn { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; background: var(--green); color: var(--on-green); white-space: nowrap; }
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
@@ -88,7 +88,7 @@
   .checker { display: grid; gap: 14px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
   .checker textarea { width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-weight: 700; font-size: 16px; line-height: 1.45; }
   .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--dim); }
-  .samples button { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 13px; color: var(--dim); }
+  .samples button { min-height: 40px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--dim); }
   .verdict { display: grid; gap: 10px; }
   .issue { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; font-size: 14px; }
   .issue.bad { background: var(--red-deep); border: 1px solid var(--red-line); }
@@ -100,13 +100,13 @@
   .reading h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
   .rows { display: grid; gap: 6px; }
   .row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; }
-  .tag { justify-self: start; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .tag { justify-self: start; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
   .tag.show { background: var(--green-deep); color: var(--green); }
   .tag.hide { background: var(--red-deep); color: var(--red); }
   .tag.unk { background: var(--surface-2); color: var(--faint); }
-  .row .what { font-size: 15px; }
+  .row .what { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
   .row .what .or { color: var(--dim); font-size: 13px; margin: 0 4px; }
-  .row .what code { font-size: 12px; color: var(--faint); margin-left: 6px; }
+  .row .what code { font-size: 12.5px; color: var(--faint); margin-left: 6px; }
   .fixed { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--green-deep); }
   .fixed code { color: var(--green); font-size: 14px; word-break: break-all; line-height: 1.45; }
 
@@ -120,7 +120,7 @@
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-  .tabs button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--dim); }
+  .tabs button { min-height: 40px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--dim); }
   .tabs button[aria-selected="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
   .recipe { display: grid; gap: 10px; }
   .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
@@ -130,10 +130,10 @@
   .step .why { font-size: 14px; color: var(--dim); }
   .step .q { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--green-deep); }
   .step .q code { color: var(--green); font-size: 14px; word-break: break-all; }
-  .step .fav { font-size: 12px; color: var(--faint); }
+  .step .fav { font-size: 12.5px; color: var(--faint); }
   .step .fav b { color: var(--dim); }
   .typepick { display: flex; flex-wrap: wrap; gap: 6px; }
-  .typepick select { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+  .typepick select { min-height: 40px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
 
 
   .builder { display: grid; gap: 22px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
@@ -143,8 +143,8 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { position: relative; }
   .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-  .chip label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--dim); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
-  .chip label code { font-size: 12px; opacity: .8; }
+  .chip label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--dim); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .chip label code { font-size: 12.5px; opacity: .8; }
   .chip input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
   .show .chip input:checked + label { background: var(--green-deep); border-color: var(--green); color: var(--green); }
   .hide .chip input:checked + label { background: var(--red-deep); border-color: var(--red); color: var(--red); }
@@ -162,25 +162,25 @@
   .appraisal { display: grid; gap: 16px; padding: 18px; border-radius: 18px; background: #F4F1EC; color: #3A3A48; border: 1px solid var(--game-line); }
   .appraisal .ahead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .appraisal .ahead b { font-family: var(--display); font-weight: 800; font-size: 15px; }
-  .appraisal .ahead span { font-size: 12px; color: #7A7788; }
+  .appraisal .ahead span { font-size: 12.5px; color: #66636F; }
   .stat { display: grid; gap: 6px; }
   .stat .lab { font-size: 13px; font-weight: 700; color: #5A5868; display: flex; justify-content: space-between; }
-  .stat .lab em { font-style: normal; font-family: var(--mono); color: #2F7D55; }
-  .segs { display: grid; grid-template-columns: 0.6fr 1fr 1fr 0.8fr 0.6fr; gap: 4px; margin-bottom: 18px; }
-  .seg { height: 34px; border: 0; border-radius: 4px; background: #D9D5CE; position: relative; font-size: 11px; font-weight: 700; color: #8A8698; padding: 0; }
+  .stat .lab em { font-style: normal; font-family: var(--mono); color: #276B48; }
+  .segs { display: grid; grid-template-columns: 0.6fr 1fr 1fr 0.8fr 0.6fr; gap: 4px; margin-bottom: 22px; }
+  .seg { height: 40px; border: 0; border-radius: 4px; background: #D9D5CE; position: relative; font-size: 12.5px; font-weight: 700; color: #57545F; padding: 0; }
   .seg.on { background: var(--bar); color: #3A1D00; }
-  .seg.on.full { background: var(--bar-full); color: #fff; }
-  .seg small { position: absolute; left: 0; right: 0; bottom: -18px; font-size: 11px; color: #8A8698; font-weight: 600; }
-  .appraisal .note { font-size: 12px; color: #7A7788; margin: 10px 0 0; }
+  .seg.on.full { background: var(--bar-full); color: #2B0A0C; }
+  .seg small { position: absolute; left: 0; right: 0; bottom: -21px; font-size: 12.5px; color: #66636F; font-weight: 600; white-space: nowrap; }
+  .appraisal .note { font-size: 12.5px; color: #66636F; margin: 10px 0 0; }
   .appraisal .fixed { background: #E3F5EA; }
   .appraisal .fixed code { color: #1D6B45; }
   .presets { display: flex; flex-wrap: wrap; gap: 6px; }
-  .presets button { border: 1px solid #CFCAC2; background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 700; color: #4A4858; }
+  .presets button { min-height: 40px; border: 1px solid #CFCAC2; background: #fff; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 700; color: #4A4858; }
 
   .event { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
   .event .when { font-family: var(--display); font-weight: 800; font-size: 18px; }
   .event .when span { color: var(--gold); }
-  .pending { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--gold-deep); color: var(--gold); }
+  .pending { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--gold-deep); color: var(--gold); }
 
   .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .rule { text-align: center; padding: 10px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
@@ -190,9 +190,32 @@
   footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--gold); }
+  footer a { display: inline-block; padding-block: 10.5px; }
 
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; z-index: 6; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 14px; transition: opacity .2s, transform .2s; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .boxprev { display: grid; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .boxprev h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .bgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .bcell { position: relative; display: grid; justify-items: center; gap: 0; padding: 4px 2px 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); transition: opacity .25s, transform .3s cubic-bezier(.16,1,.3,1), filter .25s; }
+  .bcell.lucky { background: radial-gradient(circle at 50% 50%, var(--gold-deep) 0 45%, var(--surface-2) 75%); border-color: var(--gold-line); }
+  .bcell img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .bcell.shadow img { filter: drop-shadow(0 0 4px var(--lilac)); }
+  .bcell.pure img { filter: drop-shadow(0 0 4px var(--sky)); }
+  .bcell .cp, .bcell .km { font-family: var(--mono); font-weight: 700; font-size: 12.5px; line-height: 1.3; white-space: nowrap; }
+  .bcell .cp { color: var(--text); }
+  .bcell .km { color: var(--dim); }
+  .bcell .sh { position: absolute; top: 22px; left: 4px; width: 14px; height: 14px; }
+  .bcell .sh path { fill: var(--gold); }
+  .bcell.off { opacity: .25; transform: scale(.9); filter: grayscale(1); }
+  .bsum { margin: 0; font-size: 14px; color: var(--dim); }
+  .bsum b { color: var(--text); font-family: var(--display); font-weight: 800; }
+  .bskip { margin: 0; font-size: 13px; color: var(--dim); }
+  .bskip code { color: var(--text); font-size: 12.5px; }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow .btn { min-height: 40px; }
+  @media (max-width: 520px) { .bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
   @media (max-width: 440px) {
     .rules { grid-template-columns: repeat(2, 1fr); }
@@ -215,7 +238,7 @@
     <h2 id="chk-h" class="vh">Is my search string right?</h2>
     <div class="checker">
       <label for="q" class="sr" style="font-size:13px;color:var(--dim)">Search string</label>
-      <textarea id="q" spellcheck="false" autocomplete="off"></textarea>
+      <textarea id="q" spellcheck="false" autocomplete="off" data-fx-state></textarea>
       <div class="samples">Examples:<span id="samples"></span></div>
       <div class="issue warn"><b>Keywords from the game's English text — not yet tested on a phone</b><div>The symbol rules (&amp; , ! -) were tested in the Korean version. The English words come from the game's own text but haven't been typed into the English game yet.</div></div>
       <div class="verdict" id="verdict" aria-live="polite"></div>
@@ -223,6 +246,13 @@
         <h3>How it reads</h3>
         <div class="rows" id="rows"></div>
       </div>
+      <div class="boxprev">
+        <h3>If your storage looked like this</h3>
+        <div class="bgrid" id="bgrid"></div>
+        <p class="bsum" id="bsum" data-fx-roll="fast" aria-live="polite"></p>
+        <p class="bskip" id="bskip" hidden></p>
+      </div>
+      <div class="sharerow"><button class="btn ghost" type="button" data-fx-share=".checker">Copy link to this result</button></div>
     </div>
   </section>
 
@@ -276,7 +306,7 @@
         <legend>Distance from where caught<span>dash after the number = or more</span></legend>
         <div class="chips" id="dist"></div>
       </fieldset>
-      <div class="fixed"><code id="bq"></code><button class="btn" type="button" id="bcopy">Copy</button></div>
+      <div class="fixed"><code id="bq"></code><button class="btn" type="button" id="bcopy" data-fx-copy>Copy</button></div>
       <div class="reset-row"><button class="btn ghost" type="button" id="breset">↺ Reset</button></div>
       <p class="hint">Pokémon caught in remote raids are measured from the raid Gym. For distance searches, also exclude <b>legendary</b> to make it easier.</p>
     </div>
@@ -289,16 +319,16 @@
     <p class="sub">Tap the bars like the in-game appraisal. You get a search string that shows only Pokémon in the ranges you tapped.</p>
     <div class="appraisal">
       <div class="ahead"><b>IV ranges</b><span>0 · 1~5 · 6~10 · 11~14 · 15</span></div>
-      <div class="stat" data-stat="atk"><div class="lab">Attack <em></em></div><div class="segs"></div></div>
-      <div class="stat" data-stat="def"><div class="lab">Defense <em></em></div><div class="segs"></div></div>
-      <div class="stat" data-stat="hp"><div class="lab">HP <em></em></div><div class="segs"></div></div>
+      <div class="stat" data-stat="atk"><div class="lab">Attack <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="def"><div class="lab">Defense <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="hp"><div class="lab">HP <em></em></div><div class="segs" data-fx-noseg></div></div>
       <div class="presets">
         <button type="button" data-p="0-1,4,4">PvP strict</button>
         <button type="button" data-p="0-1,3-4,3-4">PvP wide</button>
         <button type="button" data-p="4,4,4">100% IV</button>
         <button type="button" data-p="0,0,0">0% IV</button>
       </div>
-      <div class="fixed"><code id="apq"></code><button class="btn" type="button" id="apcopy">Copy</button></div>
+      <div class="fixed"><code id="apq"></code><button class="btn" type="button" id="apcopy" data-fx-copy>Copy</button></div>
       <p class="note" style="margin:0">The lower the Attack, the higher the level you can reach under a CP cap. For Great League, add cp-1500&amp; in front of the result.</p>
     </div>
   </section>
@@ -322,7 +352,7 @@
 
   <footer>
     <div class="who">Pokémon GO <b>Shiny Collector</b></div>
-    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="/en/">Tools</a></div>
     <div>Rules checked in the Korean version (Sep 19, 2026); English keywords from the game's text, not yet tested on a phone. Combining rules: Pokémon GO Wiki · trade Candy: Bulbapedia, Pokétory · guaranteed lucky: Pokétory, pogoalley. Search keywords may change with game updates.</div>
   </footer>
 </div>
@@ -533,6 +563,83 @@
   });
   renderAppraisal();
 </script>
+
+<script>
+  (function () {
+    const PK = {"shiny": "shiny", "legend": "legendary", "myth": "mythical", "shadow": "shadow", "purified": "purified", "lucky": "lucky", "distance": "distance", "year": "year"};
+    const MSG = { left: "<b>{n}</b> of {all} left", skip: "Left out of this preview: {w}" };
+    const BOX = [
+      {n:150,k:"Mewtwo",t:[10],leg:1,st:3,cp:4178,km:3400,y:2023},
+      {n:144,k:"Articuno",t:[5,9],leg:1,s:1,st:2,cp:1990,km:60,y:2019},
+      {n:25,k:"Pikachu",t:[4],s:1,lu:1,st:4,cp:980,km:12,y:2017},
+      {n:6,k:"Charizard",t:[1,9],sh:1,st:1,cp:2210,km:900,y:2021},
+      {n:133,k:"Eevee",t:[0],st:0,cp:610,km:4,y:2024},
+      {n:1,k:"Bulbasaur",t:[3,7],s:1,st:3,cp:640,km:5200,y:2016},
+      {n:151,k:"Mew",t:[10],myth:1,st:2,cp:1820,km:0,y:2018},
+      {n:94,k:"Gengar",t:[13,7],pur:1,st:3,cp:2650,km:30,y:2020},
+      {n:448,k:"Lucario",t:[6,16],st:2,cp:2400,km:150,y:2022},
+      {n:249,k:"Lugia",t:[10,9],leg:1,sh:1,st:1,cp:2900,km:8,y:2025},
+      {n:7,k:"Squirtle",t:[2],lu:1,st:2,cp:520,km:300,y:2019},
+      {n:197,k:"Umbreon",t:[15],s:1,st:4,cp:2140,km:2,y:2026},
+    ];
+    const el = (id) => document.getElementById(id);
+    const grid = el("bgrid"); if (!grid || typeof analyze !== "function") return;
+    const h = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const low = (x) => String(x).toLowerCase();
+    const fillM = (m, o) => m.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+    const TY = (typeof TYPES !== "undefined" ? TYPES : []).map(low);
+    const kre = (k) => new RegExp("^" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s?(\\d*)(-?)(\\d*)$", "i");
+    const RD = kre(PK.distance), RY = kre(PK.year), RC = /^cp(\d*)(-?)(\d*)$/i;
+    const SPARK = '<svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>';
+    function inR(v, a, dash, b) {
+      if (a && b) return v >= +a && v <= +b;
+      if (a && dash) return v >= +a;
+      if (b) return v <= +b;
+      return null;
+    }
+    function judge(c, s) {
+      const w = low(s); let m;
+      if (w === low(PK.shiny)) return !!c.s;
+      if (w === low(PK.legend)) return !!c.leg;
+      if (w === low(PK.myth)) return !!c.myth;
+      if (w === low(PK.shadow)) return !!c.sh;
+      if (w === low(PK.purified)) return !!c.pur;
+      if (w === low(PK.lucky)) return !!c.lu;
+      if ((m = w.match(/^([0-4])\*$/))) return c.st === +m[1];
+      if ((m = w.match(RC)) && (m[1] || m[3])) return m[1] && !m[2] && !m[3] ? c.cp === +m[1] : inR(c.cp, m[1], m[2], m[3]);
+      if ((m = s.match(RD)) && (m[1] || m[3])) return m[1] && !m[2] ? c.km <= +m[1] : inR(c.km, m[1], m[2], m[3]);
+      if ((m = s.match(RY)) && (m[1] || m[3])) return m[1] && !m[2] ? c.y === +m[1] : inR(c.y, m[1], m[2], m[3]);
+      if (/^\d+$/.test(w)) return c.n === +w;
+      const ti = TY.indexOf(w); if (ti >= 0) return c.t.includes(ti);
+      return null;
+    }
+    function test(c, t) {
+      if (t.note === "typo") return false;
+      if (t.known === false) return low(c.k).startsWith(low(t.core));
+      return judge(c, t.core);
+    }
+    grid.innerHTML = BOX.map((c) => `<div class="bcell${c.lu ? " lucky" : ""}${c.sh ? " shadow" : ""}${c.pur ? " pure" : ""}" title="CP ${c.cp} · ${c.km}km · ${c.y} · ${c.st}*">`
+      + `<span class="cp">CP ${c.cp}</span><img src="/trade/mon/${c.n}${c.s ? ".s" : ""}.webp" alt="${h(c.k)}" loading="lazy" width="96" height="96">${c.s ? SPARK : ""}<span class="km">${c.km}km</span></div>`).join("");
+    const cells = [...grid.children];
+    function run() {
+      const r = analyze(el("q").value), skip = [];
+      const groups = r.groups.map((g) => g.filter((t) => { const ok = test(BOX[0], t) !== null; if (!ok && !skip.includes(t.raw)) skip.push(t.raw); return ok; })).filter((g) => g.length);
+      let n = 0;
+      BOX.forEach((c, i) => {
+        const keep = groups.every((g) => g.some((t) => { const v = !!test(c, t); return t.neg ? !v : v; }));
+        cells[i].classList.toggle("off", !keep); n += keep ? 1 : 0;
+      });
+      el("bsum").innerHTML = fillM(MSG.left, { all: BOX.length, n });
+      const sk = el("bskip"); sk.hidden = !skip.length;
+      sk.innerHTML = skip.length ? fillM(MSG.skip, { w: skip.map((x) => `<code>${h(x)}</code>`).join(" ") }) : "";
+    }
+    function markCopy() { document.querySelectorAll("[data-copy]:not([data-fx-copy])").forEach((b) => b.setAttribute("data-fx-copy", "")); }
+    new MutationObserver(run).observe(el("rows"), { childList: true });
+    new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
+    run(); markCopy();
+  })();
+</script>
+<script src="/fx/fx.js" defer></script>
 
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

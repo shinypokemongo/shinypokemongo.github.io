@@ -125,6 +125,11 @@ TABLE = {  # 한국어: (영어, 일본어). 긴 것부터 치환하므로 순�
     '`${zeros.join(" · ")}: 상점에서 단품으로 안 팔아서 0코인으로 계산했어요(덤).`': (
         '`${zeros.join(" · ")}: not sold alone in the shop, so counted as 0 coins (freebie).`',
         '`${zeros.join(" · ")}：ショップで単品販売されていないので0コイン（おまけ）で計算しました。`'),
+    # 2026-11-27 반응 다듬기(단계 줄·결과 링크·발밑 도구함)
+    'data-fx-step="박스 가격"': ('data-fx-step="Price"', 'data-fx-step="価格"'),
+    'data-fx-step="구성"': ('data-fx-step="Contents"', 'data-fx-step="中身"'),
+    '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
+    '<a href="../">도구함</a>': ('<a href="/en/">Tools</a>', '<a href="/ja/">ツール</a>'),
 }
 DESC = ('Pokémon GO shop box calculator: the real discount against bundles, the cost of one raid, and all-time lows for each item.',
              'ポケモンGOのショップボックス計算機。まとめ買いと比べた本当の割引率、レイド1回あたりの値段、アイテムごとの過去最安がわかります。')

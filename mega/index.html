@@ -23,7 +23,7 @@
   /* 메가 배틀리그 CP = 메가진화한 포켓몬을 리그에 넣으면 CP가 얼마로 조정되나. 도구함 밤하늘 남색 집안, 이 도구의 색은 메가 스톤 보라 */
   :root {
     --ink: #100C1F; --surface: #191433; --surface-2: #221C45; --line: #382F66;
-    --text: #F3EFFC; --dim: #A79FC8; --faint: #6F6894;
+    --text: #F3EFFC; --dim: #A79FC8; --faint: #948DB8;
     --pick: #B49CFF; --pick-deep: #2A1E4F; --pick-line: #5B4697; --on-pick: #150A33;
     --great: #5CC8FF; --ultra: #FFD166; --master: #FF8A7A; --good: #6BF2A6; --warn: #FFB86B;
     --track: rgba(255,255,255,.07);
@@ -35,18 +35,18 @@
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
       --ink: #F7F4FC; --surface: #FFFFFF; --surface-2: #F0EAF9; --line: #DCD2EE;
-      --text: #1D1533; --dim: #5E547C; --faint: #968DB0;
+      --text: #1D1533; --dim: #5E547C; --faint: #675E8C;
       --pick: #6A46D6; --pick-deep: #EEE7FF; --pick-line: #C9B8F5; --on-pick: #FFFFFF;
-      --great: #1279B8; --ultra: #B8860B; --master: #D23B2A; --good: #1FA866; --warn: #C7711B;
+      --great: #0F6699; --ultra: #8A6200; --master: #B02E20; --good: #157A49; --warn: #9A5510;
       --track: rgba(80,40,120,.08);
       color-scheme: light;
     }
   }
   :root[data-theme="light"] {
     --ink: #F7F4FC; --surface: #FFFFFF; --surface-2: #F0EAF9; --line: #DCD2EE;
-    --text: #1D1533; --dim: #5E547C; --faint: #968DB0;
+    --text: #1D1533; --dim: #5E547C; --faint: #675E8C;
     --pick: #6A46D6; --pick-deep: #EEE7FF; --pick-line: #C9B8F5; --on-pick: #FFFFFF;
-    --great: #1279B8; --ultra: #B8860B; --master: #D23B2A; --good: #1FA866; --warn: #C7711B;
+    --great: #0F6699; --ultra: #8A6200; --master: #B02E20; --good: #157A49; --warn: #9A5510;
     --track: rgba(80,40,120,.08);
     color-scheme: light;
   }
@@ -59,7 +59,7 @@
 
   header { display: grid; gap: 2px; }
   .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
-  .brand .home { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; }
   .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
   .brand b { color: var(--pick); }
   .brand .here { color: var(--faint); }
@@ -67,7 +67,6 @@
   .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
   .lang a[aria-current] { color: var(--text); border-color: var(--pick); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(22px, 6vw, 28px); line-height: 1.2; letter-spacing: -.03em; }
-  h1 small { display: block; font-size: 14px; font-weight: 600; color: var(--dim); letter-spacing: 0; margin-top: 4px; }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
 
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 22px; }
@@ -80,14 +79,28 @@
   .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 320px; overflow: auto; padding: 5px; }
   .mon { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; text-align: center; font-size: 13px; line-height: 1.3; }
   .mon img { width: 56px; height: 56px; image-rendering: auto; }
-  .mon small { color: var(--faint); font-size: 11px; }
+  .mon small { color: var(--faint); font-size: 12.5px; }
   .mon { position: relative; }
   /* 2026-11-05 사용자: 누른 포켓몬은 테두리에 색이 들어오게 — 1px 테두리만으론 안 보였음 */
-  .mon[aria-pressed="true"] { border-color: var(--pick); background: var(--pick-deep); box-shadow: 0 0 0 3px var(--pick), 0 4px 14px rgba(106, 70, 214, .35); }
+  .mon[aria-pressed="true"] { border-color: var(--pick); background: var(--pick-deep); box-shadow: inset 0 0 0 2px var(--pick); }
   .mon[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--pick); color: var(--on-pick); font-size: 12px; font-weight: 700; line-height: 20px; text-align: center; }
   .mon:hover { border-color: var(--pick-line); }
   .picked { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: var(--pick-deep); border: 1px solid var(--pick); font-size: 14px; }
   .picked b { font-weight: 700; }
+  .recent { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; align-items: center; }
+  .recent[hidden] { display: none; }
+  .recent .rlab { flex: none; font-size: 13px; color: var(--dim); margin-right: 2px; }
+  .recent button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; cursor: pointer; }
+  .recent button img { width: 32px; height: 32px; }
+  .recent button:hover { border-color: var(--pick-line); }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow[hidden] { display: none; }
+  .sharerow button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .sharerow button:hover { border-color: var(--pick-line); }
+  .lede { margin: 0; }
+  #lvRow { grid-template-columns: 1fr; }
+  .cprow[hidden] { display: none; }
+  .card .fx-steps .d { font-size: 12.5px; }
   .none { grid-column: 1 / -1; color: var(--faint); font-size: 14px; padding: 12px 4px; }
 
   .ivs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -120,15 +133,15 @@
   .leagues { display: grid; }
   .lg { display: grid; grid-template-columns: 92px 1fr auto; gap: 10px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--line); }
   .lg .name { font-family: var(--display); font-weight: 800; font-size: 14px; }
-  .lg .name small { display: block; font-weight: 600; font-size: 11px; color: var(--faint); font-family: var(--mono); }
+  .lg .name small { display: block; font-weight: 600; font-size: 12.5px; color: var(--faint); font-family: var(--mono); }
   .lg.great .name { color: var(--great); } .lg.ultra .name { color: var(--ultra); } .lg.master .name { color: var(--master); }
   .lg .cp { font-family: var(--mono); font-size: 26px; font-weight: 700; text-align: right; line-height: 1.1; }
-  .lg .cp small { display: block; font-size: 12px; color: var(--dim); font-weight: 600; }
+  .lg .cp small { display: block; font-size: 12.5px; color: var(--dim); font-weight: 600; }
   .lg .how { font-size: 13px; color: var(--dim); display: grid; gap: 2px; }
   .lg .how b { color: var(--text); font-weight: 600; }
   .lg .down { color: var(--warn); font-weight: 700; }
   .lg .same { color: var(--good); font-weight: 700; }
-  .lg .rank { font-size: 12px; color: var(--faint); }
+  .lg .rank { font-size: 12.5px; color: var(--faint); }
   .lg .rank b { color: var(--dim); font-weight: 600; font-family: var(--mono); }
   @media (max-width: 420px) { .lg { grid-template-columns: 76px 1fr auto; gap: 8px; padding-inline: 10px; } .lg .cp { font-size: 22px; } }
 
@@ -138,10 +151,11 @@
   .about ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   .about b { color: var(--text); }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; }
+  .links a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; }
   .links a:hover { border-color: var(--pick-line); }
-  footer { font-size: 12px; color: var(--faint); line-height: 1.7; }
-  footer a { color: var(--dim); }
+  footer { font-size: 12.5px; color: var(--faint); line-height: 1.7; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  footer a { color: var(--dim); display: inline-block; padding-block: 10px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -150,23 +164,25 @@
 <div class="wrap">
   <header>
     <div class="brand"><a class="home" href="https://shinypokemongo.github.io/">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">메가 배틀리그 CP</span></div>
-    <h1>메가진화하면 배틀리그 CP가 얼마가 될까<small>메가 포켓몬은 리그 상한에 맞게 레벨이 저절로 내려가요. 개체값·지금 CP를 넣으면 슈퍼·하이퍼·마스터리그에서 보일 CP를 계산해요.</small></h1>
+    <h1>메가 배틀리그 CP 계산기</h1>
   </header>
 
-  <section class="card">
-    <div class="step">
+  <section class="card" id="calc" data-fx-steps>
+    <input type="hidden" id="monDex" data-fx-state>
+    <div class="step" data-fx-step="포켓몬">
       <div class="q"><i>1</i> 포켓몬</div>
       <input class="search" id="q" type="search" placeholder="이름으로 찾기 (예: 칼라마네로)" autocomplete="off" aria-label="포켓몬 이름 검색">
-      <div class="list" id="list" role="listbox" aria-label="메가진화할 수 있는 포켓몬"></div>
+      <div class="recent" id="recent" hidden></div>
+      <div class="list" id="list" role="listbox" aria-label="메가진화할 수 있는 포켓몬" data-fx-pick></div>
       <div class="picked" id="picked" hidden></div>
     </div>
 
-    <div class="step">
+    <div class="step" data-fx-step="개체값">
       <div class="q"><i>2</i> 개체값 <span class="hint">공격 / 방어 / 체력, 0~15</span></div>
-      <div class="ivs">
-        <label class="iv"><span>공격</span><input id="iva" type="number" min="0" max="15" step="1" value="15" inputmode="numeric"></label>
-        <label class="iv"><span>방어</span><input id="ivd" type="number" min="0" max="15" step="1" value="15" inputmode="numeric"></label>
-        <label class="iv"><span>체력</span><input id="ivs" type="number" min="0" max="15" step="1" value="15" inputmode="numeric"></label>
+      <div class="ivs" data-fx-advance>
+        <label class="iv"><span>공격</span><input id="iva" type="number" min="0" max="15" step="1" value="15" inputmode="numeric" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></label>
+        <label class="iv"><span>방어</span><input id="ivd" type="number" min="0" max="15" step="1" value="15" inputmode="numeric" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></label>
+        <label class="iv"><span>체력</span><input id="ivs" type="number" min="0" max="15" step="1" value="15" inputmode="numeric" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></label>
       </div>
       <div class="quick">
         <button type="button" data-iv="15,15,15">100%</button>
@@ -175,27 +191,30 @@
       </div>
     </div>
 
-    <div class="step">
+    <div class="step" data-fx-step="지금 CP">
       <div class="q"><i>3</i> 지금 CP <span class="hint">또는 레벨</span></div>
       <div class="seg" role="group" aria-label="입력 방식">
-        <button type="button" id="modeCp" aria-pressed="true">일반 모습 CP</button>
-        <button type="button" id="modeMega" aria-pressed="false">메가진화한 모습 CP</button>
-        <button type="button" id="modeLv" aria-pressed="false">레벨로</button>
+        <button type="button" id="modeCp" aria-pressed="true" data-fx-state>일반 모습 CP</button>
+        <button type="button" id="modeMega" aria-pressed="false" data-fx-state>메가진화한 모습 CP</button>
+        <button type="button" id="modeLv" aria-pressed="false" data-fx-state>레벨로</button>
       </div>
       <div class="cprow" id="cpRow">
-        <input id="cp" type="number" min="10" max="9999" step="1" placeholder="예: 1496" inputmode="numeric" aria-label="지금 CP">
+        <input id="cp" type="number" min="10" max="9999" step="1" placeholder="예: 1496" inputmode="numeric" aria-label="지금 CP" data-fx-state>
       </div>
       <div class="cprow" id="lvRow" hidden>
-        <select id="lv" aria-label="레벨"></select>
+        <select id="lv" aria-label="레벨" data-fx-arc data-fx-state></select>
       </div>
       <div class="levelpick" id="levels"></div>
       <div class="err" id="err" role="alert"></div>
     </div>
   </section>
 
-  <section class="result" id="result" aria-live="polite"></section>
+  <section class="result" id="result" aria-live="polite" data-fx-roll></section>
+  <div class="sharerow" id="sharerow" hidden><button type="button" data-fx-share="#calc">이 결과 링크 복사</button></div>
 
   <section class="about">
+    <h2>메가진화하면 배틀리그 CP가 얼마가 될까</h2>
+    <p class="lede">메가 포켓몬은 리그 상한에 맞게 레벨이 저절로 내려가요. 개체값·지금 CP를 넣으면 슈퍼·하이퍼·마스터리그에서 보일 CP를 계산해요.</p>
     <h2>어떻게 계산하나요</h2>
     <ul>
       <li>메가진화한 포켓몬은 <b>메가 종족값</b>으로 CP를 다시 계산해요. 그래서 메가진화하면 CP가 크게 올라요.</li>
@@ -295,7 +314,7 @@ function renderList() {
     b.setAttribute('aria-pressed', S.mon && S.mon.dex === m.dex ? 'true' : 'false');
     b.innerHTML = `<img src="data:image/webp;base64,${D.icons[m.dex]}" alt=""><span>${m.ko}</span><small>${m.megas.map(x => x.ko).join(' · ')}</small>`;
     // 2026-11-05 사용자 "포켓몬 클릭이 안 된다": 누를 때마다 목록을 새로 그려 스크롤이 맨 위로 튀고 고른 칸이 사라졌음 → 표시만 바꾼다
-    b.addEventListener('click', () => { S.mon = m; S.level = null; markPicked(); update(); });
+    b.addEventListener('click', () => { S.mon = m; S.level = null; markPicked(); update(); pickedFx(m); });
     list.appendChild(b);
   }
 }
@@ -391,8 +410,35 @@ $('modeLv').addEventListener('click', () => setMode('lv'));
 document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => {
   const [a, d, s] = b.dataset.iv.split(','); $('iva').value = a; $('ivd').value = d; $('ivs').value = s; S.level = null; update();
 }));
+// ---- 최근 고른 포켓몬(이 기기에만) · 결과 링크에 고른 포켓몬 담기 — 2026-11-27 화면 반응
+function drawRecent() {
+  const box = $('recent'); if (!window.FX) { box.hidden = true; return; }
+  const ids = FX.recent.list('mega').map(Number).filter(d => D.mons.some(m => m.dex === d));
+  box.hidden = !ids.length; if (!ids.length) return;
+  box.innerHTML = '<span class="rlab">최근</span>' + ids.map(d => { const m = D.mons.find(x => x.dex === d); return `<button type="button" data-dex="${d}"><img src="data:image/webp;base64,${D.icons[d]}" alt="">${m.ko}</button>`; }).join('');
+}
+function pickedFx(m) {
+  $('monDex').value = m.dex;
+  if (window.FX) { FX.recent.add('mega', m.dex, 6); drawRecent(); }
+}
+$('recent').addEventListener('click', e => {
+  const b = e.target.closest('button[data-dex]'); if (!b) return;
+  const m = D.mons.find(x => x.dex === +b.dataset.dex); if (!m) return;
+  S.mon = m; S.level = null; markPicked(); update(); pickedFx(m);
+  const el = $('list').querySelector(`.mon[data-dex="${m.dex}"]`);
+  if (el) { const L = $('list'); L.scrollTop = el.offsetTop - L.offsetTop - 8; }
+});
+$('monDex').addEventListener('change', () => {
+  const m = D.mons.find(x => String(x.dex) === $('monDex').value);
+  if (m && S.mon !== m) { S.mon = m; S.level = null; markPicked(); update(); }
+});
+// 개체값 막대를 쓸 때 칸(label)이 숫자 칸에 포커스를 주며 폰 키보드를 띄우지 않게
+document.querySelectorAll('.iv').forEach(l => l.addEventListener('click', e => { if (e.target.closest('.fx-iv')) e.preventDefault(); }));
+new MutationObserver(() => { $('sharerow').hidden = !$('result').querySelector('.form'); }).observe($('result'), { childList: true });
 renderList(); update();
+window.addEventListener('load', drawRecent);
 </script>
+<script src="/fx/fx.js" defer></script>
 
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

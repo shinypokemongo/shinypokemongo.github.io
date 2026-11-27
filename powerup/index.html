@@ -27,7 +27,7 @@
   /* 강화 = 별의모래가 빨려 들어가는 화면. 밤하늘 남색 + 별의모래 분홍보라, 쇼케이스(금)·검색어(초록)와 한 집안 */
   :root {
     --ink: #100C1F; --surface: #191433; --surface-2: #221C45; --line: #382F66;
-    --text: #F3EFFC; --dim: #A79FC8; --faint: #6F6894;
+    --text: #F3EFFC; --dim: #A79FC8; --faint: #8F88B5;
     --dust: #F29BFF; --dust-deep: #3A1745; --candy: #6BD6FF; --xl: #FFC94D;
     --s1: #6BD6FF; --s2: #6BF2A6; --s3: #FFC94D; --s4: #FF8A5C;
     --on-accent: #2A0B33; --result-top: #34163F; --result-line: #6A3A7A; --tip-text: #F6D3FF; --track: rgba(255,255,255,.06);
@@ -39,10 +39,10 @@
   @media (prefers-color-scheme: light) {
     :root {
       --ink: #F7F4FC; --surface: #FFFFFF; --surface-2: #F0EAF9; --line: #DCD2EE;
-      --text: #1D1533; --dim: #5E547C; --faint: #968DB0;
-      --dust: #A528C7; --dust-deep: #F5E1FA; --candy: #1279B8; --xl: #9A6A00;
-      --s1: #2AA7DB; --s2: #1FB874; --s3: #E0A100; --s4: #E8622E;
-      --on-accent: #FFFFFF; --result-top: #F7DFFC; --result-line: #E3B8EE; --tip-text: #5B1470; --track: rgba(80,40,120,.07);
+      --text: #1D1533; --dim: #5E547C; --faint: #6B6390;
+      --dust: #A528C7; --dust-deep: #F5E1FA; --candy: #0F6AA3; --xl: #9A6A00;
+      --s1: #2AA7DB; --s2: #1FB874; --s3: #E0A100; --s4: #C24A1A;
+      --green: #17804F; --on-accent: #FFFFFF; --result-top: #F7DFFC; --result-line: #E3B8EE; --tip-text: #5B1470; --track: rgba(80,40,120,.07);
       color-scheme: light;
     }
   }
@@ -58,14 +58,14 @@
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
   .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .brand .home { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
   .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
   .brand .home:hover { border-color: currentColor; }
   .brand .here { color: var(--faint); }
   .brand b { color: var(--dust); }
   /* 언어 버튼: 언어마다 주소가 따로라 검색엔진이 각각 색인한다 */
   .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
-  .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
   .lang a[aria-current] { color: var(--text); border-color: var(--dust); }
   .brand a { color: inherit; text-decoration: none; }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
@@ -95,9 +95,9 @@
   .chips button b { font-family: var(--mono); color: var(--text); margin-left: 4px; }
   .chips button[aria-pressed="true"] { border-color: var(--dust); color: var(--dust); background: var(--dust-deep); }
   .chips button[aria-pressed="true"] b { color: var(--dust); }
-  .check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
-  .check input { width: 20px; height: 20px; accent-color: var(--dust); }
-  .check small { color: var(--dim); font-weight: 500; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--dust); cursor: pointer; }
+  .check small { color: var(--dim); font-weight: 500; font-size: 12.5px; }
   [hidden] { display: none !important; }
 
   /* 결과 */
@@ -109,7 +109,7 @@
   .total .n small { font-size: .42em; color: var(--dim); margin-left: 4px; letter-spacing: 0; }
   .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .trio div { display: grid; gap: 0; padding: 10px 12px; border-radius: 12px; background: var(--track); }
-  .trio span { font-size: 12px; font-weight: 700; color: var(--dim); }
+  .trio span { font-size: 12.5px; font-weight: 700; color: var(--dim); }
   .trio b { font-family: var(--mono); font-size: 18px; font-variant-numeric: tabular-nums; }
   .stack { display: flex; height: 22px; border-radius: 8px; overflow: hidden; background: var(--track); }
   .stack i { display: block; height: 100%; }
@@ -117,8 +117,9 @@
   .part { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
   .part .dot { width: 12px; height: 12px; border-radius: 3px; }
   .part .v { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .part .v small { color: var(--faint); font-weight: 600; }
-  .part.off { opacity: .35; }
+  .part .v small { color: var(--faint); font-weight: 600; font-size: 12.5px; }
+  .part.off { color: var(--faint); }
+  .part.off .dot { opacity: .35; }
   .tip { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--dust-deep); color: var(--tip-text); }
   .msg { font-size: 15px; color: var(--dim); }
 
@@ -136,7 +137,7 @@
   .rules { display: grid; gap: 10px; }
   .rule { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
   .rule b.big { font-family: var(--mono); font-size: 20px; line-height: 1.2; }
-  .rule b.big small { display: block; font-family: var(--body); font-size: 12px; color: var(--dim); font-weight: 600; }
+  .rule b.big small { display: block; font-family: var(--body); font-size: 12.5px; color: var(--dim); font-weight: 600; }
 
   details { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
   summary { padding: 14px 16px; font-family: var(--display); font-weight: 800; cursor: pointer; }
@@ -144,13 +145,18 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
   th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
   th:first-child, td:first-child { text-align: left; }
-  th { font-size: 12px; color: var(--dim); font-weight: 700; }
+  th { font-size: 12.5px; color: var(--dim); font-weight: 700; }
   td { font-family: var(--mono); font-weight: 600; }
   tr.now td { background: var(--dust-deep); color: var(--dust); }
 
   footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--dust); }
+  .card .fx-steps .d { font-size: 12.5px; }
+  footer a { display: inline-block; padding: 10px 0; }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .sharebtn:hover { border-color: var(--dust); }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 70px 1fr; } .trio b { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -166,32 +172,33 @@
 
   <section aria-labelledby="calc-h">
     <h2 id="calc-h" class="vh">비용 계산</h2>
-    <div class="card">
-      <div class="step">
+    <div class="card" data-fx-steps>
+      <div class="step" data-fx-step="포켓몬">
         <div class="q"><i>1</i>어떤 포켓몬인가요</div>
         <div class="seg" id="state" role="group" aria-label="포켓몬 상태">
-          <button type="button" data-v="normal" aria-pressed="true">일반</button>
-          <button type="button" data-v="shadow" aria-pressed="false">그림자</button>
-          <button type="button" data-v="purified" aria-pressed="false">정화</button>
+          <button type="button" id="st-normal" data-fx-state data-v="normal" aria-pressed="true">일반</button>
+          <button type="button" id="st-shadow" data-fx-state data-v="shadow" aria-pressed="false">그림자</button>
+          <button type="button" id="st-purified" data-fx-state data-v="purified" aria-pressed="false">정화</button>
         </div>
-        <label class="check"><input type="checkbox" id="lucky"> 반짝반짝 포켓몬이에요 <small id="luckyhint">(별의모래 절반)</small></label>
+        <label class="check"><input type="checkbox" id="lucky" data-fx-state> 반짝반짝 포켓몬이에요 <small id="luckyhint">(별의모래 절반)</small></label>
       </div>
 
-      <div class="step">
+      <div class="step" data-fx-step="지금 레벨">
         <div class="q"><i>2</i>지금 어디쯤인가요</div>
         <div class="seg" id="startmode" role="group" aria-label="지금 레벨을 고르는 방법">
-          <button type="button" data-v="dust" aria-pressed="true">강화 버튼 숫자로</button>
-          <button type="button" data-v="level" aria-pressed="false">레벨로</button>
+          <button type="button" id="sm-dust" data-fx-state data-v="dust" aria-pressed="true">강화 버튼 숫자로</button>
+          <button type="button" id="sm-level" data-fx-state data-v="level" aria-pressed="false">레벨로</button>
         </div>
         <div id="bydust" class="step">
           <div class="grid2">
-            <div class="field"><label for="dustsel">강화 버튼에 적힌 별의모래</label><select id="dustsel"></select></div>
-            <div class="field"><label for="exact">정확한 레벨 (몰라도 돼요)</label><select id="exact"></select></div>
+            <div class="field"><label for="dustsel">강화 버튼에 적힌 별의모래</label><select id="dustsel" data-fx-state></select></div>
+            <div class="field"><label for="exact">정확한 레벨 (몰라도 돼요)</label><select id="exact" data-fx-state></select></div>
           </div>
+          <input type="number" id="exactArc" hidden min="1" max="49.5" step="0.5" data-fx-arc="#bandhint" aria-hidden="true" tabindex="-1">
           <p class="hint" id="bandhint"></p>
         </div>
         <div id="bylevel" class="step" hidden>
-          <div class="field"><label for="from">지금 레벨</label><select id="from"></select></div>
+          <div class="field"><label for="from">지금 레벨</label><select id="from" data-fx-state></select></div>
           <p class="hint">얻고 나서 한 번도 강화 안 했다면 아래에서 고르세요.</p>
           <div class="chips" id="presets">
             <button type="button" data-lv="1" data-st="normal">CP 10짜리<b>1</b></button>
@@ -204,11 +211,11 @@
         </div>
       </div>
 
-      <div class="step">
+      <div class="step" data-fx-step="목표">
         <div class="q"><i>3</i>어디까지 올릴 건가요</div>
         <div class="seg" id="tomode" role="group" aria-label="목표를 정하는 방법">
-          <button type="button" data-v="level" aria-pressed="true">목표 레벨</button>
-          <button type="button" data-v="count" aria-pressed="false">강화 횟수</button>
+          <button type="button" id="tm-level" data-fx-state data-v="level" aria-pressed="true">목표 레벨</button>
+          <button type="button" id="tm-count" data-fx-state data-v="count" aria-pressed="false">강화 횟수</button>
         </div>
         <div id="tolevel" class="step">
           <div class="chips" id="tochips">
@@ -217,13 +224,13 @@
             <button type="button" data-lv="40">40 <b>사탕만으로 끝</b></button>
             <button type="button" data-lv="50">50 <b>최대</b></button>
           </div>
-          <div class="field"><label for="to">목표 레벨</label><select id="to"></select></div>
+          <div class="field"><label for="to">목표 레벨</label><select id="to" data-fx-state></select></div>
         </div>
         <div id="tocount" class="step" hidden>
           <div class="chips" id="cntchips">
             <button type="button" data-n="3">3회</button><button type="button" data-n="5">5회</button><button type="button" data-n="10">10회</button><button type="button" data-n="15">15회</button><button type="button" data-n="25">25회</button>
           </div>
-          <div class="field"><label for="cnt">강화 횟수</label><input id="cnt" type="number" inputmode="numeric" min="1" max="98" value="15"></div>
+          <div class="field"><label for="cnt">강화 횟수</label><input id="cnt" data-fx-state type="number" inputmode="numeric" min="1" max="98" value="15"></div>
           <p class="hint">"포켓몬을 ○회 강화하기" 리서치용. 1회 = 레벨 0.5. 가장 싸게 깨려면 CP 10짜리(레벨 1)로: 15회에 <b>7,000</b>.</p>
         </div>
       </div>
@@ -231,11 +238,11 @@
   </section>
 
   <section class="result" aria-live="polite" aria-label="계산 결과">
-    <div class="total"><div class="k" id="totk">필요한 별의모래</div><div class="n" id="tot">0</div></div>
+    <div class="total"><div class="k" id="totk">필요한 별의모래</div><div class="n" id="tot" data-fx-roll>0</div></div>
     <div class="trio">
-      <div><span>사탕</span><b id="rc">0</b></div>
-      <div><span>사탕XL</span><b id="rx">0</b></div>
-      <div><span>강화 횟수</span><b id="rn">0</b></div>
+      <div><span>사탕</span><b id="rc" data-fx-roll>0</b></div>
+      <div><span>사탕XL</span><b id="rx" data-fx-roll>0</b></div>
+      <div><span>강화 횟수</span><b id="rn" data-fx-roll>0</b></div>
     </div>
     <div class="stack" aria-hidden="true"><i id="b1" style="background:var(--s1)"></i><i id="b2" style="background:var(--s2)"></i><i id="b3" style="background:var(--s3)"></i><i id="b4" style="background:var(--s4)"></i></div>
     <div class="parts">
@@ -248,15 +255,16 @@
 
     <div class="days">
       <div class="grid2">
-        <div class="field"><label for="have">지금 가진 별의모래</label><input id="have" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-        <div class="field"><label for="perday">하루에 버는 별의모래</label><input id="perday" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+        <div class="field"><label for="have">지금 가진 별의모래</label><input id="have" data-fx-state type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+        <div class="field"><label for="perday">하루에 버는 별의모래</label><input id="perday" data-fx-state type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
       </div>
       <div class="chips" id="daychips">
         <button type="button" data-n="10000">가볍게 1만</button><button type="button" data-n="30000">매일 3만</button><button type="button" data-n="50000">열심히 5만</button><button type="button" data-n="100000">이벤트 10만</button>
       </div>
-      <div class="out" id="daysout"></div>
+      <div class="out" id="daysout" data-fx-roll></div>
       <p class="hint">야생 1마리 <b>100</b> · 날씨 부스트면 <b>125</b> · 진화형(2단계) <b>300</b> · 최종 진화형(3단계) <b>500</b> · 별의조각을 쓰면 1.5배.</p>
     </div>
+    <div class="sharerow"><button type="button" class="sharebtn" data-fx-share=".wrap">이 결과 링크 복사</button></div>
   </section>
 
   <nav class="go" aria-label="더 보기">
@@ -287,7 +295,7 @@
 
   <footer>
     <div class="who">포켓몬고 <b>이로치 수집가</b></div>
-    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="../">도구함</a></div>
     <div>비용표·배율: Pokémon GO 게임 데이터 POKEMON_UPGRADE_SETTINGS · LUCKY_POKEMON_SETTINGS (2026.9.1판). 레벨 1에서 25회까지는 게임에서 직접 눌러 본 합계 9개와 맞췄어요. 레벨 1부터 키우면 표보다 세 군데서 조금씩 싸서 15회 합계가 7,000입니다. 그 밖의 시작 레벨은 게임 데이터 표 그대로 계산합니다. 그림자·정화의 사탕 수는 배율을 곱해 올림한 값이에요. 무한다이노처럼 전용 사탕을 쓰는 포켓몬은 사탕 수가 다릅니다. 닌텐도·나이언틱과 무관한 팬 도구입니다.</div>
   </footer>
 </div>
@@ -445,7 +453,22 @@
   $("daychips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("perday").value = b.dataset.n; render(); } });
   ["have", "perday"].forEach((id) => $(id).addEventListener("input", render));
   render();
+
+  // 14 레벨 반원: 정확한 레벨(모르겠어요면 빈칸 → 반원이 흐리게 ?)을 따라가고, 반원을 쓸면 버튼 숫자·정확한 레벨 칸을 바꾼다
+  (() => {
+    const px = $("exactArc");
+    const sync = () => { const v = S.exact ? String(S.exact / 2) : ""; if (px.value !== v) { px.value = v; px.dispatchEvent(new Event("input")); } };
+    new MutationObserver(sync).observe($("exact"), { childList: true });
+    px.addEventListener("change", () => {
+      const h = Math.round(parseFloat(px.value) * 2), bi = BANDS.findIndex((b) => h >= b.lo && h <= b.hi);
+      if (bi < 0) return;
+      if (bi !== S.band) { $("dustsel").value = bi; $("dustsel").dispatchEvent(new Event("change", { bubbles: true })); }
+      $("exact").value = h; $("exact").dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    sync();
+  })();
 </script>
+<script src="/fx/fx.js" defer></script>
 
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -55,6 +55,39 @@
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .tool { grid-template-columns: 48px 1fr; } .tool .ic { width: 48px; height: 48px; font-size: 17px; } .tool .arrow { display: none; } }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 footer a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+  .tool .ic { position: relative; overflow: hidden; }
+  .tool .ic img { transition: transform .3s; }
+  .ic.play[data-mini="search"] img { animation: m-scan 1.4s ease-in-out; }
+  @keyframes m-scan { 25% { transform: translate(-6px,-2px) rotate(-8deg); } 60% { transform: translate(6px,1px) rotate(6deg); } }
+  .ic.play[data-mini="showcase"] img, .ic.play[data-mini="mega"] img { animation: m-pop 1s cubic-bezier(.16,1,.3,1); }
+  @keyframes m-pop { 30% { transform: scale(1.25) rotate(-6deg); } 60% { transform: scale(.95); } }
+  .ic.play[data-mini="research"] img { animation: m-spin 1s cubic-bezier(.3,.6,.4,1); }
+  @keyframes m-spin { to { transform: rotate(360deg); } }
+  .ic.play[data-mini="shop"] img { animation: m-flip 1s ease-in-out; }
+  @keyframes m-flip { 50% { transform: rotateY(180deg) scale(1.1); } }
+  .ic.play[data-mini="legacy"] img, .ic.play[data-mini="trade"] img { animation: m-wig .9s ease-in-out; }
+  @keyframes m-wig { 20% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-5deg); } }
+  .ic.play[data-mini="damage"] img { animation: m-hit .8s; }
+  @keyframes m-hit { 15% { transform: translateX(-5px) scale(1.15); } 30% { transform: translateX(5px); } 45% { transform: translateX(-2px); } }
+  .ic.play[data-mini="bg"] { animation: m-bg 1.6s ease-in-out; }
+  @keyframes m-bg { 50% { filter: hue-rotate(70deg) saturate(1.4); } }
+  .ic .m { position: absolute; pointer-events: none; }
+  .ic .m-dust { width: 5px; height: 5px; border-radius: 50%; background: currentColor; bottom: 6px; opacity: 0; }
+  .ic.play .m-dust { animation: m-dust 1.4s ease-in; }
+  @keyframes m-dust { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-38px); opacity: 0; } }
+  .ic .m-ring { inset: 6px; border: 2px solid currentColor; border-radius: 50%; opacity: 0; }
+  .ic.play .m-ring { animation: m-ring 1.2s cubic-bezier(.16,1,.3,1); }
+  @keyframes m-ring { 0% { transform: scale(1.5); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(.55); opacity: 0; } }
+  .ic .m-bars { left: 8px; right: 8px; bottom: 5px; height: 4px; display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .ic .m-bars i { background: currentColor; border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+  .ic.play .m-bars i { animation: m-bar .9s cubic-bezier(.16,1,.3,1) forwards; }
+  .ic.play .m-bars i:nth-child(2) { animation-delay: .15s; } .ic.play .m-bars i:nth-child(3) { animation-delay: .3s; }
+  @keyframes m-bar { to { transform: scaleX(1); } }
+  .ic .m-bars.out { opacity: 0; transition: opacity .4s; }
+  .lang a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; }
+  footer a { display: inline-block; padding: 8px 0; }
+  @media (prefers-reduced-motion: reduce) { .ic.play *, .ic.play img, .ic.play { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -66,46 +99,46 @@ footer a { display: inline; padding: 0; border: 0; border-radius: 0; background:
 
   <nav class="tools" aria-label="Tools">
     <a class="tool" href="search/">
-      <span class="ic" style="background:#0E3B27;color:#6BF2A6"><img src="/ic/search.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="search" style="background:#0E3B27;color:#6BF2A6"><img src="/ic/search.webp" alt="" width="38" height="38"></span>
       <span><b>Search String Checker</b><span>Paste a search string to see what it means, fix mistakes and copy</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="showcase/">
-      <span class="ic" style="background:#3A2F12;color:#FFD166"><img src="/ic/showcase.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="showcase" style="background:#3A2F12;color:#FFD166"><img src="/ic/showcase.webp" alt="" width="38" height="38"></span>
       <span><b>Showcase Score Calculator</b><span>Enter height, weight and IVs to see the score</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="pick/">
-      <span class="ic" style="background:#3B2A10;color:#FFCF3A"><img src="/ic/pick.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="pick" style="background:#3B2A10;color:#FFCF3A"><img src="/ic/pick.webp" alt="" width="38" height="38"></span>
       <span><b>Which one to power up?</b><span>Compare IVs of the same Pokémon — judged as the evolved form, search by type or move too</span></span>
       <span class="arrow">→</span>
     </a>    <a class="tool" href="powerup/">
-      <span class="ic" style="background:#3A1745;color:#F29BFF"><img src="/ic/powerup.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="powerup" style="background:#3A1745;color:#F29BFF"><img src="/ic/powerup.webp" alt="" width="38" height="38"></span>
       <span><b>Power Up Cost Calculator</b><span>Pick the number on the Power Up button to see how much Stardust it takes</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="legacy/">
-      <span class="ic" style="background:#0C3A33;color:#5FE3C8"><img src="/ic/legacy.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="legacy" style="background:#0C3A33;color:#5FE3C8"><img src="/ic/legacy.webp" alt="" width="38" height="38"></span>
       <span><b>Legacy Moves List</b><span>Moves only learnable with an Elite TM, by evolution line</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="trade/">
-      <span class="ic" style="background:#3A2F12;color:#FFD86B"><img src="/ic/trade.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="trade" style="background:#3A2F12;color:#FFD86B"><img src="/ic/trade.webp" alt="" width="38" height="38"></span>
       <span><b>Pokémon Trade List Maker</b><span>Your “looking for” and “for trade” lists in one image, with shinies, costumes and backgrounds</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="damage/">
-      <span class="ic" style="background:#10304A;color:#5CC8FF"><img src="/ic/damage.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="damage" style="background:#10304A;color:#5CC8FF"><img src="/ic/damage.webp" alt="" width="38" height="38"></span>
       <span><b>Damage Multiplier Stacker</b><span>STAB, weather, Mega, friends — how much it all adds up to</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="circle/">
-      <span class="ic" style="background:#3D1A10;color:#FF7A59"><img src="/ic/circle.webp" alt="" width="38" height="38"></span>
+      <span class="ic" data-mini="circle" style="background:#3D1A10;color:#FF7A59"><img src="/ic/circle.webp" alt="" width="38" height="38"></span>
       <span><b>Circle-Lock Throw Practice</b><span>From Nice to Excellent — practice your throw timing</span></span>
       <span class="arrow">→</span>
     </a>
     <a class="tool" href="shop/">
-      <span class="ic" style="background:#3A2D0C"><img src="/shop/ic/coin.webp" alt="" width="36" height="36"></span>
+      <span class="ic" data-mini="shop" style="background:#3A2D0C"><img src="/shop/ic/coin.webp" alt="" width="36" height="36"></span>
       <span><b>Shop Box Calculator</b><span>Enter a box price and contents for the real discount, cost per raid and all-time low</span></span>
       <span class="arrow">→</span>
     </a>
@@ -123,6 +156,23 @@ footer a { display: inline; padding: 0; border: 0; border-radius: 0; background:
 
   <footer>Questions or requests: <a href="mailto:back6845@gmail.com">back6845@gmail.com</a><br>A fan-made tool, not affiliated with Nintendo or Niantic.</footer>
 </div>
+<script>
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
+  var ics = document.querySelectorAll('.tool .ic[data-mini]');
+  ics.forEach(function(ic){
+    var k = ic.getAttribute('data-mini'), h = '';
+    if (k === 'powerup') for (var i = 0; i < 4; i++) h += '<span class="m m-dust" style="left:' + (12 + i * 9) + 'px;animation-delay:' + (i * .18) + 's"></span>';
+    if (k === 'circle') h = '<span class="m m-ring"></span>';
+    if (k === 'pick') h = '<span class="m m-bars"><i></i><i></i><i></i></span>';
+    if (h) ic.insertAdjacentHTML('beforeend', h);
+  });
+  function play(ic){ ic.classList.remove('play'); var b = ic.querySelector('.m-bars'); if (b) b.classList.remove('out'); void ic.offsetWidth; ic.classList.add('play'); if (b) setTimeout(function(){ b.classList.add('out'); }, 1500); }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e, n){ if (e.isIntersecting) { var ic = e.target; setTimeout(function(){ play(ic); }, 120 * n); io.unobserve(ic); } }); }, { threshold: .8 });
+  ics.forEach(function(ic){ io.observe(ic); var card = ic.closest('.tool'); ['pointerenter','focus'].forEach(function(t){ card.addEventListener(t, function(){ play(ic); }); }); });
+})();
+</script>
+<script src="/fx/fx.js" defer></script>
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

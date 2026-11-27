@@ -36,7 +36,13 @@ TOKEN = {'ANNIVERSARY': ('Anniversary', '周年'), 'FALL': ('Fall', '秋'), 'AUT
 JA_FALLBACK = set()
 
 
+# 게임 폼 키가 없는 것 (한국어판 교환리스트/폼이름_한국어.py OVERRIDE와 짝)
+#   APEX = 게임 문구 masterwork_lugiahoohs_dialogue_*(영어 Apex, 일본어 APEX) · 아머드 뮤츠 = 고정명칭(일본어는 게임 문구 없어 영어 음차)
+OVERRIDE = {(150, 'A'): ('Armored', 'アーマード'), (249, 'S'): ('Apex', 'APEX'), (250, 'S'): ('Apex', 'APEX')}
+
+
 def _form_name(dex, code, li):
+    if (dex, code) in OVERRIDE: return OVERRIDE[(dex, code)][li]
     en = _load('english')
     if code in REGION:
         v = L(li)[REGION[code]].strip()
@@ -120,6 +126,14 @@ TABLE = {
     '>크게<': ('>Large<', '>大<'), '>보통<': ('>Medium<', '>中<'), '>작게<': ('>Small<', '>小<'),
     '고른 칸 빼기': ('Remove selected', '選んだマスを外す'),
     '전부 지우기': ('Clear all', 'すべて消す'),
+    # 2026-11-27 반응 키트(fx) 붙이며 새로 넣은 문구
+    '꾹 눌러 전부 지우기': ('Hold to clear all', '長押しですべて消す'),
+    '>이로치</button>': ('>Shiny</button>', '>色違い</button>'),
+    '>일반</button>': ('>Normal</button>', '>通常</button>'),
+    '아래 목록에서 포켓몬을 누르면 카드에 들어가요': ('Tap Pokémon in the list below to add them to the card', '下のリストでポケモンをタップするとカードに入ります'),
+    '찾는 포켓몬이 없어요. 다른 이름으로 찾아 보세요.': ('No Pokémon found. Try another name.', '見つかりませんでした。別の名前で探してみてください。'),
+    '<span class="rlab">최근</span>': ('<span class="rlab">Recent</span>', '<span class="rlab">最近</span>'),
+    '`「${MON.get(t.id)[2]}」 칸을 뺐어요`': ('`Removed "${MON.get(t.id)[2]}"`', '`「${MON.get(t.id)[2]}」のマスを外しました`'),
     'aria-label="이로치 또는 일반"': ('aria-label="Shiny or normal"', 'aria-label="色違いか通常か"'),
     '<button type="button" data-v="1">이로치</button><button type="button" data-v="0">일반</button>': ('<button type="button" data-v="1">Shiny</button><button type="button" data-v="0">Normal</button>', '<button type="button" data-v="1">色違い</button><button type="button" data-v="0">通常</button>'),
     '칸 아래에 적을 말 (기술 이름 등, 비워도 돼요)': ('Text under the slot (move name etc., optional)', 'マスの下に書く文字（わざの名前など、空でもOK）'),
@@ -150,9 +164,9 @@ TABLE = {
     '<b>그림이 있다고 나온 건 아니에요</b><div>여기 있는 이로치는 <b>게임 파일에 그림이 들어 있는 것</b> 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다.</div>': (
         '<b>A picture doesn\'t mean it\'s released</b><div>The shinies here are <b>every shiny that has a picture in the game files</b>. Pictures sometimes arrive weeks before an event, and some are in the files but not released yet.</div>',
         '<b>絵があっても実装済みとは限りません</b><div>ここにある色違いは<b>ゲームファイルに絵が入っているもの</b>すべてです。絵はイベントの数週間前に先に入ることもあり、入っているだけでまだ出ていないものもあります。</div>'),
-    '<b>나온 적 있는 배경</b><div>초록 표시는 <b>그 포켓몬이 그 배경으로 나온 기록</b>이 있다는 뜻이에요. 어떤 코스튬이었는지까지는 기록에 없어서 종 단위로만 표시합니다. 「바탕만」은 달·무늬 같은 효과가 게임 안에서 따로 얹히는 배경이라 실제 화면보다 단순하게 보여요.</div>': (
-        '<b>Backgrounds it has appeared with</b><div>A green tag means <b>there is a record of that Pokémon appearing with that background</b>. The records don\'t say which costume, so it\'s shown per species. "Base only" backgrounds get extra effects like moons or patterns in the game, so they look simpler here than on screen.</div>',
-        '<b>出たことのある背景</b><div>緑の表示は<b>そのポケモンがその背景で出た記録</b>があるという意味です。どのコスチュームだったかまでは記録にないので、種類ごとに表示しています。「下地のみ」は月や模様などの効果がゲーム内で別に重なる背景なので、実際の画面より簡単に見えます。</div>'),
+    '<b>나온 적 있는 배경</b><div>초록 표시는 <b>그 포켓몬이 그 배경으로 나온 기록</b>이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습이나 아머드·APEX 같은 폼에는 표시하지 않아요. 「바탕만」은 달·무늬 같은 효과가 게임 안에서 따로 얹히는 배경이라 실제 화면보다 단순하게 보여요.</div>': (
+        '<b>Backgrounds it has appeared with</b><div>A green tag means <b>there is a record of that Pokémon appearing with that background</b>. Records only list the species number, so costumes share the tag, but other forms like Galarian, Alolan, Armored or Apex don\'t get it. "Base only" backgrounds get extra effects like moons or patterns in the game, so they look simpler here than on screen.</div>',
+        '<b>出たことのある背景</b><div>緑の表示は<b>そのポケモンがその背景で出た記録</b>があるという意味です。記録は図鑑番号だけなので、コスチュームには同じく表示し、ガラル・アローラなどの別の姿やアーマード・APEXなどのフォルムには表示しません。「下地のみ」は月や模様などの効果がゲーム内で別に重なる背景なので、実際の画面より簡単に見えます。</div>'),
     '<b>내 목록은 이 기기에만</b><div>만든 목록은 이 브라우저에만 저장돼요. 서버로 보내지 않습니다. 다른 기기에서는 처음부터 다시 만들어야 해요.</div>': (
         '<b>Your list stays on this device</b><div>Your list is saved only in this browser and never sent to a server. On another device you\'ll need to make it again.</div>',
         '<b>リストはこの端末だけに</b><div>作ったリストはこのブラウザだけに保存され、サーバーには送られません。ほかの端末では最初から作り直す必要があります。</div>'),
@@ -179,7 +193,7 @@ TABLE = {
     '`한국 ${BGS.filter((b) => b[3]).length}`': ('`Korea ${BGS.filter((b) => b[3]).length}`', '`韓国 ${BGS.filter((b) => b[3]).length}`'),
     '`특별 ${BGS.filter((b) => b[2] === "특별").length}`': ('`Special ${BGS.filter((b) => b[2] === "특별").length}`', '`スペシャル ${BGS.filter((b) => b[2] === "특별").length}`'),
     '`지역 ${BGS.filter((b) => b[2] === "지역").length}`': ('`Location ${BGS.filter((b) => b[2] === "지역").length}`', '`ロケーション ${BGS.filter((b) => b[2] === "지역").length}`'),
-    '"종 단위 기록이에요. 어떤 코스튬이었는지까지는 알 수 없어요." : `${rows.length}장`': ('"Records are per species — the costume isn\'t known." : `${rows.length}`', '"種類ごとの記録です。どのコスチュームだったかまではわかりません。" : `${rows.length}枚`'),
+    '"종 단위 기록이에요. 코스튬은 알 수 없고, 다른 모습(가라르 등)은 빼고 보여 줘요." : `${rows.length}장`': ('"Records are per species. Costumes are unknown, and other forms (Galarian etc.) are left out." : `${rows.length}`', '"種類ごとの記録です。コスチュームはわからず、別の姿（ガラルなど）は除いています。" : `${rows.length}枚`'),
     '>배경 없음</button>': ('>No background</button>', '>背景なし</button>'),
     '"이로치로 나옴" : "나온 적 있음"': ('"Appeared shiny" : "Has appeared"', '"色違いで出た" : "出たことあり"'),
     '<span class="tag plain">바탕만</span>': ('<span class="tag plain">Base only</span>', '<span class="tag plain">下地のみ</span>'),

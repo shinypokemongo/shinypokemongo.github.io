@@ -23,7 +23,7 @@
   /* 지금 필드리서치 — 과제 카드(파랑) → 보상(노랑). 자료는 열 때마다 Leek Duck(ScrapedDuck)에서 받는다 */
   :root {
     --ink: #0F1A2A; --surface: #172538; --surface-2: #1F3048; --line: #2E4460;
-    --text: #F1F5FB; --dim: #A9B8CC; --faint: #6F809A;
+    --text: #F1F5FB; --dim: #A9B8CC; --faint: #94A1B4;
     --task: #3FC7E0; --task-deep: #123A49; --reward: #FFC94D; --reward-deep: #3D2E0C; --event: #FF9A3B;
     --on-accent: #0F1A2A; --track: rgba(255,255,255,.06);
     --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -34,8 +34,8 @@
   @media (prefers-color-scheme: light) {
     :root {
       --ink: #F3F6FB; --surface: #FFFFFF; --surface-2: #EAF0F8; --line: #D3DCE8;
-      --text: #15202E; --dim: #55667C; --faint: #8D9BB0;
-      --task: #1EA6C6; --task-deep: #DDF4F9; --reward: #D9A100; --reward-deep: #FFF3C4; --event: #E07A12;
+      --text: #15202E; --dim: #55667C; --faint: #5C6D85;
+      --task: #15748A; --task-deep: #DDF4F9; --reward: #8A6600; --reward-deep: #FFF3C4; --event: #C16910;
       --on-accent: #FFFFFF; --track: rgba(30,60,100,.07);
       color-scheme: light;
     }
@@ -50,7 +50,7 @@
   header + section { margin-top: -26px; }
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .brand .home { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
   .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
   .brand .here { color: var(--faint); }
   .brand b { color: var(--reward); }
@@ -77,14 +77,14 @@
   .card { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
   .card.event { border-color: var(--event); box-shadow: 0 0 0 3px color-mix(in srgb, var(--event) 22%, transparent); }
   .card .task { display: grid; gap: 4px; padding: 14px 16px; background: var(--task-deep); border-bottom: 1px solid var(--line); }
-  .card .task .k { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: var(--task); }
+  .card .task .k { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--task); }
   .card .task .t { font-family: var(--display); font-weight: 900; font-size: 20px; line-height: 1.25; }
-  .card .task .en { font-size: 12px; color: var(--faint); }
+  .card .task .en { font-size: 12.5px; color: var(--faint); }
   .card .rw { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 14px; background: var(--reward-deep); }
   .mon { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; min-width: 150px; flex: 1 1 150px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
   .mon img { width: 56px; height: 56px; object-fit: contain; }
   .mon .nm { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.2; }
-  .mon .cp { font-size: 12px; color: var(--dim); font-family: var(--mono); }
+  .mon .cp { font-size: 12.5px; color: var(--dim); font-family: var(--mono); }
   .mon .cp b { color: var(--reward); }
   .mon.item .nm { font-weight: 700; }
   .empty, .err { padding: 18px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--line); color: var(--dim); font-size: 14px; }
@@ -109,7 +109,11 @@
   footer { display: grid; gap: 8px; font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 18px; }
   footer .who { font-family: var(--display); font-weight: 800; color: var(--dim); }
   footer .who b { color: var(--reward); }
-  footer a { color: var(--dim); }
+  footer a { color: var(--dim); padding-block: 10.5px; }
+  /* 과제를 받으면 카드가 아래에서 올라온다(첫 화면 한 번) */
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .rise .card { animation: rise .45s cubic-bezier(.16,1,.3,1) both; }
+  @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .rise .card { animation: none; } }
   @media (min-width: 560px) { .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .group.event .cards { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -130,15 +134,15 @@
 
   <section aria-labelledby="list-h" id="list">
     <h2 id="list-h" class="vh">과제 목록</h2>
-    <div class="skel"></div>
+    <div id="stopbox"><div class="skel"></div></div>
   </section>
 
-  <section aria-labelledby="sv-h">
+  <section aria-labelledby="sv-h" id="sv">
     <h2 id="sv-h">그림으로 저장</h2>
     <p class="sub">이벤트 과제와 보상을 한 장으로 만들어요. 레이드 모임이나 친구에게 그대로 보내세요.</p>
     <div class="btns">
-      <button type="button" class="main" id="save" disabled>이벤트 과제 그림 만들기</button>
-      <button type="button" id="saveAll" disabled>지금 보이는 묶음 전부</button>
+      <button type="button" class="main" id="save" data-fx-shutter="#sv" disabled>이벤트 과제 그림 만들기</button>
+      <button type="button" id="saveAll" data-fx-shutter="#sv" disabled>지금 보이는 묶음 전부</button>
     </div>
     <div class="out" id="out" hidden></div>
   </section>
@@ -238,7 +242,10 @@
     const groups = {};
     DATA.forEach((r) => { const g = r.type || "event"; (groups[g] ??= []).push(r); });
     const keys = ORDER.filter((k) => groups[k]);
-    $("filters").innerHTML = [["all", "전부", DATA.length], ...keys.map((k) => [k, GROUP[k], groups[k].length])].map(([k, n, c]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${n}<b>${c}</b></button>`).join("");
+    // 묶음 칩은 한 번 만들고 그다음엔 눌림만 바꾼다(선택 표시가 옆 칸으로 미끄러지게)
+    const sig = keys.join(",");
+    if ($("filters").dataset.sig !== sig) { $("filters").dataset.sig = sig; $("filters").innerHTML = [["all", "전부", DATA.length], ...keys.map((k) => [k, GROUP[k], groups[k].length])].map(([k, n, c]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${n}<b>${c}</b></button>`).join(""); }
+    else $("filters").querySelectorAll("button[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(FILTER === b.dataset.f)));
     const html = keys.filter((k) => FILTER === "all" || FILTER === k).map((k) => `
       <div class="group ${k}">
         <h2>${GROUP[k]} <small>${groups[k].length}개</small></h2>
@@ -314,15 +321,34 @@
   }
   $("save").addEventListener("click", () => saveSheet(false));
   $("saveAll").addEventListener("click", () => saveSheet(true));
+  // 받아 오는 동안 포켓스톱이 돈다(공용 키트 FX.stop). 키트가 없으면 원래 회색 칸 그대로
+  let loader = null, failed = false;
+  const startStop = () => { const box = $("stopbox"); if (!DATA && !failed && window.FX && box) loader = FX.stop(box); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startStop); else startStop();
+  const showCards = () => {
+    $("list").classList.add("rise"); render();
+    $("list").querySelectorAll(".card").forEach((c, i) => { c.style.animationDelay = Math.min(i, 12) * 45 + "ms"; });
+    setTimeout(() => $("list").classList.remove("rise"), 1500);
+  };
   fetch(FEED, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
     DATA = d; const now = new Date(); $("save").disabled = !d.some((r) => !r.type); $("saveAll").disabled = false;
     $("when").innerHTML = `불러온 시각 <b>${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</b> · 과제 <b>${d.length}</b>개`;
-    render();
+    if (loader) {
+      const msg = `과제 ${d.length}개를 받았어요`, ua = navigator.userActivation;
+      if (!ua || ua.hasBeenActive) loader.done(msg);
+      else { // 아직 화면을 누르기 전이면 진동 없이(브라우저가 진동 호출을 오류로 남긴다) 같은 모양만
+        const w = $("stopbox").querySelector(".fx-stop");
+        if (w) { w.classList.remove("spin"); w.classList.add("used"); w.querySelector("p").textContent = msg; FX.burst(w.querySelector("svg"), 8, 50); }
+      }
+      setTimeout(showCards, 650);
+    } else showCards();
   }).catch((e) => {
+    failed = true;
     $("when").textContent = "자료를 못 받았어요.";
     $("list").innerHTML = `<div class="err">지금은 자료를 불러오지 못했어요(${e.message}). 잠시 뒤 다시 열거나 <a href="https://leekduck.com/research/">Leek Duck 원본</a>을 보세요.</div>`;
   });
 </script>
+<script src="/fx/fx.js" defer></script>
 
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

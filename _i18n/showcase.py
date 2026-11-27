@@ -154,6 +154,10 @@ TABLE = {
     '`가장 많이 흘린 건 ${k}: ${v.toFixed(0)}점. ${k === "키" ? "같은 종에서 더 큰 걸 찾는 게 제일 빨라요." : k === "XXL 보너스" ? "XXL 한 마리가 이 차이를 한 번에 뒤집어요." : k === "몸무게" ? "키가 같다면 더 무거운 쪽이 이겨요." : "개체값은 최대 50점이라 키·몸무게가 먼저예요."}`': (
         '`Most points lost: ${k}, ${v.toFixed(0)} pts. ${k === "Height" ? "Finding a bigger one of the same species is the fastest fix." : k === "XXL bonus" ? "One XXL Pokémon closes this gap in one go." : k === "Weight" ? "At the same height, the heavier one wins." : "IVs are worth 50 points at most, so height and weight come first."}`',
         '`一番多く逃しているのは ${k}：${v.toFixed(0)}点。${k === "高さ" ? "同じ種類でもっと大きい個体を探すのが一番の近道です。" : k === "XXLボーナス" ? "XXLが1匹いればこの差を一気に逆転できます。" : k === "重さ" ? "高さが同じなら重い方が勝ちます。" : "個体値は最大50点なので、高さ・重さが先です。"}`'),
+    # 2026-11-27 화면 반응(fx) — 결과 링크·개체값 범위 안내·최근 고른 포켓몬
+    '이 결과 링크 복사': ('Copy link to this result', 'この結果のリンクをコピー'),
+    'data-fx-msg="개체값은 0~15까지예요"': ('data-fx-msg="IVs go from 0 to 15"', 'data-fx-msg="個体値は0〜15です"'),
+    '<span class="rlab">최근</span>': ('<span class="rlab">Recent</span>', '<span class="rlab">最近</span>'),
 }
 DESC = ('Pokémon GO PokéStop Showcase score calculator: enter height, weight and IVs to get the score, using the formula from the game data.',
         'ポケモンGOのポケストップおひろめスコア計算機。高さ・重さ・個体値を入れると、ゲームデータの計算式でスコアがわかります。')

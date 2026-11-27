@@ -27,7 +27,7 @@
 <style>
   :root {
     --ink: #0C1122; --surface: #151C33; --surface-2: #1D2542; --line: #2E3960;
-    --text: #EEF1FA; --dim: #9AA5C4; --faint: #65708F;
+    --text: #EEF1FA; --dim: #9AA5C4; --faint: #8A94B4;
     --gold: #FFC94D; --gold-deep: #3A2F12;
     --height: #6BD6FF; --weight: #B99BFF; --iv: #6BF2A6; --xxl: #FF8A5C;
     --on-accent: #231A00; --result-top: #2A2A18; --result-line: #5A4A1E; --tip-text: #F5DFA0; --track: rgba(255,255,255,.06);
@@ -39,9 +39,9 @@
   @media (prefers-color-scheme: light) {
     :root {
       --ink: #F5F6FB; --surface: #FFFFFF; --surface-2: #ECEFF8; --line: #D5DAEA;
-      --text: #151A2E; --dim: #566080; --faint: #8C95B0;
-      --gold: #9A6A00; --gold-deep: #FBF0CF;
-      --height: #0F86C2; --weight: #7A4FD6; --iv: #0B9A58; --xxl: #DD5A22;
+      --text: #151A2E; --dim: #566080; --faint: #5E6784;
+      --gold: #865C00; --gold-deep: #FBF0CF;
+      --height: #0A6D9E; --weight: #7A4FD6; --iv: #0B9A58; --xxl: #DD5A22;
       --on-accent: #FFFFFF; --result-top: #FFF1C2; --result-line: #E6CF8A; --tip-text: #5C4300; --track: rgba(20,30,60,.08);
       color-scheme: light;
     }
@@ -58,14 +58,14 @@
   .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
   .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .brand .home { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
   .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
   .brand .home:hover { border-color: currentColor; }
   .brand .here { color: var(--faint); }
   .brand b { color: var(--gold); }
   .brand a { color: inherit; text-decoration: none; }
   .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
-  .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
   .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
   .about { display: grid; gap: 10px; }
@@ -100,16 +100,24 @@
   .suggest { display: grid; gap: 2px; padding: 6px; border-radius: 12px; background: var(--ink); border: 1px solid var(--line); }
   .suggest[hidden] { display: none; }
   .suggest button { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; border: 0; border-radius: 8px; background: none; text-align: left; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .suggest button small { font-family: var(--mono); font-size: 11px; color: var(--faint); font-weight: 600; }
+  .suggest button small { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-weight: 600; }
   .suggest button:hover, .suggest button[aria-selected="true"] { background: var(--surface-2); }
-  .monlist button small { font-family: var(--mono); font-size: 11px; color: var(--faint); font-weight: 600; }
+  .monlist button small { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-weight: 600; }
   .monlist button:hover { border-color: var(--gold); }
   .monlist button[aria-current="true"] { border-color: var(--gold); background: var(--gold-deep); color: var(--gold); }
+  .recent { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; align-items: center; }
+  .recent[hidden] { display: none; }
+  .recent .rlab { flex: none; font-size: 13px; color: var(--dim); font-weight: 700; margin-right: 2px; }
+  .recent button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .recent button:hover { border-color: var(--gold); }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .sharerow button:hover { border-color: var(--gold); }
   .monmeta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); min-height: 1.4em; }
   .monmeta b { color: var(--text); font-family: var(--mono); }
-  .check { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
-  .check input { width: 20px; height: 20px; accent-color: var(--xxl); }
-  .check small { color: var(--dim); font-weight: 500; }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--xxl); cursor: pointer; }
+  .check small { color: var(--dim); font-weight: 500; font-size: 12.5px; }
 
   .result { display: grid; gap: 14px; padding: 20px 18px; border-radius: 18px; background: radial-gradient(120% 90% at 50% 0%, var(--result-top) 0%, var(--surface) 70%); border: 1px solid var(--result-line); }
   .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -122,7 +130,7 @@
   .part { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
   .part .dot { width: 12px; height: 12px; border-radius: 3px; }
   .part .v { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
-  .part .v small { color: var(--faint); font-weight: 600; }
+  .part .v small { color: var(--faint); font-weight: 600; font-size: 12.5px; }
   .tip { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--gold-deep); color: var(--tip-text); }
 
   .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -135,9 +143,10 @@
   .rules { display: grid; gap: 10px; }
   .rule { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
   .rule b { font-family: var(--mono); font-size: 20px; line-height: 1.2; }
-  .rule b small { display: block; font-family: var(--body); font-size: 12px; color: var(--dim); font-weight: 600; }
+  .rule b small { display: block; font-family: var(--body); font-size: 12.5px; color: var(--dim); font-weight: 600; }
 
   footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer a { display: inline-block; padding-block: 10px; }
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--gold); }
   @media (max-width: 440px) { .grid3 { gap: 8px; } .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 70px 1fr; } }
@@ -153,15 +162,16 @@
     <h1>おひろめスコア計算機</h1>
   </header>
 
-  <section aria-labelledby="calc-h">
+  <section aria-labelledby="calc-h" id="calcsec">
     <h2 id="calc-h" class="vh">スコア計算</h2>
     <div class="card">
       <div class="field">
         <label for="mon">ポケモン</label>
         <div class="monrow">
-          <input id="mon" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" placeholder="名前を入力（例：エレキブル）" value="エレキブル">
+          <input id="mon" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" placeholder="名前を入力（例：エレキブル）" value="エレキブル" data-fx-state>
           <button type="button" class="pickbtn" id="pickbtn" aria-expanded="false" aria-controls="picker">リストから選ぶ</button>
         </div>
+        <div class="recent" id="recent" hidden></div>
         <div class="suggest" id="suggest" role="listbox" aria-label="似た名前のポケモン" hidden></div>
         <div class="picker" id="picker" hidden>
           <div class="seg" role="group" aria-label="並べ方">
@@ -169,34 +179,35 @@
             <button type="button" data-mode="kana" aria-pressed="false">五十音順</button>
           </div>
           <div class="chips" id="pickchips" role="group" aria-label="グループを選ぶ"></div>
-          <div class="monlist" id="monlist"></div>
+          <div class="monlist" id="monlist" data-fx-pick data-fx-flip></div>
         </div>
         <div class="monmeta" id="meta"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label for="h">高さ (m)</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.74"></div>
-        <div class="field"><label for="w">重さ (kg)</label><input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="208.35"></div>
+        <div class="field"><label for="h">高さ (m)</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.74" data-fx-state></div>
+        <div class="field"><label for="w">重さ (kg)</label><input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="208.35" data-fx-state></div>
       </div>
-      <div class="grid3">
-        <div class="field"><label for="a">こうげき</label><input id="a" type="number" inputmode="numeric" min="0" max="15" value="14"></div>
-        <div class="field"><label for="d">ぼうぎょ</label><input id="d" type="number" inputmode="numeric" min="0" max="15" value="15"></div>
-        <div class="field"><label for="s">HP</label><input id="s" type="number" inputmode="numeric" min="0" max="15" value="15"></div>
+      <div class="grid3" data-fx-advance>
+        <div class="field"><label for="a">こうげき</label><input id="a" type="number" inputmode="numeric" min="0" max="15" value="14" data-fx-iv data-fx-max="15" data-fx-msg="個体値は0〜15です" data-fx-state></div>
+        <div class="field"><label for="d">ぼうぎょ</label><input id="d" type="number" inputmode="numeric" min="0" max="15" value="15" data-fx-iv data-fx-max="15" data-fx-msg="個体値は0〜15です" data-fx-state></div>
+        <div class="field"><label for="s">HP</label><input id="s" type="number" inputmode="numeric" min="0" max="15" value="15" data-fx-iv data-fx-max="15" data-fx-msg="個体値は0〜15です" data-fx-state></div>
       </div>
-      <label class="check"><input type="checkbox" id="xxl" checked> サイズにXXLと表示される <small id="xxlhint"></small></label>
+      <label class="check"><input type="checkbox" id="xxl" checked data-fx-state> サイズにXXLと表示される <small id="xxlhint"></small></label>
       <div class="monmeta">高さ・重さはポケモンの詳細画面、個体値はポケモン評価の画面の値をそのまま入れてください。</div>
     </div>
   </section>
 
   <section class="result" aria-live="polite" aria-label="計算結果">
-    <div class="total"><div class="n" id="tot">0<small>点</small></div><div class="range" id="range"></div></div>
+    <div class="total"><div class="n" id="tot" data-fx-roll>0<small>点</small></div><div class="range" id="range"></div></div>
     <div class="stack" aria-hidden="true"><i id="bh" style="background:var(--height)"></i><i id="bw" style="background:var(--weight)"></i><i id="bi" style="background:var(--iv)"></i><i id="bx" style="background:var(--xxl)"></i></div>
     <div class="parts">
-      <div class="part"><span class="dot" style="background:var(--height)"></span><span>高さ</span><span class="v" id="ph"></span></div>
-      <div class="part"><span class="dot" style="background:var(--weight)"></span><span>重さ</span><span class="v" id="pw"></span></div>
-      <div class="part"><span class="dot" style="background:var(--iv)"></span><span>個体値</span><span class="v" id="pi"></span></div>
-      <div class="part"><span class="dot" style="background:var(--xxl)"></span><span>XXLボーナス</span><span class="v" id="px"></span></div>
+      <div class="part"><span class="dot" style="background:var(--height)"></span><span>高さ</span><span class="v" id="ph" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--weight)"></span><span>重さ</span><span class="v" id="pw" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--iv)"></span><span>個体値</span><span class="v" id="pi" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--xxl)"></span><span>XXLボーナス</span><span class="v" id="px" data-fx-roll></span></div>
     </div>
     <div class="tip" id="tip"></div>
+    <div class="sharerow"><button type="button" data-fx-share="#calcsec">この結果のリンクをコピー</button></div>
   </section>
 
   <nav class="go" aria-label="もっと見る">
@@ -262,7 +273,7 @@
     const keys = pickMode === "gen" ? GENS.map((_, i) => `第${i + 1}世代`) : KANA;
     $("pickchips").innerHTML = keys.map((k, i) => `<button type="button" data-k="${i}" aria-pressed="${i === pickKey}">${k}</button>`).join("");
     const rows = pickMode === "gen" ? DATA.filter((r) => genOf(r[0]) === pickKey) : SORTED.filter((r) => choOf(r[1]) === KANA[pickKey]);
-    $("monlist").innerHTML = rows.map((r) => `<button type="button" data-n="${r[1]}" aria-current="${cur === r}">${img(r, 40)}<span><small>${no(r)}</small>${r[1]}</span></button>`).join("");
+    $("monlist").innerHTML = rows.map((r) => `<button type="button" data-n="${r[1]}" data-fx-key="${r[1]}" aria-current="${cur === r}" aria-pressed="${cur === r}">${img(r, 40)}<span><small>${no(r)}</small>${r[1]}</span></button>`).join("");
     const on = $("monlist").querySelector('[aria-current="true"]');
     $("monlist").scrollTop = on ? on.offsetTop - $("monlist").offsetTop - 40 : 0;
   }
@@ -280,9 +291,10 @@
   $("pickchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pickKey = +b.dataset.k; drawPicker(); });
   $("monlist").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    $("mon").value = b.dataset.n; userTouchedXxl = false; calc();
-    $("picker").hidden = true; $("pickbtn").setAttribute("aria-expanded", false);
-    $("h").focus(); $("h").select();
+    $("mon").value = b.dataset.n; userTouchedXxl = false; calc(); addRecent(b.dataset.n);
+    $("monlist").querySelectorAll("button").forEach((x) => { x.setAttribute("aria-current", x === b); x.setAttribute("aria-pressed", x === b); });
+    const close = () => { $("picker").hidden = true; $("pickbtn").setAttribute("aria-expanded", false); $("h").focus(); $("h").select(); };
+    if (window.FX && !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(close, 280); else close();
   });
 
   let sug = [], sugAt = -1;
@@ -297,7 +309,7 @@
     $("suggest").innerHTML = sug.map((r, i) => `<button type="button" role="option" data-i="${i}" aria-selected="false" tabindex="-1">${img(r, 36)}<span>${r[1]}</span><small>${no(r)}</small></button>`).join("");
     $("suggest").hidden = false; $("mon").setAttribute("aria-expanded", "true");
   }
-  function choose(r) { $("mon").value = r[1]; userTouchedXxl = false; hideSuggest(); calc(); }
+  function choose(r) { $("mon").value = r[1]; userTouchedXxl = false; hideSuggest(); calc(); addRecent(r[1]); }
   $("suggest").addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); choose(sug[+b.dataset.i]); });
   $("mon").addEventListener("focus", () => $("mon").select());
   $("mon").addEventListener("blur", () => setTimeout(hideSuggest, 120));
@@ -347,7 +359,18 @@
   }
   ["mon", "h", "w", "a", "d", "s"].forEach((id) => $(id).addEventListener("input", () => { if (id === "mon" || id === "h") userTouchedXxl = false; if (id === "mon") drawSuggest(); calc(); }));
   calc();
+  const RKEY = "showcase-" + (document.documentElement.lang || "ko");
+  function drawRecent() {
+    if (!window.FX) return;
+    const rows = FX.recent.list(RKEY).map((n) => byName.get(n)).filter(Boolean);
+    $("recent").hidden = !rows.length; if (!rows.length) return;
+    $("recent").innerHTML = `<span class="rlab">最近</span>` + rows.map((r) => `<button type="button" data-n="${r[1]}">${img(r, 32)}${r[1]}</button>`).join("");
+  }
+  function addRecent(n) { if (!window.FX || !byName.has(n)) return; FX.recent.add(RKEY, n, 6); drawRecent(); }
+  $("recent").addEventListener("click", (e) => { const b = e.target.closest("button[data-n]"); if (!b) return; const r = byName.get(b.dataset.n); if (r) choose(r); });
+  window.addEventListener("load", () => { drawRecent(); if (/^#s=/.test(location.hash)) setTimeout(hideSuggest, 400); });
 </script>
+<script src="/fx/fx.js" defer></script>
 
 <script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

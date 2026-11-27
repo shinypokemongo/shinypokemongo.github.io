@@ -3,9 +3,10 @@
 # 한국어판의 "확인됨"은 한국어 폰 실측이라 영어·일본어엔 옮기지 않는다 → 화면에 "게임 문구 기준, 폰 미확인" 노란 상자
 # 게임 문구에 검색 키워드로 없는 것(진화 가능·즐겨찾기·파트너·@날씨)은 번역판에서 뺐다 — 추측 금지
 # 스크립트는 한국어판 로직을 옮긴 SCRIPT(문구는 T, 키워드는 K)로 통째로 바꾼다. 한국어판 로직을 고치면 여기도 고칠 것
+# 보관함 미리보기는 언어와 무관한 두 번째 <script>(analyze 결과만 읽음)라 그대로 남고, extra()가 키워드(PK)·예시 칸 이름만 바꾼다
 import json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from _i18n._이름 import by_key, names
+from _i18n._이름 import by_key, names, pokemon
 
 def kw(key):  # filter_key_* → (영어, 일본어)
     _, en, ja = by_key('filter_key_' + key)
@@ -378,6 +379,12 @@ def extra(src, li):
     w = k['w']
     src = src.replace('슈퍼리그면 결과 앞에 cp-1500&amp; 를 붙이세요.', 'SL_CP_NOTE')
     src = src.replace('<b>전설</b>', f'<b>{w["legend"]}</b>')
+    # 보관함 미리보기(따로 뺀 두 번째 스크립트): 키워드는 그 언어 게임 문구, 예시 칸 이름은 게임 이름으로
+    pk = {x: w[x] for x in ['shiny', 'legend', 'myth', 'shadow', 'purified', 'lucky', 'distance', 'year']}
+    src, n = re.subn(r'const PK = \{[^}]*\};', 'const PK = ' + json.dumps(pk, ensure_ascii=False) + ';', src)
+    assert n == 1, 'PK'
+    src = re.sub(r'\{n:(\d+),k:"[^"]*"', lambda m: '{n:%s,k:%s' % (m.group(1), json.dumps(pokemon(int(m.group(1)), li), ensure_ascii=False)), src)
+    src = src.replace('<a href="../">도구함</a>', f'<a href="/{("en", "ja")[li]}/">도구함</a>')
     return src
 
 def post(src, li):
@@ -389,6 +396,11 @@ def post(src, li):
     return src
 
 TABLE = {
+    '<h3>내 보관함이 이렇다면</h3>': ('<h3>If your storage looked like this</h3>', '<h3>ボックスがこうなら</h3>'),
+    '"{all}마리 중 <b>{n}마리</b> 남아요"': ('"<b>{n}</b> of {all} left"', '"{all}匹中 <b>{n}匹</b> が残ります"'),
+    '"미리보기에선 빼고 봤어요: {w}"': ('"Left out of this preview: {w}"', '"このプレビューでは除いて見ました：{w}"'),
+    '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
+    '>도구함</a>': ('>Tools</a>', '>ツール</a>'),
     '<title>이로치수집가 검색어 검사기</title>': ('<title>Search String Checker · Shiny Collector Tools</title>', '<title>検索ワードチェッカー · 色違いコレクター</title>'),
     '포켓몬고 <b>이로치 수집가</b> 도구함': ('Pokémon GO <b>Shiny Collector</b> Tools', 'ポケモンGO <b>色違いコレクター</b> ツール'),
     '포켓몬고 <b>이로치 수집가</b>': ('Pokémon GO <b>Shiny Collector</b>', 'ポケモンGO <b>色違いコレクター</b>'),

@@ -216,6 +216,20 @@ TABLE = {
     '<li>지금 CP가 이미 리그 한도를 넘은 개체는 레벨을 내릴 수 없어서 그 리그엔 못 써요.</li>': (
         '<li>A Pokémon whose current CP is already over the league cap cannot go down in level, so it cannot be used in that league.</li>',
         '<li>今のCPがすでにリーグ上限を超えている個体は、レベルを下げられないのでそのリーグでは使えません。</li>'),
+    # 2026-11-27 누름 반응·발밑 링크
+    'data-fx-step="포켓몬"': ('data-fx-step="Pokémon"', 'data-fx-step="ポケモン"'),
+    'data-fx-step="쓰는 곳"': ('data-fx-step="Use"', 'data-fx-step="用途"'),
+    'data-fx-step="레벨"': ('data-fx-step="Level"', 'data-fx-step="レベル"'),
+    'data-fx-step="개체"': ('data-fx-step="IVs"', 'data-fx-step="個体"'),
+    'data-fx-msg="개체값은 0~15까지예요"': ('data-fx-msg="IVs go from 0 to 15"', 'data-fx-msg="個体値は0〜15です"'),
+    '개체값 세 칸을 다 넣으면 여기에 결과가 나와요': ('Fill in all three IVs and the result shows up here', '個体値を3つとも入れると、ここに結果が出ます'),
+    '이 결과 링크 복사': ('Copy link to this result', 'この結果のリンクをコピー'),
+    '`${iv} 개체를 뺐어요`': ('`Removed ${iv}`', '`${iv}を外しました`'),
+    "'링크를 복사했어요'": ("'Link copied'", "'リンクをコピーしました'"),
+    "'주소창의 링크를 복사해 주세요'": ("'Copy the link from the address bar'", "'アドレスバーのリンクをコピーしてください'"),
+    '<div class="who">포켓몬고 <b>이로치 수집가</b></div>': ('<div class="who">Pokémon GO <b>Shiny Collector</b></div>', '<div class="who">ポケモンGO <b>色違いコレクター</b></div>'),
+    '<a href="/">도구함</a>': ('<a href="/en/">Tools</a>', '<a href="/ja/">ツール</a>'),
+    '닌텐도·나이언틱과 무관한 팬 도구입니다.': ('A fan-made tool, not affiliated with Nintendo or Niantic.', '任天堂・Nianticとは関係のないファン製ツールです。'),
     # 스크립트 안 문구
     '· 종족값 공 ${m.a} / 방 ${m.d} / 체 ${m.s}`': ('· Base Attack ${m.a} / Defense ${m.d} / HP ${m.s}`', '· 種族値 こうげき ${m.a} / ぼうぎょ ${m.d} / HP ${m.s}`'),
     '`지금 모습(${M[i].ko})`': ('`Now (${M[i].ko})`', '`今の姿（${M[i].ko}）`'),

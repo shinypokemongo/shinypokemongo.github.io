@@ -108,6 +108,8 @@ TABLE = {
     '`${names.join("·")}까지 같은 식으로 곱해진다면 <b>약 ${fx(all)}</b>. ${S.party ? "팀 파워는 그 한 방에만요." : "확인된 적은 없는 계산이에요."}`': (
         '`If ${names.join(" and ")} multiplied the same way: <b>about ${fx(all)}</b>. ${S.party ? "Party Power only for that one hit." : "This calculation has never been confirmed."}`',
         '`${names.join("・")}まで同じように掛け算されるなら<b>約${fx(all)}</b>。${S.party ? "チームパワーはその1発だけです。" : "確認されたことのない計算です。"}`'),
+    # 2026-11-27 반응 다듬기(결과 링크)
+    '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
 }
 DESC = ('Pokémon GO raid damage multiplier stacker: type, same-type bonus, weather, Shadow, Mega and friendship — see what really multiplies and what is a trap.',
         'ポケモンGOのレイドダメージ倍率を積み上げる計算機。タイプ相性・タイプ一致・天候・シャドウ・メガ・フレンドで何倍になるかがわかります。')

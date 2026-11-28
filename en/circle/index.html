@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Circle-Lock Throw Practice · Shiny Collector Tools", "description": "Practice the circle-lock throw for Pokémon GO in your browser: freeze the circle, wait for the attack, and land Nice, Great and Excellent throws in a row.", "url": "https://shinypokemongo.github.io/en/circle/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the circle-lock throw in Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "You freeze the circle at the size you want, throw while the Pokémon is attacking, and hit the same size every time. Just holding the ball shrinks the circle; let go at the size you want and the circle disappears but stays at that size."}}, {"@type": "Question", "name": "When should you throw the ball with circle lock?", "acceptedAnswer": {"@type": "Answer", "text": "Throw 1 second before the attack ends. The ball takes about 1 second to fly, so if you wait to see the attack end, you're too late. The Pokémon has to be still when the ball arrives, not when you throw."}}, {"@type": "Question", "name": "How do you use this practice tool?", "acceptedAnswer": {"@type": "Answer", "text": "Press and hold the ball to shrink the circle and let go; when the Pokémon starts attacking, grab the ball and throw 1 second before the attack ends. Start at Nice; three hits in a row moves you up a level. You can practice with a normal or Shadow Pokémon and a short 0.8 s or long 1.8 s attack, and the streak only counts throws made during an attack."}}, {"@type": "Question", "name": "How is it different from the real game?", "acceptedAnswer": {"@type": "Answer", "text": "Each Pokémon's attack differs in length and shape, and Shadow Pokémon attack much more often. Here you only practice normal/Shadow and short/long attacks, so in the game, watch how your target's attack ends once or twice first. Curveballs are not included."}}]}</script>
 <title>Circle-Lock Throw Practice · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +80,13 @@
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--ball); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqh { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 13px; font-size: 14px; color: var(--dim); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 14px; color: var(--dim); font-size: 14px; }
 
@@ -220,6 +234,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">Circle lock, <em>until it's in your fingers</em></h2>
     <p class="lede">Watching a video doesn't make your hands follow, so this lets you practice right here. Start at Nice; three hits in a row moves you up a level. No Poké Balls wasted.</p>
+    <h3 class="faqh">Frequently asked questions</h3>
+    <details class="faq"><summary>What is the circle-lock throw in Pokémon GO?</summary><div>You freeze the circle at the size you want, throw while the Pokémon is attacking, and hit the same size every time. Just holding the ball shrinks the circle; let go at the size you want and the circle disappears but stays at that size.</div></details>
+    <details class="faq"><summary>When should you throw the ball with circle lock?</summary><div>Throw 1 second before the attack ends. The ball takes about 1 second to fly, so if you wait to see the attack end, you're too late. The Pokémon has to be still when the ball arrives, not when you throw.</div></details>
+    <details class="faq"><summary>How do you use this practice tool?</summary><div>Press and hold the ball to shrink the circle and let go; when the Pokémon starts attacking, grab the ball and throw 1 second before the attack ends. Start at Nice; three hits in a row moves you up a level. You can practice with a normal or Shadow Pokémon and a short 0.8 s or long 1.8 s attack, and the streak only counts throws made during an attack.</div></details>
+    <details class="faq"><summary>How is it different from the real game?</summary><div>Each Pokémon's attack differs in length and shape, and Shadow Pokémon attack much more often. Here you only practice normal/Shadow and short/long attacks, so in the game, watch how your target's attack ends once or twice first. Curveballs are not included.</div></details>
   </section>
 
   <footer>
@@ -244,8 +263,15 @@
   const gradeOf = (rho) => (rho <= 0.3 ? 2 : rho <= 0.7 ? 1 : 0);
 
   const S = { stage: 0, long: false, shadow: false, aid: true, streak: 0, best: 0, n: 0, ok: 0 };
-  try { const o = JSON.parse(localStorage.getItem("circlelock-en") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; } catch (e) {}
-  const save = () => { try { localStorage.setItem("circlelock-en", JSON.stringify({ best: S.best, stage: S.stage })); } catch (e) {} };
+  try { const o = JSON.parse(localStorage.getItem("circlelock-en") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; if (o.shadow === true) S.shadow = true; if (o.long === true) S.long = true; if (o.aid === false) S.aid = false; } catch (e) {}
+  try {
+    const P = new URLSearchParams(location.search), low = (k) => (P.get(k) || "").trim().toLowerCase();
+    const lv = ["nice", "great", "excellent"].indexOf(low("level")); if (lv >= 0) S.stage = lv;
+    if (low("mon") === "shadow") S.shadow = true; else if (low("mon") === "normal") S.shadow = false;
+    if (low("len") === "long") S.long = true; else if (low("len") === "short") S.long = false;
+    if (low("hint") === "0") S.aid = false; else if (low("hint") === "1") S.aid = true;
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("circlelock-en", JSON.stringify({ best: S.best, stage: S.stage, shadow: S.shadow, long: S.long, aid: S.aid })); } catch (e) {} };
 
   let W = 0, H = 0;
   const geo = () => ({ tx: W / 2, ty: H * 0.36, R0: Math.min(W * 0.17, H * 0.14, 80), hx: W / 2, hy: H * 0.85, br: Math.min(34, W * 0.085) });
@@ -458,14 +484,19 @@
     $("streak").firstElementChild.textContent = S.stage < 2 || S.streak <= 3 ? "Streak" : `Streak ${S.streak}`;
   }
   $("grade").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.stage = +b.dataset.g; S.streak = 0; save(); paintStage(); say("", GRADES[S.stage].ko, S.stage === 0 ? "You can let go after shrinking the circle just a little. First learn to throw during the attack so the ball arrives after it ends." : `Let go once the circle is inside the dotted line. Three in a row ${S.stage === 1 ? "moves you up to Excellent." : "and you're done."}`); });
-  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "Long attack" : "Short attack", S.long ? "The attack lasts longer than the ball's flight. Throw as soon as it starts and it gets knocked away. Grab, wait, and throw 1 second before it ends." : "The attack is short, so throwing right when it starts will hit."); });
-  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "Shadow Pokémon" : "Normal Pokémon", S.shadow ? "It attacks nonstop. Miss one and another comes soon, so with the circle shrunk you get plenty of chances. But throw while it's still and it almost always knocks the ball away." : "It only attacks now and then. Shrink the circle and wait calmly."); });
-  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; });
+  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; save(); $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "Long attack" : "Short attack", S.long ? "The attack lasts longer than the ball's flight. Throw as soon as it starts and it gets knocked away. Grab, wait, and throw 1 second before it ends." : "The attack is short, so throwing right when it starts will hit."); });
+  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; save(); $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "Shadow Pokémon" : "Normal Pokémon", S.shadow ? "It attacks nonstop. Miss one and another comes soon, so with the circle shrunk you get plenty of chances. But throw while it's still and it almost always knocks the ball away." : "It only attacks now and then. Shrink the circle and wait calmly."); });
+  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; save(); });
+  function paintOpts() {
+    $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "shadow") === S.shadow)));
+    $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "long") === S.long)));
+    $("aid").checked = S.aid;
+  }
 
   let last = 0;
   function frame(ts) { const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; update(dt); draw(); requestAnimationFrame(frame); }
   addEventListener("resize", resize);
-  resize(); paintStage(); requestAnimationFrame(frame);
+  resize(); paintStage(); paintOpts(); requestAnimationFrame(frame);
 </script>
 <script src="/fx/fx.js" defer></script>
 

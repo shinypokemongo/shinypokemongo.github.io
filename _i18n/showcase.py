@@ -65,6 +65,8 @@ def extra(src, li):
 def post(src, li):
     # 기본 예시(에레키블)
     ele = by_key('pokemon_name_0466')[1 + li]
+    for ko in ('알로라', '가라르', '히스이', '팔데아'):
+        src = src.replace(f'"{ko}", "', '"' + ''.join(chr(92) + 'u%04x' % ord(c) for c in ko) + '", "')
     return src.replace('value="에레키블"', f'value="{ele}"').replace('(예: 에레키블)', f'(e.g. {ele})' if li == 0 else f'（例：{ele}）')
 
 TABLE = {
@@ -158,6 +160,24 @@ TABLE = {
     '이 결과 링크 복사': ('Copy link to this result', 'この結果のリンクをコピー'),
     'data-fx-msg="개체값은 0~15까지예요"': ('data-fx-msg="IVs go from 0 to 15"', 'data-fx-msg="個体値は0〜15です"'),
     '<span class="rlab">최근</span>': ('<span class="rlab">Recent</span>', '<span class="rlab">最近</span>'),
+    # 2026-11-28 활용성 — 뭘 키울까로 넘기기 · 자주 묻는 질문
+    '이 포켓몬 뭘 키울까에서 보기': ('Open this Pokémon in Which to Power Up?', 'このポケモンを「どれを育てる？」で見る'),
+    '쇼케이스 점수는 어떻게 계산하나요?': ('How is a Showcase score calculated?', 'おひろめのスコアはどう計算しますか？'),
+    '만점은 1,178점입니다. 키 800점 + 몸무게 150점 + 개체값 50점에, 크기가 XXL이면 178점이 따로 더해져요. 키는 그 포켓몬이 가질 수 있는 가장 큰 키에 얼마나 가까운지, 몸무게는 최대 몸무게에 얼마나 가까운지로 정해지고, 개체값은 세 값의 합 ÷ 45 × 50입니다.': (
+        'The maximum is 1,178 points: 800 for height + 150 for weight + 50 for IVs, plus a separate 178 when the size is XXL. Height is scored by how close it is to the largest height that Pokémon can have, weight by how close it is to its maximum weight, and IVs are the sum of the three values ÷ 45 × 50.',
+        '満点は1,178点です。高さ800点 + 重さ150点 + 個体値50点に、サイズがXXLなら178点が別に加算されます。高さはそのポケモンがなれる最大の高さにどれだけ近いか、重さは最大の重さにどれだけ近いかで決まり、個体値は3つの値の合計 ÷ 45 × 50です。'),
+    '이 계산기에는 무엇을 넣으면 되나요?': ('What do I enter in this calculator?', 'この計算機には何を入れればいいですか？'),
+    '포켓몬을 고르고 키·몸무게·개체값을 넣으면 점수를 계산합니다. 키·몸무게는 포켓몬 정보 화면, 개체값은 평가 화면의 값을 그대로 넣으세요. 크기에 XXL이라고 뜨면 XXL 칸을 체크합니다.': (
+        'Pick a Pokémon and enter its height, weight and IVs to get the score. Enter height and weight from the Pokémon info screen, and IVs from the appraisal screen, exactly as shown. If its size shows XXL, tick the XXL box.',
+        'ポケモンを選んで高さ・重さ・個体値を入れるとスコアを計算します。高さ・重さはポケモンの詳細画面、個体値はポケモン評価の画面の値をそのまま入れてください。サイズにXXLと表示されるなら、XXLの欄にチェックを入れます。'),
+    '개체값 100%면 쇼케이스에서 유리한가요?': ('Does a 100% IV Pokémon do better in a Showcase?', '個体値100%ならおひろめで有利ですか？'),
+    '개체값은 100%여도 50점이라 비중이 작아요. 키가 800점으로 점수의 거의 전부라 쇼케이스는 사실상 키 싸움입니다. XXL이 아니면 아무리 커도 1,000점을 못 넘습니다.': (
+        'Even a 100% Pokémon only gets 50 points for IVs, so it matters little. Height is worth 800 points, almost the whole score, so a Showcase is really a height contest. Without XXL, no Pokémon can pass 1,000 points however big it is.',
+        '個体値は100%でも50点なので比重は小さめです。高さが800点でスコアのほとんどなので、おひろめは実質的に高さ勝負です。XXLでなければ、どんなに大きくても1,000点を超えません。'),
+    '계산한 점수가 게임 점수와 몇 점 다른 이유는 무엇인가요?': ('Why is the calculated score a few points off the in-game score?', '計算したスコアがゲームのスコアと数点ずれるのはなぜですか？'),
+    '화면의 키·몸무게는 소수 둘째 자리에서 반올림된 값이라, 점수는 몇 점 범위로만 맞힐 수 있어요. 그래서 결과에 점수 범위를 같이 보여 줍니다.': (
+        'The height and weight on screen are rounded to two decimals, so the score can only be pinned down to a range of a few points. That is why the result also shows a score range.',
+        '画面の高さ・重さは小数第2位で四捨五入された値なので、スコアは数点の幅でしか当てられません。そのため結果にスコアの幅も一緒に表示します。'),
 }
 DESC = ('Pokémon GO PokéStop Showcase score calculator: enter height, weight and IVs to get the score, using the formula from the game data.',
         'ポケモンGOのポケストップおひろめスコア計算機。高さ・重さ・個体値を入れると、ゲームデータの計算式でスコアがわかります。')

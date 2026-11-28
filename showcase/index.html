@@ -19,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 쇼케이스 계산기", "description": "포켓몬고 쇼케이스 점수 계산기. 키·몸무게·개체값을 넣으면 점수와 흘린 점수를 알려줍니다. 공식은 게임 데이터에서 직접 꺼냈어요.", "url": "https://shinypokemongo.github.io/showcase/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "쇼케이스 점수는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "만점은 1,178점입니다. 키 800점 + 몸무게 150점 + 개체값 50점에, 크기가 XXL이면 178점이 따로 더해져요. 키는 그 포켓몬이 가질 수 있는 가장 큰 키에 얼마나 가까운지, 몸무게는 최대 몸무게에 얼마나 가까운지로 정해지고, 개체값은 세 값의 합 ÷ 45 × 50입니다."}}, {"@type": "Question", "name": "이 계산기에는 무엇을 넣으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "포켓몬을 고르고 키·몸무게·개체값을 넣으면 점수를 계산합니다. 키·몸무게는 포켓몬 정보 화면, 개체값은 평가 화면의 값을 그대로 넣으세요. 크기에 XXL이라고 뜨면 XXL 칸을 체크합니다."}}, {"@type": "Question", "name": "개체값 100%면 쇼케이스에서 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "개체값은 100%여도 50점이라 비중이 작아요. 키가 800점으로 점수의 거의 전부라 쇼케이스는 사실상 키 싸움입니다. XXL이 아니면 아무리 커도 1,000점을 못 넘습니다."}}, {"@type": "Question", "name": "계산한 점수가 게임 점수와 몇 점 다른 이유는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "화면의 키·몸무게는 소수 둘째 자리에서 반올림된 값이라, 점수는 몇 점 범위로만 맞힐 수 있어요. 그래서 결과에 점수 범위를 같이 보여 줍니다."}}]}</script>
 <title>이로치수집가 쇼케이스 계산기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,7 +118,9 @@
   .recent .rlab { flex: none; font-size: 13px; color: var(--dim); font-weight: 700; margin-right: 2px; }
   .recent button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 700; cursor: pointer; }
   .recent button:hover { border-color: var(--gold); }
-  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  .sharerow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface); font-size: 14px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .sharerow a:hover { border-color: var(--gold); }
   .sharerow button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface); font-size: 14px; font-weight: 700; cursor: pointer; }
   .sharerow button:hover { border-color: var(--gold); }
   .monmeta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); min-height: 1.4em; }
@@ -147,6 +156,14 @@
   .rule { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
   .rule b { font-family: var(--mono); font-size: 20px; line-height: 1.2; }
   .rule b small { display: block; font-family: var(--body); font-size: 12.5px; color: var(--dim); font-weight: 600; }
+
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14px; }
 
   footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
   footer a { display: inline-block; padding-block: 10px; }
@@ -187,15 +204,15 @@
         <div class="monmeta" id="meta"></div>
       </div>
       <div class="grid2">
-        <div class="field"><label for="h">키 (m)</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.74" data-fx-state></div>
-        <div class="field"><label for="w">몸무게 (kg)</label><input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="208.35" data-fx-state></div>
+        <div class="field"><label for="h">키 (m)</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.74" data-fx-state data-fx-param="h"></div>
+        <div class="field"><label for="w">몸무게 (kg)</label><input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="208.35" data-fx-state data-fx-param="w"></div>
       </div>
       <div class="grid3" data-fx-advance>
-        <div class="field"><label for="a">공격</label><input id="a" type="number" inputmode="numeric" min="0" max="15" value="14" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
-        <div class="field"><label for="d">방어</label><input id="d" type="number" inputmode="numeric" min="0" max="15" value="15" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
-        <div class="field"><label for="s">HP</label><input id="s" type="number" inputmode="numeric" min="0" max="15" value="15" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
+        <div class="field"><label for="a">공격</label><input id="a" type="number" inputmode="numeric" min="0" max="15" data-fx-param="atk" value="14" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
+        <div class="field"><label for="d">방어</label><input id="d" type="number" inputmode="numeric" min="0" max="15" data-fx-param="def" value="15" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
+        <div class="field"><label for="s">HP</label><input id="s" type="number" inputmode="numeric" min="0" max="15" data-fx-param="hp" value="15" data-fx-iv data-fx-max="15" data-fx-msg="개체값은 0~15까지예요" data-fx-state></div>
       </div>
-      <label class="check"><input type="checkbox" id="xxl" checked data-fx-state> 크기에 XXL이라고 떠요 <small id="xxlhint"></small></label>
+      <label class="check"><input type="checkbox" id="xxl" checked data-fx-state data-fx-param="xxl"> 크기에 XXL이라고 떠요 <small id="xxlhint"></small></label>
       <div class="monmeta">키·몸무게는 포켓몬 정보 화면, 개체값은 평가 화면의 값을 그대로 넣으세요.</div>
     </div>
   </section>
@@ -210,7 +227,7 @@
       <div class="part"><span class="dot" style="background:var(--xxl)"></span><span>XXL 보너스</span><span class="v" id="px" data-fx-roll></span></div>
     </div>
     <div class="tip" id="tip"></div>
-    <div class="sharerow"><button type="button" data-fx-share="#calcsec">이 결과 링크 복사</button></div>
+    <div class="sharerow"><a id="topick" href="../pick/">이 포켓몬 뭘 키울까에서 보기</a><button type="button" data-fx-share="#calcsec">이 결과 링크 복사</button></div>
   </section>
 
   <nav class="go" aria-label="더 보기">
@@ -233,6 +250,12 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">내 포켓몬, 쇼케이스 <em>몇 점</em>일까</h2>
     <p class="lede">포켓몬을 고르고 키·몸무게·개체값을 넣으면 점수를 계산합니다. 점수 공식은 게임 데이터에서 직접 꺼냈고, 실제 쇼케이스 점수 3건과 맞춰 봤어요.</p>
+    <div class="faqs">
+      <details class="faq"><summary>쇼케이스 점수는 어떻게 계산하나요?</summary><div>만점은 1,178점입니다. 키 800점 + 몸무게 150점 + 개체값 50점에, 크기가 XXL이면 178점이 따로 더해져요. 키는 그 포켓몬이 가질 수 있는 가장 큰 키에 얼마나 가까운지, 몸무게는 최대 몸무게에 얼마나 가까운지로 정해지고, 개체값은 세 값의 합 ÷ 45 × 50입니다.</div></details>
+      <details class="faq"><summary>이 계산기에는 무엇을 넣으면 되나요?</summary><div>포켓몬을 고르고 키·몸무게·개체값을 넣으면 점수를 계산합니다. 키·몸무게는 포켓몬 정보 화면, 개체값은 평가 화면의 값을 그대로 넣으세요. 크기에 XXL이라고 뜨면 XXL 칸을 체크합니다.</div></details>
+      <details class="faq"><summary>개체값 100%면 쇼케이스에서 유리한가요?</summary><div>개체값은 100%여도 50점이라 비중이 작아요. 키가 800점으로 점수의 거의 전부라 쇼케이스는 사실상 키 싸움입니다. XXL이 아니면 아무리 커도 1,000점을 못 넘습니다.</div></details>
+      <details class="faq"><summary>계산한 점수가 게임 점수와 몇 점 다른 이유는 무엇인가요?</summary><div>화면의 키·몸무게는 소수 둘째 자리에서 반올림된 값이라, 점수는 몇 점 범위로만 맞힐 수 있어요. 그래서 결과에 점수 범위를 같이 보여 줍니다.</div></details>
+    </div>
   </section>
 
   <footer>
@@ -338,6 +361,7 @@
     const r = find();
     if (!r) { $("meta").textContent = "목록에 없는 이름이에요. 한글 정식 이름으로 입력해 보세요."; return; }
     const [dex, name, H, W, XL, XX] = r;
+    $("topick").href = PICK + "?mon=" + dex;
     const h = num("h"), w = num("w");
     const iv = clampIv(num("a")) + clampIv(num("d")) + clampIv(num("s"));
     const canXxl = XX > XL + 1e-9;
@@ -367,7 +391,45 @@
     $("tip").textContent = v < 1 ? "거의 만점이에요. 이 포켓몬으로는 더 올릴 데가 없어요."
       : `가장 많이 흘린 건 ${k}: ${v.toFixed(0)}점. ${k === "키" ? "같은 종에서 더 큰 걸 찾는 게 제일 빨라요." : k === "XXL 보너스" ? "XXL 한 마리가 이 차이를 한 번에 뒤집어요." : k === "몸무게" ? "키가 같다면 더 무거운 쪽이 이겨요." : "개체값은 최대 50점이라 키·몸무게가 먼저예요."}`;
   }
-  ["mon", "h", "w", "a", "d", "s"].forEach((id) => $(id).addEventListener("input", () => { if (id === "mon" || id === "h") userTouchedXxl = false; if (id === "mon") drawSuggest(); calc(); }));
+  ["mon", "h", "w", "a", "d", "s"].forEach((id) => $(id).addEventListener("input", (e) => { if (id === "mon" || id === "h") userTouchedXxl = false; if (id === "mon" && e.isTrusted !== false) drawSuggest(); calc(); }));
+  // 뭘 키울까로 넘기기 — 번역판은 그 언어판으로 (2026-11-28)
+  const LANG2 = (document.documentElement.lang || "ko").slice(0, 2);
+  const PICK = LANG2 === "en" || LANG2 === "ja" ? `/${LANG2}/pick/` : "../pick/";
+  // 주소로 값 채우기: ?mon=이름·도감번호 (키·몸무게·개체값·xxl은 공용 키트가 data-fx-param으로 채운다)
+  const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(""); } })();
+  const norm = (t) => String(t).normalize("NFKC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}♀♂]/gu, "");
+  const REG = [["a", "알로라", "alolan", "alola", "アローラ"], ["g", "가라르", "galarian", "galar", "ガラル"], ["h", "히스이", "hisuian", "hisui", "ヒスイ"], ["p", "팔데아", "paldean", "paldea", "パルデア"]];
+  const regOf = (r) => (icon(r).match(/-([aghp])\.webp$/) || [])[1] || "";
+  const byDex = (dex, reg) => DATA.find((r) => r[0] === dex && regOf(r) === (reg || "")) || (reg ? null : DATA.find((r) => r[0] === dex)) || null;
+  function monLocal(q) {
+    const t = q.trim().replace(/^#/, "");
+    if (/^\d{1,4}$/.test(t)) return byDex(+t);
+    if (byName.has(q.trim())) return byName.get(q.trim());
+    const n = norm(q); if (!n) return null;
+    return DATA.find((r) => norm(r[1]) === n) || null;
+  }
+  function monAlt(q, names) {
+    let n = norm(q), reg = "";
+    for (const [k, ...pre] of REG) { const p = pre.map(norm).find((x) => n.startsWith(x) && n.length > x.length); if (p) { reg = k; n = n.slice(p.length); break; } }
+    const find1 = (m) => { for (const dex in names) if (names[dex].some((x) => norm(x) === m)) return +dex; return 0; };
+    let dex = find1(n);
+    if (!dex && reg) { reg = ""; dex = find1(norm(q)); }
+    return dex ? byDex(dex, reg) : null;
+  }
+  function setMon(r) {
+    if (!r) return;
+    $("mon").value = r[1];
+    if (!QS.get("h")) $("h").value = "";
+    if (!QS.get("w")) $("w").value = "";
+    calc();
+    const x = QS.get("xxl");
+    if (x !== null && x !== "") { $("xxl").checked = x === "1" || x === "true"; userTouchedXxl = true; calc(); }
+  }
+  if (QS.get("mon")) {
+    const q = QS.get("mon"), r = monLocal(q);
+    if (r) setMon(r);
+    else if (!/^[#\d\s]*$/.test(q)) fetch("names.json").then((x) => x.json()).then((names) => setMon(monAlt(q, names))).catch(() => {});
+  }
   calc();
   // 최근 고른 포켓몬(이 기기에만 저장) · 결과 링크로 열었을 때 이름 추천 칸 닫기 — 2026-11-27 화면 반응
   const RKEY = "showcase-" + (document.documentElement.lang || "ko");

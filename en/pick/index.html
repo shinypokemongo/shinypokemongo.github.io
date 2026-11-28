@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Which to Power Up? · Shiny Collector Tools", "description": "Pokémon GO IV comparison: pick which of the same Pokémon to power up for raids or GO Battle League, with the Stardust needed.", "url": "https://shinypokemongo.github.io/en/pick/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I enter in this IV comparison tool?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a Pokémon, then enter the Attack, Defense and HP IVs (0–15) of each one you have. Add the CP too and it works out the current level to give the Stardust needed to the target level; left blank, level 20 is assumed."}}, {"@type": "Question", "name": "How does it compare Pokémon for raids?", "acceptedAnswer": {"@type": "Answer", "text": "Since it is the same Pokémon, moves are assumed to be the same; only Attack, Defense and HP at the target level are compared. In big-group raids Attack is weighted heavily, and for small groups and solo, staying power counts too. Shadow Pokémon are calculated as dealing 1.2× damage and taking 1.2× damage."}}, {"@type": "Question", "name": "How is the GO Battle League IV rank calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It compares Attack × Defense × HP (stat product) at the highest level under the CP cap. The rank is its place among all 4,096 IV combinations of the same Pokémon. CMP and breakpoints against specific opponents are not reflected."}}, {"@type": "Question", "name": "Which one does it pick when they are about the same?", "acceptedAnswer": {"@type": "Answer", "text": "If the difference is within 1%, it picks the one that needs less Stardust (Lucky, or already powered up)."}}]}</script>
 <title>Which to Power Up? · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +164,15 @@
   .row.new { border-color: var(--pick); transition: border-color .6s; }
   .empty { margin: 0; padding: 22px 18px; border-radius: 16px; border: 1px dashed var(--line); background: var(--surface); text-align: center; font-size: 14px; color: var(--dim); }
   .share { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--pick-line); background: var(--surface); color: var(--pick); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .next { display: flex; flex-wrap: wrap; gap: 8px; }
+  .next a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 700; font-size: 14px; text-decoration: none; }
+  .next a::after { content: "\203A"; font-size: 16px; line-height: 1; margin-top: -2px; color: var(--pick); }
+  .next a:hover { border-color: var(--pick); }
+  .about ul + h2 { margin-top: 10px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { padding: 12px 14px; font-weight: 700; color: var(--text); cursor: pointer; line-height: 1.5; }
+  .faq[open] summary { color: var(--pick); }
+  .faq > div { padding: 0 14px 14px; line-height: 1.65; }
   footer { color: var(--dim); font-size: 13px; display: grid; gap: 2px; }
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--pick); }
@@ -261,6 +277,7 @@
       </table>
     </div>
     <button type="button" class="share" id="share" data-fx-copy>Copy link to this result</button>
+    <div class="next" id="next" hidden></div>
   </section>
   </div>
 
@@ -278,6 +295,11 @@
       <li>Who moves first when Attack ties (CMP) and breakpoints against specific opponents are not reflected.</li>
       <li>A Pokémon whose current CP is already over the league cap cannot go down in level, so it cannot be used in that league.</li>
     </ul>
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>What do I enter in this IV comparison tool?</summary><div>Pick a Pokémon, then enter the Attack, Defense and HP IVs (0–15) of each one you have. Add the CP too and it works out the current level to give the Stardust needed to the target level; left blank, level 20 is assumed.</div></details>
+    <details class="faq"><summary>How does it compare Pokémon for raids?</summary><div>Since it is the same Pokémon, moves are assumed to be the same; only Attack, Defense and HP at the target level are compared. In big-group raids Attack is weighted heavily, and for small groups and solo, staying power counts too. Shadow Pokémon are calculated as dealing 1.2× damage and taking 1.2× damage.</div></details>
+    <details class="faq"><summary>How is the GO Battle League IV rank calculated?</summary><div>It compares Attack × Defense × HP (stat product) at the highest level under the CP cap. The rank is its place among all 4,096 IV combinations of the same Pokémon. CMP and breakpoints against specific opponents are not reflected.</div></details>
+    <details class="faq"><summary>Which one does it pick when they are about the same?</summary><div>If the difference is within 1%, it picks the one that needs less Stardust (Lucky, or already powered up).</div></details>
   </section>
 
   <footer>
@@ -288,6 +310,8 @@
 </div>
 
 <script>
+const ALT = [["Bulbasaur","Ivysaur","Venusaur","Charmander","Charmeleon","Charizard","Squirtle","Wartortle","Blastoise","Caterpie","Metapod","Butterfree","Weedle","Kakuna","Beedrill","Pidgey","Pidgeotto","Pidgeot","Rattata","Raticate","Spearow","Fearow","Ekans","Arbok","Pikachu","Raichu","Sandshrew","Sandslash","Nidoran♀","Nidorina","Nidoqueen","Nidoran♂","Nidorino","Nidoking","Clefairy","Clefable","Vulpix","Ninetales","Jigglypuff","Wigglytuff","Zubat","Golbat","Oddish","Gloom","Vileplume","Paras","Parasect","Venonat","Venomoth","Diglett","Dugtrio","Meowth","Persian","Psyduck","Golduck","Mankey","Primeape","Growlithe","Arcanine","Poliwag","Poliwhirl","Poliwrath","Abra","Kadabra","Alakazam","Machop","Machoke","Machamp","Bellsprout","Weepinbell","Victreebel","Tentacool","Tentacruel","Geodude","Graveler","Golem","Ponyta","Rapidash","Slowpoke","Slowbro","Magnemite","Magneton","Farfetch'd","Doduo","Dodrio","Seel","Dewgong","Grimer","Muk","Shellder","Cloyster","Gastly","Haunter","Gengar","Onix","Drowzee","Hypno","Krabby","Kingler","Voltorb","Electrode","Exeggcute","Exeggutor","Cubone","Marowak","Hitmonlee","Hitmonchan","Lickitung","Koffing","Weezing","Rhyhorn","Rhydon","Chansey","Tangela","Kangaskhan","Horsea","Seadra","Goldeen","Seaking","Staryu","Starmie","Mr. Mime","Scyther","Jynx","Electabuzz","Magmar","Pinsir","Tauros","Magikarp","Gyarados","Lapras","Ditto","Eevee","Vaporeon","Jolteon","Flareon","Porygon","Omanyte","Omastar","Kabuto","Kabutops","Aerodactyl","Snorlax","Articuno","Zapdos","Moltres","Dratini","Dragonair","Dragonite","Mewtwo","Mew","Chikorita","Bayleef","Meganium","Cyndaquil","Quilava","Typhlosion","Totodile","Croconaw","Feraligatr","Sentret","Furret","Hoothoot","Noctowl","Ledyba","Ledian","Spinarak","Ariados","Crobat","Chinchou","Lanturn","Pichu","Cleffa","Igglybuff","Togepi","Togetic","Natu","Xatu","Mareep","Flaaffy","Ampharos","Bellossom","Marill","Azumarill","Sudowoodo","Politoed","Hoppip","Skiploom","Jumpluff","Aipom","Sunkern","Sunflora","Yanma","Wooper","Quagsire","Espeon","Umbreon","Murkrow","Slowking","Misdreavus","Unown","Wobbuffet","Girafarig","Pineco","Forretress","Dunsparce","Gligar","Steelix","Snubbull","Granbull","Qwilfish","Scizor","Shuckle","Heracross","Sneasel","Teddiursa","Ursaring","Slugma","Magcargo","Swinub","Piloswine","Corsola","Remoraid","Octillery","Delibird","Mantine","Skarmory","Houndour","Houndoom","Kingdra","Phanpy","Donphan","Porygon2","Stantler","Smeargle","Tyrogue","Hitmontop","Smoochum","Elekid","Magby","Miltank","Blissey","Raikou","Entei","Suicune","Larvitar","Pupitar","Tyranitar","Lugia","Ho-Oh","Celebi","Treecko","Grovyle","Sceptile","Torchic","Combusken","Blaziken","Mudkip","Marshtomp","Swampert","Poochyena","Mightyena","Zigzagoon","Linoone","Wurmple","Silcoon","Beautifly","Cascoon","Dustox","Lotad","Lombre","Ludicolo","Seedot","Nuzleaf","Shiftry","Taillow","Swellow","Wingull","Pelipper","Ralts","Kirlia","Gardevoir","Surskit","Masquerain","Shroomish","Breloom","Slakoth","Vigoroth","Slaking","Nincada","Ninjask","Shedinja","Whismur","Loudred","Exploud","Makuhita","Hariyama","Azurill","Nosepass","Skitty","Delcatty","Sableye","Mawile","Aron","Lairon","Aggron","Meditite","Medicham","Electrike","Manectric","Plusle","Minun","Volbeat","Illumise","Roselia","Gulpin","Swalot","Carvanha","Sharpedo","Wailmer","Wailord","Numel","Camerupt","Torkoal","Spoink","Grumpig","Spinda","Trapinch","Vibrava","Flygon","Cacnea","Cacturne","Swablu","Altaria","Zangoose","Seviper","Lunatone","Solrock","Barboach","Whiscash","Corphish","Crawdaunt","Baltoy","Claydol","Lileep","Cradily","Anorith","Armaldo","Feebas","Milotic","Castform","Kecleon","Shuppet","Banette","Duskull","Dusclops","Tropius","Chimecho","Absol","Wynaut","Snorunt","Glalie","Spheal","Sealeo","Walrein","Clamperl","Huntail","Gorebyss","Relicanth","Luvdisc","Bagon","Shelgon","Salamence","Beldum","Metang","Metagross","Regirock","Regice","Registeel","Latias","Latios","Kyogre","Groudon","Rayquaza","Jirachi","Deoxys","Turtwig","Grotle","Torterra","Chimchar","Monferno","Infernape","Piplup","Prinplup","Empoleon","Starly","Staravia","Staraptor","Bidoof","Bibarel","Kricketot","Kricketune","Shinx","Luxio","Luxray","Budew","Roserade","Cranidos","Rampardos","Shieldon","Bastiodon","Burmy","Wormadam","Mothim","Combee","Vespiquen","Pachirisu","Buizel","Floatzel","Cherubi","Cherrim","Shellos","Gastrodon","Ambipom","Drifloon","Drifblim","Buneary","Lopunny","Mismagius","Honchkrow","Glameow","Purugly","Chingling","Stunky","Skuntank","Bronzor","Bronzong","Bonsly","Mime Jr.","Happiny","Chatot","Spiritomb","Gible","Gabite","Garchomp","Munchlax","Riolu","Lucario","Hippopotas","Hippowdon","Skorupi","Drapion","Croagunk","Toxicroak","Carnivine","Finneon","Lumineon","Mantyke","Snover","Abomasnow","Weavile","Magnezone","Lickilicky","Rhyperior","Tangrowth","Electivire","Magmortar","Togekiss","Yanmega","Leafeon","Glaceon","Gliscor","Mamoswine","Porygon-Z","Gallade","Probopass","Dusknoir","Froslass","Rotom","Uxie","Mesprit","Azelf","Dialga","Palkia","Heatran","Regigigas","Giratina","Cresselia","Phione","Manaphy","Darkrai","Shaymin","Arceus","Victini","Snivy","Servine","Serperior","Tepig","Pignite","Emboar","Oshawott","Dewott","Samurott","Patrat","Watchog","Lillipup","Herdier","Stoutland","Purrloin","Liepard","Pansage","Simisage","Pansear","Simisear","Panpour","Simipour","Munna","Musharna","Pidove","Tranquill","Unfezant","Blitzle","Zebstrika","Roggenrola","Boldore","Gigalith","Woobat","Swoobat","Drilbur","Excadrill","Audino","Timburr","Gurdurr","Conkeldurr","Tympole","Palpitoad","Seismitoad","Throh","Sawk","Sewaddle","Swadloon","Leavanny","Venipede","Whirlipede","Scolipede","Cottonee","Whimsicott","Petilil","Lilligant","Basculin","Sandile","Krokorok","Krookodile","Darumaka","Darmanitan","Maractus","Dwebble","Crustle","Scraggy","Scrafty","Sigilyph","Yamask","Cofagrigus","Tirtouga","Carracosta","Archen","Archeops","Trubbish","Garbodor","Zorua","Zoroark","Minccino","Cinccino","Gothita","Gothorita","Gothitelle","Solosis","Duosion","Reuniclus","Ducklett","Swanna","Vanillite","Vanillish","Vanilluxe","Deerling","Sawsbuck","Emolga","Karrablast","Escavalier","Foongus","Amoonguss","Frillish","Jellicent","Alomomola","Joltik","Galvantula","Ferroseed","Ferrothorn","Klink","Klang","Klinklang","Tynamo","Eelektrik","Eelektross","Elgyem","Beheeyem","Litwick","Lampent","Chandelure","Axew","Fraxure","Haxorus","Cubchoo","Beartic","Cryogonal","Shelmet","Accelgor","Stunfisk","Mienfoo","Mienshao","Druddigon","Golett","Golurk","Pawniard","Bisharp","Bouffalant","Rufflet","Braviary","Vullaby","Mandibuzz","Heatmor","Durant","Deino","Zweilous","Hydreigon","Larvesta","Volcarona","Cobalion","Terrakion","Virizion","Tornadus","Thundurus","Reshiram","Zekrom","Landorus","Kyurem","Keldeo","Meloetta","Genesect","Chespin","Quilladin","Chesnaught","Fennekin","Braixen","Delphox","Froakie","Frogadier","Greninja","Bunnelby","Diggersby","Fletchling","Fletchinder","Talonflame","Scatterbug","Spewpa","Vivillon","Litleo","Pyroar","Flabébé","Floette","Florges","Skiddo","Gogoat","Pancham","Pangoro","Furfrou","Espurr","Meowstic","Honedge","Doublade","Aegislash","Spritzee","Aromatisse","Swirlix","Slurpuff","Inkay","Malamar","Binacle","Barbaracle","Skrelp","Dragalge","Clauncher","Clawitzer","Helioptile","Heliolisk","Tyrunt","Tyrantrum","Amaura","Aurorus","Sylveon","Hawlucha","Dedenne","Carbink","Goomy","Sliggoo","Goodra","Klefki","Phantump","Trevenant","Pumpkaboo","Gourgeist","Bergmite","Avalugg","Noibat","Noivern","Xerneas","Yveltal","Zygarde","Diancie","Hoopa","Volcanion","Rowlet","Dartrix","Decidueye","Litten","Torracat","Incineroar","Popplio","Brionne","Primarina","Pikipek","Trumbeak","Toucannon","Yungoos","Gumshoos","Grubbin","Charjabug","Vikavolt","Crabrawler","Crabominable","Oricorio","Cutiefly","Ribombee","Rockruff","Lycanroc","Wishiwashi","Mareanie","Toxapex","Mudbray","Mudsdale","Dewpider","Araquanid","Fomantis","Lurantis","Morelull","Shiinotic","Salandit","Salazzle","Stufful","Bewear","Bounsweet","Steenee","Tsareena","Comfey","Oranguru","Passimian","Wimpod","Golisopod","Sandygast","Palossand","Pyukumuku","Type: Null","Silvally","Minior","Komala","Turtonator","Togedemaru","Mimikyu","Bruxish","Drampa","Dhelmise","Jangmo-o","Hakamo-o","Kommo-o","Tapu Koko","Tapu Lele","Tapu Bulu","Tapu Fini","Cosmog","Cosmoem","Solgaleo","Lunala","Nihilego","Buzzwole","Pheromosa","Xurkitree","Celesteela","Kartana","Guzzlord","Necrozma","Magearna","Marshadow","Poipole","Naganadel","Stakataka","Blacephalon","Zeraora","Meltan","Melmetal","Grookey","Thwackey","Rillaboom","Scorbunny","Raboot","Cinderace","Sobble","Drizzile","Inteleon","Skwovet","Greedent","Rookidee","Corvisquire","Corviknight","Blipbug","Dottler","Orbeetle","Nickit","Thievul","Gossifleur","Eldegoss","Wooloo","Dubwool","Chewtle","Drednaw","Yamper","Boltund","Rolycoly","Carkol","Coalossal","Applin","Flapple","Appletun","Silicobra","Sandaconda","Cramorant","Arrokuda","Barraskewda","Toxel","Toxtricity","Sizzlipede","Centiskorch","Clobbopus","Grapploct","Sinistea","Polteageist","Hatenna","Hattrem","Hatterene","Impidimp","Morgrem","Grimmsnarl","Obstagoon","Perrserker","Cursola","Sirfetch'd","Mr. Rime","Runerigus","Milcery","Alcremie","Falinks","Pincurchin","Snom","Frosmoth","Stonjourner","Eiscue","Indeedee","Morpeko","Cufant","Copperajah","Dracozolt","Arctozolt","Dracovish","Arctovish","Duraludon","Dreepy","Drakloak","Dragapult","Zacian","Zamazenta","Eternatus","Kubfu","Urshifu","Zarude","Regieleki","Regidrago","Glastrier","Spectrier","Calyrex","Wyrdeer","Kleavor","Ursaluna","Basculegion","Sneasler","Overqwil","Enamorus","Sprigatito","Floragato","Meowscarada","Fuecoco","Crocalor","Skeledirge","Quaxly","Quaxwell","Quaquaval","Lechonk","Oinkologne","Tarountula","Spidops","Nymble","Lokix","Pawmi","Pawmo","Pawmot","Tandemaus","Maushold","Fidough","Dachsbun","Smoliv","Dolliv","Arboliva","Squawkabilly","Nacli","Naclstack","Garganacl","Charcadet","Armarouge","Ceruledge","Tadbulb","Bellibolt","Wattrel","Kilowattrel","Maschiff","Mabosstiff","Shroodle","Grafaiai","Bramblin","Brambleghast","Toedscool","Toedscruel","Klawf","Capsakid","Scovillain","Rellor","Rabsca","Flittle","Espathra","Tinkatink","Tinkatuff","Tinkaton","Wiglett","Wugtrio","Bombirdier","Finizen","Palafin","Varoom","Revavroom","Cyclizar","Orthworm","Glimmet","Glimmora","Greavard","Houndstone","Flamigo","Cetoddle","Cetitan","Veluza","Dondozo","Tatsugiri","Annihilape","Clodsire","Farigiraf","Dudunsparce","Kingambit","Great Tusk","Scream Tail","Brute Bonnet","Flutter Mane","Slither Wing","Sandy Shocks","Iron Treads","Iron Bundle","Iron Hands","Iron Jugulis","Iron Moth","Iron Thorns","Frigibax","Arctibax","Baxcalibur","Gimmighoul","Gholdengo","Wo-Chien","Chien-Pao","Ting-Lu","Chi-Yu","Roaring Moon","Iron Valiant","Koraidon","Miraidon","Walking Wake","Iron Leaves","Dipplin","Poltchageist","Sinistcha","Okidogi","Munkidori","Fezandipiti","Ogerpon","Archaludon","Hydrapple","Gouging Fire","Raging Bolt","Iron Boulder","Iron Crown","Terapagos","Pecharunt"],["フシギダネ","フシギソウ","フシギバナ","ヒトカゲ","リザード","リザードン","ゼニガメ","カメール","カメックス","キャタピー","トランセル","バタフリー","ビードル","コクーン","スピアー","ポッポ","ピジョン","ピジョット","コラッタ","ラッタ","オニスズメ","オニドリル","アーボ","アーボック","ピカチュウ","ライチュウ","サンド","サンドパン","ニドラン♀","ニドリーナ","ニドクイン","ニドラン♂","ニドリーノ","ニドキング","ピッピ","ピクシー","ロコン","キュウコン","プリン","プクリン","ズバット","ゴルバット","ナゾノクサ","クサイハナ","ラフレシア","パラス","パラセクト","コンパン","モルフォン","ディグダ","ダグトリオ","ニャース","ペルシアン","コダック","ゴルダック","マンキー","オコリザル","ガーディ","ウインディ","ニョロモ","ニョロゾ","ニョロボン","ケーシィ","ユンゲラー","フーディン","ワンリキー","ゴーリキー","カイリキー","マダツボミ","ウツドン","ウツボット","メノクラゲ","ドククラゲ","イシツブテ","ゴローン","ゴローニャ","ポニータ","ギャロップ","ヤドン","ヤドラン","コイル","レアコイル","カモネギ","ドードー","ドードリオ","パウワウ","ジュゴン","ベトベター","ベトベトン","シェルダー","パルシェン","ゴース","ゴースト","ゲンガー","イワーク","スリープ","スリーパー","クラブ","キングラー","ビリリダマ","マルマイン","タマタマ","ナッシー","カラカラ","ガラガラ","サワムラー","エビワラー","ベロリンガ","ドガース","マタドガス","サイホーン","サイドン","ラッキー","モンジャラ","ガルーラ","タッツー","シードラ","トサキント","アズマオウ","ヒトデマン","スターミー","バリヤード","ストライク","ルージュラ","エレブー","ブーバー","カイロス","ケンタロス","コイキング","ギャラドス","ラプラス","メタモン","イーブイ","シャワーズ","サンダース","ブースター","ポリゴン","オムナイト","オムスター","カブト","カブトプス","プテラ","カビゴン","フリーザー","サンダー","ファイヤー","ミニリュウ","ハクリュー","カイリュー","ミュウツー","ミュウ","チコリータ","ベイリーフ","メガニウム","ヒノアラシ","マグマラシ","バクフーン","ワニノコ","アリゲイツ","オーダイル","オタチ","オオタチ","ホーホー","ヨルノズク","レディバ","レディアン","イトマル","アリアドス","クロバット","チョンチー","ランターン","ピチュー","ピィ","ププリン","トゲピー","トゲチック","ネイティ","ネイティオ","メリープ","モココ","デンリュウ","キレイハナ","マリル","マリルリ","ウソッキー","ニョロトノ","ハネッコ","ポポッコ","ワタッコ","エイパム","ヒマナッツ","キマワリ","ヤンヤンマ","ウパー","ヌオー","エーフィ","ブラッキー","ヤミカラス","ヤドキング","ムウマ","アンノーン","ソーナンス","キリンリキ","クヌギダマ","フォレトス","ノコッチ","グライガー","ハガネール","ブルー","グランブル","ハリーセン","ハッサム","ツボツボ","ヘラクロス","ニューラ","ヒメグマ","リングマ","マグマッグ","マグカルゴ","ウリムー","イノムー","サニーゴ","テッポウオ","オクタン","デリバード","マンタイン","エアームド","デルビル","ヘルガー","キングドラ","ゴマゾウ","ドンファン","ポリゴン２","オドシシ","ドーブル","バルキー","カポエラー","ムチュール","エレキッド","ブビィ","ミルタンク","ハピナス","ライコウ","エンテイ","スイクン","ヨーギラス","サナギラス","バンギラス","ルギア","ホウオウ","セレビィ","キモリ","ジュプトル","ジュカイン","アチャモ","ワカシャモ","バシャーモ","ミズゴロウ","ヌマクロー","ラグラージ","ポチエナ","グラエナ","ジグザグマ","マッスグマ","ケムッソ","カラサリス","アゲハント","マユルド","ドクケイル","ハスボー","ハスブレロ","ルンパッパ","タネボー","コノハナ","ダーテング","スバメ","オオスバメ","キャモメ","ペリッパー","ラルトス","キルリア","サーナイト","アメタマ","アメモース","キノココ","キノガッサ","ナマケロ","ヤルキモノ","ケッキング","ツチニン","テッカニン","ヌケニン","ゴニョニョ","ドゴーム","バクオング","マクノシタ","ハリテヤマ","ルリリ","ノズパス","エネコ","エネコロロ","ヤミラミ","クチート","ココドラ","コドラ","ボスゴドラ","アサナン","チャーレム","ラクライ","ライボルト","プラスル","マイナン","バルビート","イルミーゼ","ロゼリア","ゴクリン","マルノーム","キバニア","サメハダー","ホエルコ","ホエルオー","ドンメル","バクーダ","コータス","バネブー","ブーピッグ","パッチール","ナックラー","ビブラーバ","フライゴン","サボネア","ノクタス","チルット","チルタリス","ザングース","ハブネーク","ルナトーン","ソルロック","ドジョッチ","ナマズン","ヘイガニ","シザリガー","ヤジロン","ネンドール","リリーラ","ユレイドル","アノプス","アーマルド","ヒンバス","ミロカロス","ポワルン","カクレオン","カゲボウズ","ジュペッタ","ヨマワル","サマヨール","トロピウス","チリーン","アブソル","ソーナノ","ユキワラシ","オニゴーリ","タマザラシ","トドグラー","トドゼルガ","パールル","ハンテール","サクラビス","ジーランス","ラブカス","タツベイ","コモルー","ボーマンダ","ダンバル","メタング","メタグロス","レジロック","レジアイス","レジスチル","ラティアス","ラティオス","カイオーガ","グラードン","レックウザ","ジラーチ","デオキシス","ナエトル","ハヤシガメ","ドダイトス","ヒコザル","モウカザル","ゴウカザル","ポッチャマ","ポッタイシ","エンペルト","ムックル","ムクバード","ムクホーク","ビッパ","ビーダル","コロボーシ","コロトック","コリンク","ルクシオ","レントラー","スボミー","ロズレイド","ズガイドス","ラムパルド","タテトプス","トリデプス","ミノムッチ","ミノマダム","ガーメイル","ミツハニー","ビークイン","パチリス","ブイゼル","フローゼル","チェリンボ","チェリム","カラナクシ","トリトドン","エテボース","フワンテ","フワライド","ミミロル","ミミロップ","ムウマージ","ドンカラス","ニャルマー","ブニャット","リーシャン","スカンプー","スカタンク","ドーミラー","ドータクン","ウソハチ","マネネ","ピンプク","ペラップ","ミカルゲ","フカマル","ガバイト","ガブリアス","ゴンベ","リオル","ルカリオ","ヒポポタス","カバルドン","スコルピ","ドラピオン","グレッグル","ドクロッグ","マスキッパ","ケイコウオ","ネオラント","タマンタ","ユキカブリ","ユキノオー","マニューラ","ジバコイル","ベロベルト","ドサイドン","モジャンボ","エレキブル","ブーバーン","トゲキッス","メガヤンマ","リーフィア","グレイシア","グライオン","マンムー","ポリゴンＺ","エルレイド","ダイノーズ","ヨノワール","ユキメノコ","ロトム","ユクシー","エムリット","アグノム","ディアルガ","パルキア","ヒードラン","レジギガス","ギラティナ","クレセリア","フィオネ","マナフィ","ダークライ","シェイミ","アルセウス","ビクティニ","ツタージャ","ジャノビー","ジャローダ","ポカブ","チャオブー","エンブオー","ミジュマル","フタチマル","ダイケンキ","ミネズミ","ミルホッグ","ヨーテリー","ハーデリア","ムーランド","チョロネコ","レパルダス","ヤナップ","ヤナッキー","バオップ","バオッキー","ヒヤップ","ヒヤッキー","ムンナ","ムシャーナ","マメパト","ハトーボー","ケンホロウ","シママ","ゼブライカ","ダンゴロ","ガントル","ギガイアス","コロモリ","ココロモリ","モグリュー","ドリュウズ","タブンネ","ドッコラー","ドテッコツ","ローブシン","オタマロ","ガマガル","ガマゲロゲ","ナゲキ","ダゲキ","クルミル","クルマユ","ハハコモリ","フシデ","ホイーガ","ペンドラー","モンメン","エルフーン","チュリネ","ドレディア","バスラオ","メグロコ","ワルビル","ワルビアル","ダルマッカ","ヒヒダルマ","マラカッチ","イシズマイ","イワパレス","ズルッグ","ズルズキン","シンボラー","デスマス","デスカーン","プロトーガ","アバゴーラ","アーケン","アーケオス","ヤブクロン","ダストダス","ゾロア","ゾロアーク","チラーミィ","チラチーノ","ゴチム","ゴチミル","ゴチルゼル","ユニラン","ダブラン","ランクルス","コアルヒー","スワンナ","バニプッチ","バニリッチ","バイバニラ","シキジカ","メブキジカ","エモンガ","カブルモ","シュバルゴ","タマゲタケ","モロバレル","プルリル","ブルンゲル","ママンボウ","バチュル","デンチュラ","テッシード","ナットレイ","ギアル","ギギアル","ギギギアル","シビシラス","シビビール","シビルドン","リグレー","オーベム","ヒトモシ","ランプラー","シャンデラ","キバゴ","オノンド","オノノクス","クマシュン","ツンベアー","フリージオ","チョボマキ","アギルダー","マッギョ","コジョフー","コジョンド","クリムガン","ゴビット","ゴルーグ","コマタナ","キリキザン","バッフロン","ワシボン","ウォーグル","バルチャイ","バルジーナ","クイタラン","アイアント","モノズ","ジヘッド","サザンドラ","メラルバ","ウルガモス","コバルオン","テラキオン","ビリジオン","トルネロス","ボルトロス","レシラム","ゼクロム","ランドロス","キュレム","ケルディオ","メロエッタ","ゲノセクト","ハリマロン","ハリボーグ","ブリガロン","フォッコ","テールナー","マフォクシー","ケロマツ","ゲコガシラ","ゲッコウガ","ホルビー","ホルード","ヤヤコマ","ヒノヤコマ","ファイアロー","コフキムシ","コフーライ","ビビヨン","シシコ","カエンジシ","フラベベ","フラエッテ","フラージェス","メェークル","ゴーゴート","ヤンチャム","ゴロンダ","トリミアン","ニャスパー","ニャオニクス","ヒトツキ","ニダンギル","ギルガルド","シュシュプ","フレフワン","ペロッパフ","ペロリーム","マーイーカ","カラマネロ","カメテテ","ガメノデス","クズモー","ドラミドロ","ウデッポウ","ブロスター","エリキテル","エレザード","チゴラス","ガチゴラス","アマルス","アマルルガ","ニンフィア","ルチャブル","デデンネ","メレシー","ヌメラ","ヌメイル","ヌメルゴン","クレッフィ","ボクレー","オーロット","バケッチャ","パンプジン","カチコール","クレベース","オンバット","オンバーン","ゼルネアス","イベルタル","ジガルデ","ディアンシー","フーパ","ボルケニオン","モクロー","フクスロー","ジュナイパー","ニャビー","ニャヒート","ガオガエン","アシマリ","オシャマリ","アシレーヌ","ツツケラ","ケララッパ","ドデカバシ","ヤングース","デカグース","アゴジムシ","デンヂムシ","クワガノン","マケンカニ","ケケンカニ","オドリドリ","アブリー","アブリボン","イワンコ","ルガルガン","ヨワシ","ヒドイデ","ドヒドイデ","ドロバンコ","バンバドロ","シズクモ","オニシズクモ","カリキリ","ラランテス","ネマシュ","マシェード","ヤトウモリ","エンニュート","ヌイコグマ","キテルグマ","アマカジ","アママイコ","アマージョ","キュワワー","ヤレユータン","ナゲツケサル","コソクムシ","グソクムシャ","スナバァ","シロデスナ","ナマコブシ","タイプ：ヌル","シルヴァディ","メテノ","ネッコアラ","バクガメス","トゲデマル","ミミッキュ","ハギギシリ","ジジーロン","ダダリン","ジャラコ","ジャランゴ","ジャラランガ","カプ・コケコ","カプ・テテフ","カプ・ブルル","カプ・レヒレ","コスモッグ","コスモウム","ソルガレオ","ルナアーラ","ウツロイド","マッシブーン","フェローチェ","デンジュモク","テッカグヤ","カミツルギ","アクジキング","ネクロズマ","マギアナ","マーシャドー","ベベノム","アーゴヨン","ツンデツンデ","ズガドーン","ゼラオラ","メルタン","メルメタル","サルノリ","バチンキー","ゴリランダー","ヒバニー","ラビフット","エースバーン","メッソン","ジメレオン","インテレオン","ホシガリス","ヨクバリス","ココガラ","アオガラス","アーマーガア","サッチムシ","レドームシ","イオルブ","クスネ","フォクスライ","ヒメンカ","ワタシラガ","ウールー","バイウールー","カムカメ","カジリガメ","ワンパチ","パルスワン","タンドン","トロッゴン","セキタンザン","カジッチュ","アップリュー","タルップル","スナヘビ","サダイジャ","ウッウ","サシカマス","カマスジョー","エレズン","ストリンダー","ヤクデ","マルヤクデ","タタッコ","オトスパス","ヤバチャ","ポットデス","ミブリム","テブリム","ブリムオン","ベロバー","ギモー","オーロンゲ","タチフサグマ","ニャイキング","サニゴーン","ネギガナイト","バリコオル","デスバーン","マホミル","マホイップ","タイレーツ","バチンウニ","ユキハミ","モスノウ","イシヘンジン","コオリッポ","イエッサン","モルペコ","ゾウドウ","ダイオウドウ","パッチラゴン","パッチルドン","ウオノラゴン","ウオチルドン","ジュラルドン","ドラメシヤ","ドロンチ","ドラパルト","ザシアン","ザマゼンタ","ムゲンダイナ","ダクマ","ウーラオス","ザルード","レジエレキ","レジドラゴ","ブリザポス","レイスポス","バドレックス","アヤシシ","バサギリ","ガチグマ","イダイトウ","オオニューラ","ハリーマン","ラブトロス","ニャオハ","ニャローテ","マスカーニャ","ホゲータ","アチゲータ","ラウドボーン","クワッス","ウェルカモ","ウェーニバル","グルトン","パフュートン","タマンチュラ","ワナイダー","マメバッタ","エクスレッグ","パモ","パモット","パーモット","ワッカネズミ","イッカネズミ","パピモッチ","バウッツェル","ミニーブ","オリーニョ","オリーヴァ","イキリンコ","コジオ","ジオヅム","キョジオーン","カルボウ","グレンアルマ","ソウブレイズ","ズピカ","ハラバリー","カイデン","タイカイデン","オラチフ","マフィティフ","シルシュルー","タギングル","アノクサ","アノホラグサ","ノノクラゲ","リククラゲ","ガケガニ","カプサイジ","スコヴィラン","シガロコ","ベラカス","ヒラヒナ","クエスパトラ","カヌチャン","ナカヌチャン","デカヌチャン","ウミディグダ","ウミトリオ","オトシドリ","ナミイルカ","イルカマン","ブロロン","ブロロローム","モトトカゲ","ミミズズ","キラーメ","キラフロル","ボチ","ハカドッグ","カラミンゴ","アルクジラ","ハルクジラ","ミガルーサ","ヘイラッシャ","シャリタツ","コノヨザル","ドオー","リキキリン","ノココッチ","ドドゲザン","イダイナキバ","サケブシッポ","アラブルタケ","ハバタクカミ","チヲハウハネ","スナノケガワ","テツノワダチ","テツノツツミ","テツノカイナ","テツノコウベ","テツノドクガ","テツノイバラ","セビエ","セゴール","セグレイブ","コレクレー","サーフゴー","チオンジェン","パオジアン","ディンルー","イーユイ","トドロクツキ","テツノブジン","コライドン","ミライドン","ウネルミナモ","テツノイサハ","カミッチュ","チャデス","ヤバソチャ","イイネイヌ","マシマシラ","キチキギス","オーガポン","ブリジュラス","カミツオロチ","ウガツホムラ","タケルライコ","テツノイワオ","テツノカシラ","テラパゴス","モモワロウ"]];
+const MEGA = [[3,198,189,190],[6,223,173,186],[9,171,207,188],[15,169,130,163],[18,166,154,195],[26,193,151,155],[65,271,167,146],[71,207,135,190],[80,177,180,216],[94,261,149,155],[115,181,165,233],[121,210,184,155],[127,238,182,163],[130,237,186,216],[142,221,159,190],[149,263,198,209],[150,300,182,214],[181,211,169,207],[208,148,272,181],[212,236,181,172],[214,234,179,190],[227,148,226,163],[229,224,144,181],[248,251,207,225],[254,223,169,172],[257,240,141,190],[260,208,175,225],[282,237,195,169],[302,141,136,137],[303,155,141,137],[306,198,257,172],[308,121,152,155],[310,215,127,172],[319,243,83,172],[323,194,136,172],[334,141,201,181],[354,218,126,162],[359,246,120,163],[362,162,162,190],[373,277,168,216],[376,257,228,190],[380,228,246,190],[381,268,212,190],[382,270,228,205],[383,270,228,205],[384,284,170,213],[398,234,140,198],[428,156,194,163],[445,261,193,239],[448,236,144,172],[460,178,158,207],[475,237,195,169],[531,114,163,230],[609,271,182,155],[652,201,204,204],[655,230,189,181],[658,223,152,176],[687,177,165,200],[719,190,285,137],[870,193,170,163]];
 const D = {
 "mons":[
 [
@@ -27186,8 +27210,10 @@ function compute() {
     const atk = (m.a + r.a) * c * sh, def = (m.d + r.d) * c / sh, hp = Math.floor((m.s + r.s) * c);
     res.push({ k, r, lv, known, atk, def, hp, perf: Math.pow(Math.pow(atk, p) * def * hp, 1 / p), bulk: Math.sqrt(def * hp), cost: cost(lv, T, r) });
   });
+  LAST = res;
   return res;
 }
+let LAST = [];
 
 function label(r) {
   const t = [r.kind === 'shadow' ? 'Shadow' : r.kind === 'purified' ? 'Purified' : '', r.lucky ? 'Lucky' : ''].filter(Boolean).join('·');
@@ -27264,7 +27290,8 @@ function renderCore() {
     ? 'With many players, winning fast matters most, so Attack is weighted heavily.'
     : 'With few players, the time lost fainting and rejoining adds up, so staying power counts too.';
   const res = compute();
-  if (res.length === 0) { $('result').hidden = true; return; }
+  
+  if (res.length < 2) { $('result').hidden = true; return; }
   $('result').hidden = false;
   const top = Math.max(...res.map(x => x.perf));
   const close = res.filter(x => x.perf >= top * 0.99);
@@ -27312,7 +27339,20 @@ function renderCore() {
 }
 
 
-function render() { renderCore(); $('empty').hidden = !$('result').hidden; }
+function render() { try { renderCore(); } finally { $('empty').hidden = !$('result').hidden; drawNext(); saveLast(); } }
+
+
+function drawNext() {
+  const box = $('next'), tr = $('tbody').querySelector('tr.best');
+  const x = !$('result').hidden && tr ? LAST.find(z => 'r' + z.k === tr.dataset.fxKey) : null;
+  if (!x) { box.hidden = true; box.innerHTML = ''; return; }
+  const lang = (document.documentElement.lang || 'ko').slice(0, 2), base = lang === 'en' || lang === 'ja' ? '/' + lang : '..';
+  const to = S.use === 'pvp' ? x.L : S.target, e = EM(), links = [];
+  if (to > x.lv) links.push(`<a href="${base}/powerup/?level=${x.lv}&target=${to}">See power-up cost</a>`);
+  if (MEGA.some(([dex, a, d, s]) => dex === e.dex && a === e.a && d === e.d && s === e.s))
+    links.push(`<a href="${base}/mega/?mon=${e.dex}&atk=${x.r.a}&def=${x.r.d}&hp=${x.r.s}">See Mega CP for GO Battle League</a>`);
+  box.innerHTML = links.join(''); box.hidden = !links.length;
+}
 
 for (const id of ['use', 'mode', 'target', 'league', 'cap']) {
   $(id).addEventListener('click', e => {
@@ -27360,9 +27400,13 @@ function shareState() {
     r: S.rows.map(r => [r.a, r.d, r.s, r.cp, r.kind, r.lucky ? 1 : 0]) };
 }
 function restoreHash() {
-  const h = location.hash.match(/^#s=([\w-]+)/); if (!h) return;
-  let o; try { o = JSON.parse(b64d(h[1])); } catch (e) { return; }
-  if (!o || o.v !== 1) return;
+  const h = location.hash.match(/^#s=([\w-]+)/); if (!h) return false;
+  let o; try { o = JSON.parse(b64d(h[1])); } catch (e) { return false; }
+  return applyShared(o);
+}
+function syncSegs() { for (const id of ['use', 'mode', 'target', 'league', 'cap']) $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === String(S[id])))); }
+function applyShared(o) {
+  if (!o || o.v !== 1) return false;
   let m = Number.isInteger(o.m) && M[o.m] && M[o.m].dex === o.x ? o.m : M.findIndex(z => z.dex === o.x);
   if (m >= 0) { S.mon = m; S.ev = o.e === -1 || later(m).includes(o.e) ? o.e : -1; }
   if (['raid', 'pvp'].includes(o.u)) S.use = o.u;
@@ -27376,7 +27420,72 @@ function restoreHash() {
     if (r.kind === 'shadow') r.lucky = false; return r;
   }) : [];
   if (rows.length >= 1) S.rows = rows;
-  for (const id of ['use', 'mode', 'target', 'league', 'cap']) $(id).querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === String(S[id]))));
+  syncSegs();
+  return true;
+}
+
+
+const nrm = s => String(s).normalize('NFKC').toLowerCase().replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/[\s・·.'’:_()（）-]/g, '');
+function findMon(v) {
+  v = String(v || '').trim(); if (!v) return -1;
+  if (/^\d{1,4}$/.test(v)) return M.findIndex(m => m.dex === +v);
+  const q = nrm(v);
+  let i = M.findIndex(m => nrm(m.ko) === q); if (i >= 0) return i;
+  i = M.findIndex(m => nrm(m.b) === q); if (i >= 0) return i;
+  for (const list of ALT) { const d = list.findIndex(x => nrm(x) === q); if (d >= 0) return M.findIndex(m => m.dex === d + 1); }
+  return -1;
+}
+function applyQuery() {
+  let P; try { P = new URLSearchParams(location.search); } catch (e) { return false; }
+  const g = k => (P.get(k) || '').trim().toLowerCase(), list = k => g(k).split(/[,;|]/).map(x => x.trim()).filter(Boolean);
+  let hit = false;
+  const mi = findMon(P.get('mon'));
+  if (mi >= 0) {
+    const L = later(mi), linear = [mi, ...L].every(j => M[j].ev.length <= 1);
+    S.mon = mi; S.ev = L.length && linear ? L[L.length - 1] : -1; hit = true;
+  }
+  const lg = { 1500: 1500, great: 1500, super: 1500, 2500: 2500, ultra: 2500, hyper: 2500, master: 0, 0: 0 }[g('league')];
+  if (lg !== undefined) { S.league = lg; S.use = 'pvp'; hit = true; }
+  const use = { raid: 'raid', league: 'pvp', pvp: 'pvp', gbl: 'pvp' }[g('mode')];
+  if (use) { S.use = use; hit = true; }
+  const grp = { many: 'many', few: 'few', solo: 'few' }[g('group')];
+  if (grp) { S.mode = grp; hit = true; }
+  if (['40', '50'].includes(g('target'))) { S.target = +g('target'); hit = true; }
+  if (['50', '51'].includes(g('cap'))) { S.cap = +g('cap'); hit = true; }
+  const rows = [];
+  for (const part of list('iv').slice(0, 6)) {
+    const n = part.split(/[^0-9]+/).filter(Boolean);
+    const r = { a: clampIv(n[0]), d: clampIv(n[1]), s: clampIv(n[2]), cp: null, kind: 'normal', lucky: false };
+    if (r.a === null || r.d === null || r.s === null || n.length > 4) continue;
+    const cp = parseInt(n[3], 10); if (Number.isFinite(cp) && cp >= 10 && cp <= 99999) r.cp = cp;
+    rows.push(r);
+  }
+  if (rows.length) {
+    const kinds = list('kind'), lucky = list('lucky'), lvs = list('level'), at = (a, k) => a.length === 1 ? a[0] : a[k];
+    rows.forEach((r, k) => {
+      if (['normal', 'shadow', 'purified'].includes(at(kinds, k))) r.kind = at(kinds, k);
+      if (['1', 'true', 'y', 'yes'].includes(at(lucky, k)) && r.kind !== 'shadow') r.lucky = true;
+      const lv = parseFloat(at(lvs, k));
+      if (r.cp === null && lv >= 1 && lv <= 51 && lv * 2 === Math.floor(lv * 2)) r.cp = cpOf(M[S.mon], r, lv);
+    });
+    if (rows.length === 1) rows.push({ a: null, d: null, s: null, cp: null, kind: 'normal', lucky: false });
+    S.rows = rows; hit = true;
+  }
+  if (hit) syncSegs();
+  return hit;
+}
+
+
+const LKEY = 'pick-last';
+let READY = false, saveT = 0;
+function saveLast() {
+  if (!READY) return;
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try { localStorage.setItem(LKEY, JSON.stringify(shareState())); } catch (e) {} }, 400);
+}
+function restoreLast() {
+  let o; try { o = JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) { return false; }
+  return applyShared(o);
 }
 $('share').addEventListener('click', async () => {
   const url = location.origin + location.pathname + '#s=' + b64e(JSON.stringify(shareState()));
@@ -27390,8 +27499,9 @@ S.rows = [
   { a: 13, d: 12, s: 10, cp: null, kind: 'normal', lucky: false },
   { a: 15, d: 3, s: 15, cp: null, kind: 'normal', lucky: false },
 ];
-restoreHash();
+if (!restoreHash() && !applyQuery()) restoreLast();
 renderMons(); renderRows(); render();
+READY = true;
 </script>
 <script src="/fx/fx.js" defer></script>
 

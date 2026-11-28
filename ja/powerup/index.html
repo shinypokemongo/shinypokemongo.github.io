@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "強化コスト計算機 · 色違いコレクター", "description": "ポケモンGOの強化コスト計算機。強化ボタンの数字だけで、目標レベルまでのほしのすな・アメ・アメXLがわかります。シャドウ・ライト・キラにも対応。", "url": "https://shinypokemongo.github.io/ja/powerup/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOの強化コストは何で決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "CPではなくレベルで決まります。同じCP 1500でも種類によってコストが違います。1回の強化でレベルが0.5上がり、同じコストが4回（2レベル分）続いてから次の段階に移ります。"}}, {"@type": "Question", "name": "レベルがわからないとき、この計算機には何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "強化ボタンに書かれたほしのすなの数字を選ぶだけです。ボタンの数字だけでレベルを2レベル以内にしぼれ、正確なレベルがわからなければ結果を範囲で表示します。目標レベルか強化回数を決めると、必要なほしのすな・アメ・アメXLが出ます。"}}, {"@type": "Question", "name": "レベル40から50まで強化するにはほしのすながどれだけ必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "レベル1から40までがほしのすな約27万、40から50までが25万です。最後の10レベルがそれまで全部とほぼ同じです。40からはアメの代わりにアメXLが296個必要です。"}}, {"@type": "Question", "name": "キラ・シャドウ・ライトポケモンは強化コストがどれだけ違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "キラポケモンはほしのすなが半分で、アメはそのままです。シャドウはほしのすな・アメとも1.2倍、ライトにすると0.9倍。ライトポケモンがキラにもなると0.45倍で一番安くなります。"}}]}</script>
 <title>強化コスト計算機 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +160,9 @@
   .card .fx-steps .d { font-size: 12.5px; }
   footer a { display: inline-block; padding: 10px 0; }
   .sharerow { display: flex; justify-content: flex-end; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq summary { min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
   .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
   .sharebtn:hover { border-color: var(--dust); }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 70px 1fr; } .trio b { font-size: 16px; } }
@@ -174,11 +184,11 @@
       <div class="step" data-fx-step="ポケモン">
         <div class="q"><i>1</i>どんなポケモン？</div>
         <div class="seg" id="state" role="group" aria-label="ポケモンの状態">
-          <button type="button" id="st-normal" data-fx-state data-v="normal" aria-pressed="true">通常</button>
-          <button type="button" id="st-shadow" data-fx-state data-v="shadow" aria-pressed="false">シャドウ</button>
-          <button type="button" id="st-purified" data-fx-state data-v="purified" aria-pressed="false">ライト</button>
+          <button type="button" id="st-normal" data-fx-state data-fx-param="kind" data-fx-value="normal" data-v="normal" aria-pressed="true">通常</button>
+          <button type="button" id="st-shadow" data-fx-state data-fx-param="kind" data-fx-value="shadow" data-v="shadow" aria-pressed="false">シャドウ</button>
+          <button type="button" id="st-purified" data-fx-state data-fx-param="kind" data-fx-value="purified" data-v="purified" aria-pressed="false">ライト</button>
         </div>
-        <label class="check"><input type="checkbox" id="lucky" data-fx-state> キラポケモンです <small id="luckyhint">（ほしのすな半分）</small></label>
+        <label class="check"><input type="checkbox" id="lucky" data-fx-state data-fx-param="lucky"> キラポケモンです <small id="luckyhint">（ほしのすな半分）</small></label>
       </div>
 
       <div class="step" data-fx-step="今のレベル">
@@ -253,8 +263,8 @@
 
     <div class="days">
       <div class="grid2">
-        <div class="field"><label for="have">今持っているほしのすな</label><input id="have" data-fx-state type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-        <div class="field"><label for="perday">1日にかせぐほしのすな</label><input id="perday" data-fx-state type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+        <div class="field"><label for="have">今持っているほしのすな</label><input id="have" data-fx-state data-fx-param="have" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+        <div class="field"><label for="perday">1日にかせぐほしのすな</label><input id="perday" data-fx-state data-fx-param="perday" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
       </div>
       <div class="chips" id="daychips">
         <button type="button" data-n="10000">ゆるく1万</button><button type="button" data-n="30000">毎日3万</button><button type="button" data-n="50000">がんばって5万</button><button type="button" data-n="100000">イベント10万</button>
@@ -289,6 +299,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">最後まで育てるとほしのすなは<em>どれだけ</em>？</h2>
     <p class="lede">ゲームはポケモンのレベルを見せてくれません。だから強化ボタンに書かれた数字を選ぶだけで計算できるようにしました。コスト表はゲームデータから直接取り出しています。</p>
+    <h3 class="faqh">よくある質問</h3>
+    <details class="faq"><summary>ポケモンGOの強化コストは何で決まりますか？</summary><div>CPではなくレベルで決まります。同じCP 1500でも種類によってコストが違います。1回の強化でレベルが0.5上がり、同じコストが4回（2レベル分）続いてから次の段階に移ります。</div></details>
+    <details class="faq"><summary>レベルがわからないとき、この計算機には何を入れればいいですか？</summary><div>強化ボタンに書かれたほしのすなの数字を選ぶだけです。ボタンの数字だけでレベルを2レベル以内にしぼれ、正確なレベルがわからなければ結果を範囲で表示します。目標レベルか強化回数を決めると、必要なほしのすな・アメ・アメXLが出ます。</div></details>
+    <details class="faq"><summary>レベル40から50まで強化するにはほしのすながどれだけ必要ですか？</summary><div>レベル1から40までがほしのすな約27万、40から50までが25万です。最後の10レベルがそれまで全部とほぼ同じです。40からはアメの代わりにアメXLが296個必要です。</div></details>
+    <details class="faq"><summary>キラ・シャドウ・ライトポケモンは強化コストがどれだけ違いますか？</summary><div>キラポケモンはほしのすなが半分で、アメはそのままです。シャドウはほしのすな・アメとも1.2倍、ライトにすると0.9倍。ライトポケモンがキラにもなると0.45倍で一番安くなります。</div></details>
   </section>
 
   <footer>
@@ -441,6 +456,19 @@
   $("cntchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.cnt = +b.dataset.n; render(); } });
   $("daychips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("perday").value = b.dataset.n; render(); } });
   ["have", "perday"].forEach((id) => $(id).addEventListener("input", render));
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const half = (k, lo, hi) => { const v = parseFloat(q.get(k)), h = Math.round(v * 2); return isFinite(v) && Math.abs(v * 2 - h) < 1e-9 && h >= lo && h <= hi ? h : 0; };
+    const kind = q.get("kind");
+    if (kind === "normal" || kind === "shadow" || kind === "purified") S.state = kind;
+    if (q.get("lucky") === "1" && S.state !== "shadow") S.lucky = true;
+    const from = half("level", 2, MAXH - 1), to = half("target", 3, MAXH);
+    const n = Math.floor(+q.get("count")), d = +(q.get("dust") || "").replace(/,/g, "");
+    if (from) { S.startMode = "level"; S.from = from; }
+    else if (d > 0) { const bi = BANDS.findIndex((b) => shown(b.base) === d); if (bi >= 0) { S.startMode = "dust"; S.band = bi; S.exact = 0; } }
+    if (to) { S.toMode = "level"; S.to = to; }
+    else if (n >= 1) { S.toMode = "count"; S.cnt = Math.min(98, n); }
+  })();
   render();
 
   (() => {

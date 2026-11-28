@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ポケモン交換リストメーカー · 色違いコレクター", "description": "ポケモンGOの交換リスト画像を作るツール。「ほしい」「あげられる」の色違い・コスチュームを選び、背景やレガシー技を付けて1枚の画像で保存できます。", "url": "https://shinypokemongo.github.io/ja/trade/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOの交換リスト画像はどうやって作りますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のリストでポケモンをタップすると、カードの「ほしい」か「あげられる」に入ります。色違い・コスチュームを選び、背景つきの個体は背景も付けて、レガシー技をマスの下に書いてから「画像で保存」を押すと1枚の画像になります。1枚に入るのは96マスまでです。"}}, {"@type": "Question", "name": "作った交換リストはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "作ったリストはこのブラウザだけに保存され、サーバーには送られません。ほかの端末では最初から作り直す必要があります。"}}, {"@type": "Question", "name": "リストにある色違いはすべてゲームに実装済みですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ここにある色違いはゲームファイルに絵が入っているものすべてです。絵はイベントの数週間前に先に入ることもあり、入っているだけでまだ出ていないものもあります。"}}, {"@type": "Question", "name": "背景に付く緑の表示はどういう意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "そのポケモンがその背景で出た記録があるという意味です。記録は図鑑番号だけなので、コスチュームには同じく表示し、ガラル・アローラなどの別の姿やアーマード・APEXなどのフォルムには表示しません。"}}]}</script>
 <title>ポケモン交換リストメーカー · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +142,16 @@
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--shiny); }
   footer a { padding-block: 10.5px; }
+  .via { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--want-deep); border: 1px solid var(--want); }
+  .via[hidden] { display: none; }
+  .via p { margin: 0; font-size: 14px; font-weight: 600; }
+  a.ghost { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--sky); }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--shiny); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--shiny); color: var(--on-accent); font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; z-index: 5; }
   .toast.on { opacity: 1; }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 60px 1fr; } }
@@ -152,6 +169,7 @@
 
   <section class="tool" aria-labelledby="tool-h">
     <h2 id="tool-h" class="vh">交換リスト</h2>
+    <div class="via" id="via" hidden><p>リンクのリストを表示しています。保存してあるリストはそのままで、ここでの変更は保存されません。</p><div class="bar"><button type="button" class="ghost" id="viaback">自分のリストに戻る</button><button type="button" class="ghost" id="viakeep">このリストを自分のリストにする</button></div></div>
     <div class="cvwrap"><canvas id="cv" width="1080" height="600" role="img" aria-label="ほしい・あげられるリストの交換リストカード。マスをタップすると編集できます。"></canvas><div id="cvmark" aria-hidden="true"></div></div>
     <p class="hint" id="empty" data-fx-empty="down" hidden>下のリストでポケモンをタップするとカードに入ります</p>
 
@@ -173,6 +191,7 @@
         <button type="button" class="ghost" id="eleft" aria-label="前へ移動">←</button>
         <button type="button" class="ghost" id="eright" aria-label="後ろへ移動">→</button>
         <button type="button" class="ghost" id="eswap"></button>
+        <a class="ghost" id="ebglink" href="/ja/bg/">背景きせかえで見る</a>
       </div>
     </div>
 
@@ -189,7 +208,7 @@
         <div class="seg" id="pshiny" role="group" aria-label="リストの絵"><button type="button" data-v="1" data-fx-shiny="#g-mon .cell:nth-child(-n+6) img" data-fx-shiny-on>色違い</button><button type="button" data-v="0">通常</button></div>
       </div>
       <div class="recent" id="mrecent" hidden></div>
-      <input class="search" id="q" type="search" autocomplete="off" placeholder="名前で探す（例: パルキア、韓服、ハロウィン）" aria-label="ポケモンの名前で探す">
+      <input class="search" id="q" type="search" data-fx-param="q" autocomplete="off" placeholder="名前で探す（例: パルキア、韓服、ハロウィン）" aria-label="ポケモンの名前で探す">
       <div class="chips" id="mchips"></div>
       <p class="count" id="mcount"></p>
       <div class="grid" id="g-mon" data-fx-pick></div>
@@ -221,6 +240,10 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h"><em>ほしい・あげられる</em>を1枚に</h2>
     <p class="lede">交換相手を探すとき、長い文章の代わりに1枚の画像で見せましょう。色違い・コスチュームを選び、背景つきの個体は背景も付けて、レガシー技はマスの下に書くだけ。ソウル・仁川・済州など韓国の背景もあります。</p>
+    <details class="faq"><summary>ポケモンGOの交換リスト画像はどうやって作りますか？</summary><div>下のリストでポケモンをタップすると、カードの「ほしい」か「あげられる」に入ります。色違い・コスチュームを選び、背景つきの個体は背景も付けて、レガシー技をマスの下に書いてから「画像で保存」を押すと1枚の画像になります。1枚に入るのは96マスまでです。</div></details>
+    <details class="faq"><summary>作った交換リストはどこに保存されますか？</summary><div>作ったリストはこのブラウザだけに保存され、サーバーには送られません。ほかの端末では最初から作り直す必要があります。</div></details>
+    <details class="faq"><summary>リストにある色違いはすべてゲームに実装済みですか？</summary><div>いいえ。ここにある色違いはゲームファイルに絵が入っているものすべてです。絵はイベントの数週間前に先に入ることもあり、入っているだけでまだ出ていないものもあります。</div></details>
+    <details class="faq"><summary>背景に付く緑の表示はどういう意味ですか？</summary><div>そのポケモンがその背景で出た記録があるという意味です。記録は図鑑番号だけなので、コスチュームには同じく表示し、ガラル・アローラなどの別の姿やアーマード・APEXなどのフォルムには表示しません。</div></details>
   </section>
 
   <footer>
@@ -245,7 +268,42 @@
   const S = { target: "want", shiny: 1, sel: null, tab: "mon", mgroup: "c", bgroup: "real", q: "", limit: 120 };
   const KEY = "trade-list-v1";
   try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { for (const k of ["want", "give"]) L[k] = (o[k] || []).filter((t) => MON.has(t.id)).map((t) => ({ id: t.id, s: t.s ? 1 : 0, bg: BGM.has(t.bg) ? t.bg : "", cap: String(t.cap || "").slice(0, 16) })); if ([4, 6, 8].includes(o.cols)) L.cols = o.cols; L.memo = String(o.memo || "").slice(0, 40); } } catch (e) {}
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
+  let VIA = null;
+  const UP = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(""); } })();
+  const IDL = new Map(MONS.map((r) => [r[0].toLowerCase(), r[0]]));
+  function findMon(tok) {
+    const low = tok.toLowerCase();
+    if (IDL.has(low)) return IDL.get(low);
+    if (/^\d+$/.test(low)) { const n = +low, r = MONS.find((x) => x[1] === n && !x[4]) || MONS.find((x) => x[1] === n); return r ? r[0] : null; }
+    const r = MONS.find((x) => !x[4] && x[2].toLowerCase() === low) || MONS.find((x) => x[2].toLowerCase() === low);
+    return r ? r[0] : null;
+  }
+  function urlTiles(k, room) {
+    const def = UP.get("shiny") === "0" ? 0 : 1, out = [];
+    for (let tok of (UP.get(k) || "").split(",")) {
+      tok = tok.trim(); if (!tok || out.length >= room) continue;
+      let s = def; const m = /^(.+)\.([sn])$/i.exec(tok); if (m && !findMon(tok)) { tok = m[1].trim(); s = m[2].toLowerCase() === "s" ? 1 : 0; }
+      const id = findMon(tok); if (id) out.push({ id, s, bg: "", cap: "" });
+    }
+    return out;
+  }
+  const dropParams = () => { try { for (const k of ["want", "give", "shiny", "memo", "cols"]) UP.delete(k); const q = UP.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) {} };
+  const sameIds = (a, b) => a.length === b.length && a.every((t, i) => t.id === b[i].id);
+  try {
+    const uw = urlTiles("want", 96), ug = urlTiles("give", 96 - uw.length);
+    if (uw.length + ug.length) {
+      const had = L.want.length + L.give.length > 0;
+      if (had && sameIds(L.want, uw) && sameIds(L.give, ug)) dropParams();
+      else {
+        if (had) VIA = JSON.stringify(L);
+        L.want = uw; L.give = ug;
+        if (UP.has("memo")) L.memo = UP.get("memo").trim().slice(0, 40);
+        if ([4, 6, 8].includes(+UP.get("cols"))) L.cols = +UP.get("cols");
+        if (!had) dropParams();
+      }
+    }
+  } catch (e) {}
+  const store = () => { if (VIA) return; try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
   const selTile = () => (S.sel ? L[S.sel.list][S.sel.i] : null);
 
   const shinyOf = (t) => t.s || !MON.get(t.id)[6];
@@ -352,8 +410,11 @@
     if (document.activeElement !== $("ecap")) $("ecap").value = t.cap;
     $("ebg").textContent = t.bg ? `背景: ${BGM.get(t.bg)[1]}` : "背景を選ぶ";
     $("eswap").textContent = S.sel.list === "want" ? "「あげられる」へ" : "「ほしい」へ";
+    $("ebglink").href = `${BGTOOL}?mon=${encodeURIComponent(t.id)}${t.bg ? `&bg=${t.bg}` : ""}`;
   }
+  const BGTOOL = { en: "/en/bg/", ja: "/ja/bg/" }[(document.documentElement.lang || "").slice(0, 2)] || "../bg/";
   function render() {
+    $("via").hidden = !VIA;
     document.querySelectorAll("#cols button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === L.cols)));
     document.querySelectorAll("#pshiny button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === S.shiny)));
     document.querySelectorAll("#target button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === S.target)));
@@ -418,6 +479,15 @@
   $("clear").addEventListener("fx-hold", () => {
     if (!L.want.length && !L.give.length) return;
     L.want = []; L.give = []; S.sel = null; render(); toast("すべて消しました");
+  });
+
+  const loadL = (json) => { const o = JSON.parse(json); L.want = o.want; L.give = o.give; L.cols = o.cols; L.memo = o.memo; $("memo").value = L.memo; S.sel = null; };
+  $("viaback").addEventListener("click", () => { if (!VIA) return; loadL(VIA); VIA = null; dropParams(); render(); });
+  $("viakeep").addEventListener("click", () => {
+    if (!VIA) return;
+    if (!window.FX) return toast("少ししてからもう一度押してください");
+    const mine = VIA; VIA = null; dropParams(); render();
+    FX.toast("このリストを自分のリストにしました", { ms: 10000, undo: () => { loadL(mine); render(); } });
   });
 
   $("save").addEventListener("click", async () => {

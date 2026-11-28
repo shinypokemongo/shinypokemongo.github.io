@@ -395,6 +395,28 @@ def post(src, li):
     src = src.replace('SL_CP_NOTE', ('For Great League, add cp-1500&amp; in front of the result.', 'スーパーリーグなら結果の前に cp-1500&amp; を付けてください。')[li])
     return src
 
+# 자주 묻는 질문(FAQ) — 키워드는 그 언어 게임 문구(W)로
+_S, _L, _D = W['shiny'], W['legend'], W['distance']
+FAQ = {
+    '<summary>이 검사기에는 무엇을 넣으면 되나요?</summary>': ('<summary>What do I put into this checker?</summary>', '<summary>このチェッカーには何を入れればいいですか？</summary>'),
+    '<div>포켓몬고 보관함 검색창에 쓰는 검색어를 그대로 붙여넣으면 됩니다. 무슨 뜻인지 말로 풀어주고, 틀린 곳은 짚어서 고친 검색어를 복사할 수 있어요. 한국어판 게임에서 직접 쳐본 결과로 만들었습니다.</div>': (
+        '<div>Paste a search string for the Pokémon GO storage search box as it is. It explains what the string means in plain words, points out mistakes and lets you copy a fixed version. The rules were tested by typing them into the Korean version of the game; the English keywords come from the game\'s text.</div>',
+        '<div>ポケモンGOのボックス検索欄に入れる検索ワードをそのまま貼り付けてください。意味を言葉で説明し、間違いを指摘して、直した検索ワードをコピーできます。ルールは韓国語版のゲームで実際に入力して確かめ、日本語のキーワードはゲーム内テキストから取りました。</div>'),
+    '<summary>포켓몬고 검색어에서 &amp; , ! - 기호는 무슨 뜻인가요?</summary>': ('<summary>What do &amp; , ! and - mean in a Pokémon GO search string?</summary>', '<summary>ポケモンGOの検索ワードで &amp; , ! - の記号はどういう意味ですか？</summary>'),
+    '<div><code>&amp;</code>는 그리고, <code>,</code>는 또는, <code>!</code>는 바로 뒤 한 단어 빼고, 숫자 뒤 <code>-</code>는 이상입니다. 쉼표는 &amp;보다 먼저 묶이고, 괄호는 안 됩니다.</div>': (
+        '<div><code>&amp;</code> means and, <code>,</code> means or, <code>!</code> excludes the one word right after it, and <code>-</code> after a number means "or more". Commas group before &amp;, and parentheses don\'t work.</div>',
+        '<div><code>&amp;</code> は「かつ」、<code>,</code> は「または」、<code>!</code> はすぐ後ろの1語を除く、数字の後ろの <code>-</code> は「以上」です。カンマは&amp;より先にまとまり、かっこは使えません。</div>'),
+    '<summary>!색이 다른,전설의 포켓몬 이라고 쓰면 왜 이로치 전설이 안 빠지나요?</summary>': (
+        f'<summary>Why doesn\'t !{_S[0]},{_L[0]} exclude shiny legendaries?</summary>', f'<summary>!{_S[1]},{_L[1]} と書くと、なぜ色違いの伝説が除かれないのですか？</summary>'),
+    '<div>느낌표는 바로 뒤 한 단어에만 붙어요. <code>!색이 다른,전설의 포켓몬</code> 은 "이로치 아님 또는 전설"로 읽혀서, 빼려던 게 도로 들어와요. 빼는 건 <code>!색이 다른&amp;!전설의 포켓몬</code> 처럼 하나씩 &amp;! 로 이으세요.</div>': (
+        f'<div>An exclamation mark only applies to the one word right after it. <code>!{_S[0]},{_L[0]}</code> reads as "not shiny or legendary", so what you wanted to exclude comes back in. Exclude things one at a time with &amp;! , like <code>!{_S[0]}&amp;!{_L[0]}</code>.</div>',
+        f'<div>びっくりマークはすぐ後ろの1語にしか付きません。<code>!{_S[1]},{_L[1]}</code> は「色違い以外 または 伝説のポケモン」と読まれるので、除きたいものが戻ってきます。除くものは <code>!{_S[1]}&amp;!{_L[1]}</code> のように1つずつ &amp;! でつないでください。</div>'),
+    '<summary>거리100 과 거리100- 는 어떻게 다른가요?</summary>': (
+        f'<summary>What is the difference between {_D[0]}100 and {_D[0]}100-?</summary>', f'<summary>{_D[1]}100 と {_D[1]}100- はどう違いますか？</summary>'),
+    '<div>대시가 없으면 \'이내\'예요. <code>거리100</code> 은 100km 이내, <code>거리100-</code> 는 100km 이상입니다. 리모트 레이드로 잡은 포켓몬은 거리를 레이드한 체육관 위치로 재서, 멀리서 잡은 걸 찾으면 리모트 레이드 전설이 섞여요. 교환용이면 <code>&amp;!전설의 포켓몬</code> 을 붙이세요.</div>': (
+        f'<div>No dash means \'within\'. <code>{_D[0]}100</code> means within 100 km, and <code>{_D[0]}100-</code> means 100 km or more. Pokémon caught in remote raids are measured from the raid Gym, so searching for far-away catches pulls in remote-raid legendaries. For trades, add <code>&amp;!{_L[0]}</code>.</div>',
+        f'<div>ダッシュがないと「以内」です。<code>{_D[1]}100</code> は100km以内、<code>{_D[1]}100-</code> は100km以上です。リモートレイドで捕まえたポケモンはレイドしたジムの場所で距離を測るので、遠くで捕まえたものを探すとリモートレイドの伝説が混ざります。交換用なら <code>&amp;!{_L[1]}</code> を付けてください。</div>'),
+}
 TABLE = {
     '<h3>내 보관함이 이렇다면</h3>': ('<h3>If your storage looked like this</h3>', '<h3>ボックスがこうなら</h3>'),
     '"{all}마리 중 <b>{n}마리</b> 남아요"': ('"<b>{n}</b> of {all} left"', '"{all}匹中 <b>{n}匹</b> が残ります"'),
@@ -458,3 +480,4 @@ TABLE = {
 }
 DESC = ('Pokémon GO search string checker: paste a search string to see what it means, catch mistakes, and build strings for storage cleanup, trades and GO Battle League.',
         'ポケモンGOの検索ワードチェッカー。検索ワードを貼り付けると意味を説明し、間違いを直します。ボックス整理・交換・バトルリーグ用の検索ワードも作れます。')
+TABLE.update(FAQ)

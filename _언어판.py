@@ -11,6 +11,7 @@
 import sys, os, re, importlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from _머리 import extras
 from _언어 import I18N, alternates, switcher
 SITE = 'https://shinypokemongo.github.io'
 GC = '<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>'
@@ -56,7 +57,7 @@ def build(src_path, folder):
                 f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Shiny Collector Tools">\n<meta property="og:locale" content="{"en_US" if lang == "en" else "ja_JP"}">\n'
                 f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
                 f'<meta property="og:image" content="{SITE}/og/{folder}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-                '<meta name="twitter:card" content="summary_large_image">\n')
+                '<meta name="twitter:card" content="summary_large_image">\n' + extras(src, title, desc, url, lang, 'Shiny Collector Tools'))
         out = head + src[:i] + '\n</head>\n<body>\n' + src[i:] + '\n' + GC + '\n</body>\n</html>\n'
         dest = os.path.join(HERE, lang, folder)
         os.makedirs(dest, exist_ok=True)

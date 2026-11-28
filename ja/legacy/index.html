@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "レガシーわざ一覧 · 色違いコレクター", "description": "ポケモンGOのレガシーわざ一覧。すごいわざマシンでしか覚えられないわざを進化の系列ごとにまとめ、最後に解禁された日も載せています。", "url": "https://shinypokemongo.github.io/ja/legacy/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "レガシーわざはどうやって覚えますか？", "acceptedAnswer": {"@type": "Answer", "text": "レガシーわざの多くは進化させたときにその場で覚えます。サイホーンを持っていても、がんせきほう（いわタイプ）はドサイドンになってから。イベント期間が終わってから進化させてももらえず、そのあとはすごいわざマシンでしか覚えられません。ノーマルアタックならすごいわざマシン ノーマル、スペシャルアタックならすごいわざマシン スペシャルです。"}}, {"@type": "Question", "name": "交換するとレガシーわざは消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "交換すると個体値だけが決め直され、わざはそのまま残ります。だから個体値がいまひとつの色違いも、イベント中に進化させてレガシーわざを付けておくとお得です。"}}, {"@type": "Question", "name": "わざごとの日付は何を表していますか？", "acceptedAnswer": {"@type": "Answer", "text": "コミュニティデイや年末のまとめイベントのようにイベントで配られたわざは、最後に解禁された日を書きました。古いほど、次に出るまで待つことになります。2021年6月より前からレガシーのものは、イベントではなく昔のわざ調整で残ったものなので日付がありません。"}}, {"@type": "Question", "name": "レガシーわざはゲーム内のどこで確認できますか？", "acceptedAnswer": {"@type": "Answer", "text": "図鑑 → そのポケモン → バトルタブのいちばん下に「すごいわざマシンで覚えるわざ」の欄があります。威力も書いてあります。"}}]}</script>
 <title>レガシーわざ一覧 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +73,13 @@
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--key); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqh { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 13px; font-size: 14px; color: var(--dim); }
 
   .tool { display: grid; gap: 12px; }
   .qbox { display: grid; }
@@ -110,6 +124,8 @@
   .m .when .ago { color: var(--warn); font-weight: 700; }
   .m .when.old { color: var(--faint); }
   .m .chk { font-size: 12.5px; font-weight: 700; color: var(--warn); background: var(--warn-deep); padding: 2px 7px; border-radius: 6px; }
+  .topick { justify-self: end; display: inline-flex; align-items: center; min-height: 40px; margin-block: -8px -10px; padding-inline: 2px; font-size: 12.5px; font-weight: 700; color: var(--dim); text-decoration: none; }
+  .topick:hover { color: var(--key); text-decoration: underline; }
   .none { padding: 22px 14px; border-radius: 16px; background: var(--surface); border: 1px dashed var(--line); color: var(--dim); text-align: center; }
   .more { padding: 11px; border-radius: 12px; border: 1px dashed var(--line); background: none; font-weight: 700; color: var(--dim); }
 
@@ -176,6 +192,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">このポケモン、<em>進化させると</em>何を覚える？</h2>
     <p class="lede">すごいわざマシンでしか覚えられないわざを、進化の系列ごとにまとめました。サイホーンで探しても、ドサイドンががんせきほうを覚えることが一緒に出てきます。威力とエネルギーはゲームデータの値そのままです。</p>
+    <h3 class="faqh">よくある質問</h3>
+    <details class="faq"><summary>レガシーわざはどうやって覚えますか？</summary><div>レガシーわざの多くは進化させたときにその場で覚えます。サイホーンを持っていても、がんせきほう（いわタイプ）はドサイドンになってから。イベント期間が終わってから進化させてももらえず、そのあとはすごいわざマシンでしか覚えられません。ノーマルアタックならすごいわざマシン ノーマル、スペシャルアタックならすごいわざマシン スペシャルです。</div></details>
+    <details class="faq"><summary>交換するとレガシーわざは消えますか？</summary><div>交換すると個体値だけが決め直され、わざはそのまま残ります。だから個体値がいまひとつの色違いも、イベント中に進化させてレガシーわざを付けておくとお得です。</div></details>
+    <details class="faq"><summary>わざごとの日付は何を表していますか？</summary><div>コミュニティデイや年末のまとめイベントのようにイベントで配られたわざは、最後に解禁された日を書きました。古いほど、次に出るまで待つことになります。2021年6月より前からレガシーのものは、イベントではなく昔のわざ調整で残ったものなので日付がありません。</div></details>
+    <details class="faq"><summary>レガシーわざはゲーム内のどこで確認できますか？</summary><div>図鑑 → そのポケモン → バトルタブのいちばん下に「すごいわざマシンで覚えるわざ」の欄があります。威力も書いてあります。</div></details>
   </section>
 
   <footer>
@@ -219,6 +240,7 @@
     if (w[0] === "win") return `<span class="when"><b>${w[1]}</b>〜<b>${w[2]}</b>のあいだにレガシーになりました</span>`;
     return `<span class="when old">${OLDEST.slice(0, 4)}年${+OLDEST.slice(5, 7)}月より前からレガシー · イベントではなく昔のわざ調整で残ったもの</span>`;
   }
+  const PICK = ({ en: "/en/pick/", ja: "/ja/pick/" })[document.documentElement.lang] || "../pick/";
   const has = (L) => L.s.some((s) => s[4].length);
   const namesOf = (L) => L.s.map((s) => s[0]).join(" ");
   const movesOf = (L) => [...new Set(L.s.flatMap((s) => s[4]))];
@@ -245,7 +267,8 @@
   }
   function lineHTML(L) {
     const chain = L.s.map((s) => `<div class="st${s[4].length ? " has" : ""}"><img src="../trade/mon/t/${s[3]}.webp" onerror="this.onerror=null;this.src='../trade/mon/t/${s[3]}.s.webp'" alt="" loading="lazy" width="52" height="52"><b>${s[0]}</b>${s[1] ? `<small>${s[1]}</small>` : ""}</div>`).join('<span class="arw">›</span>');
-    return `<div class="line" data-fx-key="${LINES.indexOf(L)}"><div class="chain">${chain}</div><div class="mv">${movesOf(L).map((i) => moveHTML(L, i)).join("")}</div></div>`;
+    const pk = [...L.s].reverse().find((s) => s[4].length) || L.s[L.s.length - 1];
+    return `<div class="line" data-fx-key="${LINES.indexOf(L)}"><div class="chain">${chain}</div><div class="mv">${movesOf(L).map((i) => moveHTML(L, i)).join("")}</div><a class="topick" href="${PICK}?mon=${pk[2]}">${pk[0]} · 「どれを育てる？」で見る ›</a></div>`;
   }
   function render() {
     $("tchips").innerHTML = [["", "すべて"], ...TYPES.map((t) => [t, t])]
@@ -264,10 +287,34 @@
     $("more").textContent = `もっと見る（残り${r.length - S.limit}系列）`;
   }
   document.querySelector(".qph").textContent = $("q").placeholder;
-  $("q").addEventListener("input", (e) => { S.q = e.target.value; S.limit = 40; render(); });
-  $("tchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.type = b.dataset.t; S.limit = 40; render(); } });
-  $("sort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.sort = b.dataset.v; S.limit = 40; render(); } });
-  $("mode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.v; render(); } });
+  const TYPE_EN = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+  const SORTS = ["dex", "old"], MODES = ["raid", "pvp"], VIEW = "legacy-view";
+  const keep = () => { try { localStorage.setItem(VIEW, JSON.stringify({ sort: S.sort, mode: S.mode })); } catch (e) {} };
+  let syncT = 0;
+  const sync = () => { clearTimeout(syncT); syncT = setTimeout(() => { try {
+    const u = new URLSearchParams(), ti = TYPES.indexOf(S.type);
+    if (S.q.trim()) u.set("q", S.q.trim());
+    if (ti >= 0) u.set("type", TYPE_EN[ti]);
+    if (S.sort !== "dex") u.set("sort", S.sort);
+    if (S.mode !== "raid") u.set("tab", S.mode);
+    const qs = u.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  } catch (e) {} }, 400); };
+  try { const o = JSON.parse(localStorage.getItem(VIEW) || "{}"); if (SORTS.includes(o.sort)) S.sort = o.sort; if (MODES.includes(o.mode)) S.mode = o.mode; } catch (e) {}
+  try {
+    const P = new URLSearchParams(location.search), low = (k) => (P.get(k) || "").trim().toLowerCase();
+    if (SORTS.includes(low("sort"))) S.sort = low("sort");
+    if (MODES.includes(low("tab"))) S.mode = low("tab");
+    const t = low("type"), ti = TYPE_EN.includes(t) ? TYPE_EN.indexOf(t) : TYPES.findIndex((x) => x.toLowerCase() === t);
+    if (t && ti >= 0 && LINES.some((L) => L.t.includes(TYPES[ti]))) S.type = TYPES[ti];
+    let q = (P.get("q") || "").trim();
+    const mon = (P.get("mon") || "").trim();
+    if (!q && mon) { const hit = /^\d+$/.test(mon) ? LINES.flatMap((L) => L.s).find((s) => s[2] === +mon) : null; q = hit ? hit[0] : /^\d+$/.test(mon) ? "" : mon; }
+    if (q) { S.q = q.slice(0, 40); $("q").value = S.q; }
+  } catch (e) {}
+  $("q").addEventListener("input", (e) => { S.q = e.target.value; S.limit = 40; render(); sync(); });
+  $("tchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.type = b.dataset.t; S.limit = 40; render(); sync(); } });
+  $("sort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.sort = b.dataset.v; S.limit = 40; render(); keep(); sync(); } });
+  $("mode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.v; render(); keep(); sync(); } });
   $("more").addEventListener("click", () => { S.limit += 80; render(); });
   const all = LINES.reduce((a, L) => a + L.s.reduce((b, s) => b + s[4].length, 0), 0);
   $("src").textContent = `Pokémon GOのゲームデータ（eliteQuickMove・eliteCinematicMove全件）をもとに ${LINES.length}系列 · わざ${all}個。威力・エネルギー・発動時間はデータの値そのままです。`;

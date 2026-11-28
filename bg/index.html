@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="포켓몬고 배경 입혀보기 — 다이맥스·거다이맥스 포켓몬에 스페셜·로케이션 배경을 입혀 보고 다이맥스 표시까지 붙여 이미지로 저장">
 <link rel="canonical" href="https://shinypokemongo.github.io/bg/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/bg/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/bg/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/bg/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/bg/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이로치수집가 도구함">
 <meta property="og:locale" content="ko_KR">
@@ -15,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 포켓몬 배경 입혀보기", "description": "포켓몬고 배경 입혀보기 — 다이맥스·거다이맥스 포켓몬에 스페셜·로케이션 배경을 입혀 보고 다이맥스 표시까지 붙여 이미지로 저장", "url": "https://shinypokemongo.github.io/bg/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "포켓몬 배경 입혀보기는 어떤 도구인가요?", "acceptedAnswer": {"@type": "Answer", "text": "포켓몬과 코스튬을 고르고 배경 카드를 하나씩 입혀 보는 도구예요. 다이맥스·거다이맥스만 모아 볼 수 있고 다이맥스 표시도 붙일 수 있어요. 마음에 드는 조합은 이미지로 저장할 수 있습니다."}}, {"@type": "Question", "name": "여기서 만든 카드는 실제 게임 화면인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 여기서 만든 카드는 실제 게임 화면이 아니고, 어떤 모습일지 상상으로 입혀 보는 그림이에요. 일부 배경은 달이나 무늬 같은 효과가 게임 안에서 따로 얹혀서 실제 화면보다 단순하게 보입니다."}}, {"@type": "Question", "name": "초록색 \"나온 적 있음\" 표시는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "그 포켓몬이 그 배경으로 나온 기록이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습에는 표시하지 않아요. 표시가 없는 조합은 상상으로 입혀 보는 거예요."}}, {"@type": "Question", "name": "여기 나오는 이로치는 전부 게임에서 잡을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니에요. 여기 있는 이로치는 게임 파일에 그림이 들어 있는 것 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다."}}]}</script>
 <title>이로치수집가 포켓몬 배경 입혀보기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -53,12 +64,22 @@
   .brand .here { color: var(--faint); }
   .brand b { color: var(--shiny); }
   .brand a { color: inherit; text-decoration: none; }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--shiny); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
   .about { display: grid; gap: 10px; }
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--shiny); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14.5px; }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 18px; line-height: 1; color: var(--shiny); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); }
 
   .tool { display: grid; gap: 14px; }
   .cardbox { display: grid; gap: 10px; max-width: 440px; width: 100%; justify-self: center; }
@@ -74,6 +95,9 @@
   .seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 3px; border-radius: 12px; background: var(--surface-2); }
   .seg button { padding: 8px 13px; border: 0; border-radius: 9px; background: none; font-weight: 700; font-size: 14px; color: var(--dim); white-space: nowrap; }
   .seg button[aria-pressed="true"] { background: var(--shiny); color: var(--on-accent); }
+  .next { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: 14px; color: var(--text); text-decoration: none; }
+  .next::after { content: "A"; font-size: 18px; line-height: 1; margin-top: -2px; color: var(--shiny); }
+  .next:hover { border-color: var(--shiny); }
   .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--dim); }
 
   .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -127,7 +151,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="../">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">배경</span></div>
+    <div class="brand"><a class="home" href="../">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">배경</span><nav class="lang" aria-label="Language"><a href="/bg/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/bg/" hreflang="en" lang="en">English</a><a href="/ja/bg/" hreflang="ja" lang="ja">日本語</a></nav></div>
     <h1>포켓몬 배경 입혀보기</h1>
   </header>
 
@@ -145,6 +169,7 @@
       <div class="row"><span>카드에 넣을 말</span>
         <div class="seg" id="trade" role="group" aria-label="카드에 넣을 말"><button type="button" data-v="">없음</button><button type="button" data-v="구해요">구해요</button><button type="button" data-v="드려요">드려요</button></div>
       </div>
+      <a class="next" href="../trade/">교환 리스트 만들기</a>
     </div>
 
     <div class="tabs" role="tablist"><button type="button" role="tab" data-t="mon">포켓몬 고르기</button><button type="button" role="tab" data-t="bg">배경 고르기</button></div>
@@ -184,6 +209,12 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">내 포켓몬, <em>어떤 배경</em>이 제일 어울릴까</h2>
     <p class="lede">포켓몬과 코스튬을 고르고 배경 카드를 하나씩 입혀 보세요. 다이맥스·거다이맥스만 모아 볼 수도 있고, 다이맥스 표시도 붙일 수 있어요. 마음에 드는 조합은 이미지로 저장해서 교환 구할 때나 자랑할 때 쓰면 됩니다. 서울·인천·제주 같은 한국 배경도 있어요.</p>
+    <div class="faqs">
+      <details class="faq"><summary>포켓몬 배경 입혀보기는 어떤 도구인가요?</summary><div>포켓몬과 코스튬을 고르고 배경 카드를 하나씩 입혀 보는 도구예요. 다이맥스·거다이맥스만 모아 볼 수 있고 다이맥스 표시도 붙일 수 있어요. 마음에 드는 조합은 이미지로 저장할 수 있습니다.</div></details>
+      <details class="faq"><summary>여기서 만든 카드는 실제 게임 화면인가요?</summary><div>아니에요. 여기서 만든 카드는 실제 게임 화면이 아니고, 어떤 모습일지 상상으로 입혀 보는 그림이에요. 일부 배경은 달이나 무늬 같은 효과가 게임 안에서 따로 얹혀서 실제 화면보다 단순하게 보입니다.</div></details>
+      <details class="faq"><summary>초록색 "나온 적 있음" 표시는 무슨 뜻인가요?</summary><div>그 포켓몬이 그 배경으로 나온 기록이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습에는 표시하지 않아요. 표시가 없는 조합은 상상으로 입혀 보는 거예요.</div></details>
+      <details class="faq"><summary>여기 나오는 이로치는 전부 게임에서 잡을 수 있나요?</summary><div>아니에요. 여기 있는 이로치는 게임 파일에 그림이 들어 있는 것 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다.</div></details>
+    </div>
   </section>
 
   <footer>
@@ -217,7 +248,18 @@
     const mon = MONS.find((r) => r[0] === m), bg = BGS.find((x) => x[0] === b);
     if (mon) S.mon = mon; if (bg) S.bg = bg; if (s === "s") S.shiny = 1; if (s === "n") S.shiny = 0; if (g !== undefined) S.badge = g === "d" || g === "g" ? g : "";
   }
-  const writeHash = () => history.replaceState(null, "", `#${S.mon[0]}/${S.bg[0]}/${S.shiny ? "s" : "n"}/${S.badge || "x"}`);
+  // 주소 ?mon=칸 id·도감번호·이름 &bg=배경 id·이름 &shiny=1 로도 열 수 있게. 잘못된 값은 무시하고, 읽은 뒤에는 위 # 방식으로 이어진다
+  function readQuery() {
+    let p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
+    const m = (p.get("mon") || "").trim(), bq = (p.get("bg") || "").trim(), s = p.get("shiny"), lc = m.toLowerCase(), n = /^\d+$/.test(m) ? +m : 0;
+    const plain = (r) => !r[3] && !r[4];
+    const mon = !m ? null : MONS.find((r) => r[0] === m) || (n ? MONS.find((r) => r[1] === n && plain(r)) || MONS.find((r) => r[1] === n) : MONS.find((r) => r[2].toLowerCase() === lc && plain(r)) || MONS.find((r) => r[2].toLowerCase() === lc));
+    const bg = !bq ? null : BGS.find((x) => x[0] === bq) || BGS.find((x) => x[1].toLowerCase() === bq.toLowerCase());
+    if (mon) { S.mon = mon; S.badge = isG(mon) ? "g" : DMAX.has(mon[1]) && plain(mon) ? "d" : ""; S.bgroup = "real"; if (!bg) S.tab = "bg"; }
+    if (bg) S.bg = bg;
+    if (s === "1") S.shiny = 1; if (s === "0") S.shiny = 0;
+  }
+  const writeHash = () => history.replaceState(null, "", `${location.pathname}#${S.mon[0]}/${S.bg[0]}/${S.shiny ? "s" : "n"}/${S.badge || "x"}`);
 
   const useShiny = (r) => S.shiny || !r[6];
   const isG = (r) => r[0].endsWith("-gmax");
@@ -358,7 +400,7 @@
     }, "image/png");
   });
 
-  readHash(); render();
+  readHash(); readQuery(); render();
   // 글꼴이 늦게 도착하면 카드 글씨를 다시 그린다
   if (document.fonts) Promise.all([document.fonts.load('900 46px "Gothic A1"', "이로치"), document.fonts.load('500 27px "IBM Plex Sans KR"', "배경")]).then(draw);
   // 공용 반응 키트가 늦게 뜨면 최근 줄을 한 번 더 그린다

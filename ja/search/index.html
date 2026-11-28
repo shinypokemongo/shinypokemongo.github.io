@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "検索ワードチェッカー · 色違いコレクター", "description": "ポケモンGOの検索ワードチェッカー。検索ワードを貼り付けると意味を説明し、間違いを直します。ボックス整理・交換・バトルリーグ用の検索ワードも作れます。", "url": "https://shinypokemongo.github.io/ja/search/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このチェッカーには何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンGOのボックス検索欄に入れる検索ワードをそのまま貼り付けてください。意味を言葉で説明し、間違いを指摘して、直した検索ワードをコピーできます。ルールは韓国語版のゲームで実際に入力して確かめ、日本語のキーワードはゲーム内テキストから取りました。"}}, {"@type": "Question", "name": "ポケモンGOの検索ワードで & , ! - の記号はどういう意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "& は「かつ」、 , は「または」、 ! はすぐ後ろの1語を除く、数字の後ろの - は「以上」です。カンマは&より先にまとまり、かっこは使えません。"}}, {"@type": "Question", "name": "!色違い,伝説のポケモン と書くと、なぜ色違いの伝説が除かれないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "びっくりマークはすぐ後ろの1語にしか付きません。 !色違い,伝説のポケモン は「色違い以外 または 伝説のポケモン」と読まれるので、除きたいものが戻ってきます。除くものは !色違い&!伝説のポケモン のように1つずつ &! でつないでください。"}}, {"@type": "Question", "name": "きょり100 と きょり100- はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ダッシュがないと「以内」です。 きょり100 は100km以内、 きょり100- は100km以上です。リモートレイドで捕まえたポケモンはレイドしたジムの場所で距離を測るので、遠くで捕まえたものを探すとリモートレイドの伝説が混ざります。交換用なら &!伝説のポケモン を付けてください。"}}]}</script>
 <title>検索ワードチェッカー · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +84,14 @@
   .about h2 em { font-style: normal; color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px; }
   .about h2 strong { color: var(--green); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.4; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; overflow-wrap: anywhere; }
+  .faq > div code { color: var(--text); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
   .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
@@ -348,6 +363,12 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">記号ひとつで<em>色違いの伝説</em>が<strong>送るリスト</strong>に</h2>
     <p class="lede">どこで見つけた検索ワードでも貼り付けてみてください。意味を言葉で説明し、間違いを指摘して直したものをコピーできます。ルールは韓国語版のゲームで実際に入力して確かめ、日本語のキーワードはゲーム内テキストから取りました。</p>
+    <div class="faqs">
+      <details class="faq"><summary>このチェッカーには何を入れればいいですか？</summary><div>ポケモンGOのボックス検索欄に入れる検索ワードをそのまま貼り付けてください。意味を言葉で説明し、間違いを指摘して、直した検索ワードをコピーできます。ルールは韓国語版のゲームで実際に入力して確かめ、日本語のキーワードはゲーム内テキストから取りました。</div></details>
+      <details class="faq"><summary>ポケモンGOの検索ワードで &amp; , ! - の記号はどういう意味ですか？</summary><div><code>&amp;</code> は「かつ」、<code>,</code> は「または」、<code>!</code> はすぐ後ろの1語を除く、数字の後ろの <code>-</code> は「以上」です。カンマは&amp;より先にまとまり、かっこは使えません。</div></details>
+      <details class="faq"><summary>!色違い,伝説のポケモン と書くと、なぜ色違いの伝説が除かれないのですか？</summary><div>びっくりマークはすぐ後ろの1語にしか付きません。<code>!色違い,伝説のポケモン</code> は「色違い以外 または 伝説のポケモン」と読まれるので、除きたいものが戻ってきます。除くものは <code>!色違い&amp;!伝説のポケモン</code> のように1つずつ &amp;! でつないでください。</div></details>
+      <details class="faq"><summary>きょり100 と きょり100- はどう違いますか？</summary><div>ダッシュがないと「以内」です。<code>きょり100</code> は100km以内、<code>きょり100-</code> は100km以上です。リモートレイドで捕まえたポケモンはレイドしたジムの場所で距離を測るので、遠くで捕まえたものを探すとリモートレイドの伝説が混ざります。交換用なら <code>&amp;!伝説のポケモン</code> を付けてください。</div></details>
+    </div>
   </section>
 
   <footer>
@@ -637,6 +658,26 @@
     new MutationObserver(run).observe(el("rows"), { childList: true });
     new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
     run(); markCopy();
+  })();
+</script>
+<script>
+  /* ?q= : fill the search box from the address. Raw & , ! # and percent-encoded values both work. Display only - no checker logic here. */
+  (function () {
+    try {
+      const ta = document.getElementById("q"); if (!ta) return;
+      const href = String(location.href), qi = href.indexOf("?"), hi = href.indexOf("#");
+      if (qi < 0 || (hi >= 0 && hi < qi) || /^#s=/.test(location.hash)) return;
+      const segs = href.slice(qi + 1).split("&");
+      const at = segs.findIndex((x) => x.slice(0, 2) === "q="); if (at < 0) return;
+      const parts = [segs[at].slice(2)];
+      for (let i = at + 1; i < segs.length; i++) { if (/^#?[A-Za-z_][\w.\-]*=/.test(segs[i])) continue; parts.push(segs[i]); }
+      let v = parts.join("&").replace(/\+/g, "\u0001").replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } });
+      let out = "";
+      for (const ch of v) { if (ch !== "\u0001") { out += ch; continue; } const prev = out.replace(/\s+$/, "").slice(-1); out += !prev || "&,!;:".includes(prev) ? "+" : " "; }
+      out = out.replace(/[\r\n\t]+/g, " ").trim().slice(0, 2000);
+      if (!out) return;
+      ta.value = out; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {}
   })();
 </script>
 <script src="/fx/fx.js" defer></script>

@@ -3,6 +3,7 @@
 # 공유 미리보기(og) 이미지는 og/<폴더이름>.png — _og만들기.py가 만든다
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _머리 import extras
 from _언어 import alternates, switcher
 SITE = 'https://shinypokemongo.github.io'
 # 방문 집계(GoatCounter, 쿠키 없음) — 통계는 https://shinypokemongo.goatcounter.com
@@ -25,7 +26,7 @@ head = ('<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
         '<meta property="og:type" content="website">\n<meta property="og:site_name" content="이로치수집가 도구함">\n<meta property="og:locale" content="ko_KR">\n'
         f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n<meta property="og:url" content="{url}">\n'
         f'<meta property="og:image" content="{SITE}/og/{folder}.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
-        '<meta name="twitter:card" content="summary_large_image">\n')
+        '<meta name="twitter:card" content="summary_large_image">\n' + extras(src, title, desc, url, 'ko', '이로치수집가 도구함'))
 out = head + src[:i] + '\n</head>\n<body>\n' + src[i:] + '\n' + GC + '\n</body>\n</html>\n'
 os.makedirs(dest, exist_ok=True)
 open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8').write(out)

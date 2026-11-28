@@ -89,13 +89,13 @@ TABLE = {
     '<b>진화하는 순간에 붙습니다</b><div>레거시 기술은 대부분 <b>진화시킬 때</b> 그 자리에서 붙어요. 뿔카노를 들고 있어도 암석포는 거대코뿌리가 돼야 생깁니다. 그래서 이벤트 기간이 지난 뒤에 진화시키면 못 받아요.</div>': (
         f'<b>Added when you evolve</b><div>Most legacy moves are added <b>the moment you evolve</b>. Even if you have a {RH_E}, {RW_E} only appears once it becomes {RP_E}. Evolve after the event ends and you won\'t get it.</div>',
         f'<b>進化した瞬間に覚えます</b><div>レガシーわざの多くは<b>進化させたとき</b>にその場で覚えます。{RH_J}を持っていても、{RW_J}は{RP_J}になってから。だからイベント期間が終わってから進化させてももらえません。</div>'),
-    '<b>기술머신이 네 종류입니다</b><div>가방에 <b>기술머신노말 · 기술머신스페셜 · 대단한 기술머신노말 · 대단한 기술머신스페셜</b>이 따로 있어요. 레거시는 「대단한」 쪽으로만 배웁니다. 빠른 공격이면 노말, 스페셜 어택이면 스페셜이에요.</div>': (
+    '<b>기술머신이 네 종류입니다</b><div>가방에 <b>기술머신노말 · 기술머신스페셜 · 대단한 기술머신노말 · 대단한 기술머신스페셜</b>이 따로 있어요. 레거시는 「대단한」 쪽으로만 배웁니다. 노말어택이면 노말, 스페셜 어택이면 스페셜이에요.</div>': (
         '<b>Four kinds of TMs</b><div>Your bag holds <b>Fast TM · Charged TM · Elite Fast TM · Elite Charged TM</b> separately. Legacy moves can only be learned with the “Elite” ones: Elite Fast TM for Fast Attacks, Elite Charged TM for Charged Attacks.</div>',
         '<b>わざマシンは4種類</b><div>バッグには<b>わざマシン ノーマル・わざマシン スペシャル・すごいわざマシン ノーマル・すごいわざマシン スペシャル</b>が別々にあります。レガシーわざは「すごい」ほうでしか覚えられません。ノーマルアタックならノーマル、スペシャルアタックならスペシャルです。</div>'),
     '<b>교환해도 기술은 그대로</b><div>교환하면 개체값만 다시 정해지고 <b>기술은 유지됩니다.</b> 그래서 개체값이 아쉬운 이로치는 이벤트 안에 진화시켜 레거시를 달아 두는 게 이득이에요.</div>': (
         '<b>Trading keeps the moves</b><div>When you trade, only the IVs are rerolled — <b>the moves stay.</b> So for a shiny with disappointing IVs, it pays to evolve it during the event and lock in the legacy move.</div>',
         '<b>交換してもわざはそのまま</b><div>交換すると個体値だけが決め直され、<b>わざはそのまま残ります。</b>だから個体値がいまひとつの色違いも、イベント中に進化させてレガシーわざを付けておくとお得です。</div>'),
-    '<b>언제 풀렸는지도 적어 뒀어요</b><div>커뮤니티데이·연말 총집편 같은 <b>이벤트로 나눠 준 날짜</b>는 마지막으로 풀린 날을 적었습니다. 오래됐을수록 다시 나오기까지 기다려야 한다는 뜻이에요. 2021년 6월보다 전부터 레거시인 것은 이벤트가 아니라 옛 기술 개편으로 남은 것이라 날짜가 없습니다.</div>': (
+    '<b>언제 풀렸는지도 적어 뒀어요</b><div>커뮤니티 데이·연말 총집편 같은 <b>이벤트로 나눠 준 날짜</b>는 마지막으로 풀린 날을 적었습니다. 오래됐을수록 다시 나오기까지 기다려야 한다는 뜻이에요. 2021년 6월보다 전부터 레거시인 것은 이벤트가 아니라 옛 기술 개편으로 남은 것이라 날짜가 없습니다.</div>': (
         '<b>When it was last available</b><div>For moves <b>handed out through events</b> like Community Day and the year-end recap Community Days, the last date is listed. The older it is, the longer the wait for a return. Moves that were already legacy before June 2021 are left over from old move rebalances, not events, so they have no date.</div>',
         '<b>いつ解禁されたかも書いています</b><div>コミュニティデイや年末のまとめイベントのように<b>イベントで配られた日付</b>は、最後に解禁された日を書きました。古いほど、次に出るまで待つことになります。2021年6月より前からレガシーのものは、イベントではなく昔のわざ調整で残ったものなので日付がありません。</div>'),
     '<b>도감에서 직접 확인돼요</b><div>도감 → 그 포켓몬 → <b>배틀 탭</b> 맨 아래에 「대단한 기술머신으로 배울 수 있는 기술」 칸이 있어요. 위력까지 적혀 있습니다.</div>': (
@@ -106,7 +106,22 @@ TABLE = {
         f'Moves that can only be learned with Elite TMs, grouped by evolution line. Search for {RH_E} and you\'ll also see that {RP_E} learns {RW_E}. Power and energy are exactly as written in the game data.',
         f'すごいわざマシンでしか覚えられないわざを、進化の系列ごとにまとめました。{RH_J}で探しても、{RP_J}が{RW_J}を覚えることが一緒に出てきます。威力とエネルギーはゲームデータの値そのままです。'),
     '>도구함</a>': ('>Tools</a>', '>ツール</a>'),
-    '풀린 날짜는 Serebii 커뮤니티데이 전체 이력(재개최·연말 총집편 포함), "언제부터 레거시인지"는 PokeMiners 에 보관된 게임 데이터 240판(2021-06 ~ 현재)을 대조해 찾았습니다. 기술 한글명은 게임 안 한국어 문구를 그대로 썼어요. 게임에 새 기술이 추가되면 이 명단도 같이 갱신합니다. 닌텐도·나이언틱과 무관한 팬 도구입니다.': (
+    # 자주 묻는 질문(2차) — 위 「알아 두면 좋은 것」·about 문구에서만 가져옴. 기술 이름엔 타입을 같이 적는다
+    '>자주 묻는 질문<': ('>Frequently asked questions<', '>よくある質問<'),
+    '<summary>레거시 기술은 어떻게 배우나요?</summary><div>레거시 기술은 대부분 진화시킬 때 그 자리에서 붙어요. 뿔카노를 들고 있어도 암석포(바위 타입)는 거대코뿌리가 돼야 생깁니다. 이벤트 기간이 지난 뒤에 진화시키면 못 받고, 그 뒤에는 대단한 기술머신으로만 배웁니다. 노말어택이면 대단한 기술머신노말, 스페셜 어택이면 대단한 기술머신스페셜이에요.</div>': (
+        f'<summary>How do you get a legacy move in Pokémon GO?</summary><div>Most legacy moves are added the moment you evolve. Even if you have a {RH_E}, {RW_E} ({TYPES["바위"][0]}-type) only appears once it becomes {RP_E}. Evolve after the event ends and you won\'t get it; after that it can only be learned with an Elite TM: Elite Fast TM for Fast Attacks, Elite Charged TM for Charged Attacks.</div>',
+        f'<summary>レガシーわざはどうやって覚えますか？</summary><div>レガシーわざの多くは進化させたときにその場で覚えます。{RH_J}を持っていても、{RW_J}（{TYPES["바위"][1]}タイプ）は{RP_J}になってから。イベント期間が終わってから進化させてももらえず、そのあとはすごいわざマシンでしか覚えられません。ノーマルアタックならすごいわざマシン ノーマル、スペシャルアタックならすごいわざマシン スペシャルです。</div>'),
+    '<summary>교환하면 레거시 기술이 사라지나요?</summary><div>교환하면 개체값만 다시 정해지고 기술은 유지됩니다. 그래서 개체값이 아쉬운 이로치는 이벤트 안에 진화시켜 레거시를 달아 두는 게 이득이에요.</div>': (
+        '<summary>Does trading remove a legacy move?</summary><div>No. When you trade, only the IVs are rerolled — the moves stay. So for a shiny with disappointing IVs, it pays to evolve it during the event and lock in the legacy move.</div>',
+        '<summary>交換するとレガシーわざは消えますか？</summary><div>交換すると個体値だけが決め直され、わざはそのまま残ります。だから個体値がいまひとつの色違いも、イベント中に進化させてレガシーわざを付けておくとお得です。</div>'),
+    '<summary>기술마다 적힌 날짜는 무슨 뜻인가요?</summary><div>커뮤니티 데이·연말 총집편 같은 이벤트로 나눠 준 기술은 마지막으로 풀린 날을 적었습니다. 오래됐을수록 다시 나오기까지 기다려야 한다는 뜻이에요. 2021년 6월보다 전부터 레거시인 것은 이벤트가 아니라 옛 기술 개편으로 남은 것이라 날짜가 없습니다.</div>': (
+        '<summary>What does the date on each move mean?</summary><div>For moves handed out through events like Community Day and the year-end recap Community Days, it is the last date the move was available. The older it is, the longer the wait for a return. Moves that were already legacy before June 2021 are left over from an old move rebalance, not an event, so they have no date.</div>',
+        '<summary>わざごとの日付は何を表していますか？</summary><div>コミュニティデイや年末のまとめイベントのようにイベントで配られたわざは、最後に解禁された日を書きました。古いほど、次に出るまで待つことになります。2021年6月より前からレガシーのものは、イベントではなく昔のわざ調整で残ったものなので日付がありません。</div>'),
+    '<summary>레거시 기술은 게임 안 어디에서 확인하나요?</summary><div>도감 → 그 포켓몬 → 배틀 탭 맨 아래에 「대단한 기술머신으로 배울 수 있는 기술」 칸이 있어요. 위력까지 적혀 있습니다.</div>': (
+        '<summary>Where can you check legacy moves in the game?</summary><div>Pokédex → the Pokémon → at the bottom of the BATTLE tab there\'s an “ELITE TM ATTACKS” section, with power listed too.</div>',
+        '<summary>レガシーわざはゲーム内のどこで確認できますか？</summary><div>図鑑 → そのポケモン → バトルタブのいちばん下に「すごいわざマシンで覚えるわざ」の欄があります。威力も書いてあります。</div>'),
+    '${pk[0]} · 뭘 키울까에서 보기 ›': ('${pk[0]} · Open in “Which to Power Up?” ›', '${pk[0]} · 「どれを育てる？」で見る ›'),
+    '풀린 날짜는 Serebii 커뮤니티 데이 전체 이력(재개최·연말 총집편 포함), "언제부터 레거시인지"는 PokeMiners 에 보관된 게임 데이터 240판(2021-06 ~ 현재)을 대조해 찾았습니다. 기술 한글명은 게임 안 한국어 문구를 그대로 썼어요. 게임에 새 기술이 추가되면 이 명단도 같이 갱신합니다. 닌텐도·나이언틱과 무관한 팬 도구입니다.': (
         'Release dates come from Serebii\'s full Community Day history (including re-runs and year-end recaps); “legacy since when” was found by comparing 240 versions of the game data archived by PokeMiners (2021-06 to now). Pokémon and move names are the game\'s own English text. This list is updated when new moves are added. A fan-made tool, not affiliated with Nintendo or Niantic.',
         '解禁日はSerebiiのコミュニティデイ全履歴（再開催・年末のまとめイベントを含む）、「いつからレガシーか」はPokeMinersに保管されたゲームデータ240版（2021-06〜現在）を照らし合わせて調べました。ポケモン名・わざ名はゲーム内の日本語テキストのままです。ゲームに新しいわざが追加されたら、この一覧も更新します。任天堂・Nianticとは関係のないファン製ツールです。'),
     # 스크립트 안 문구

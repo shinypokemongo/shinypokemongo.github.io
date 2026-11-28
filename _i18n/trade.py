@@ -108,6 +108,7 @@ def post(src, li):
     # 영어 이름은 대소문자 없이 찾게
     src = src.replace('const q = S.q.trim();\n    if (q) return MONS.filter((r) => r[2].includes(q) || r[3].includes(q));',
                       'const q = S.q.trim().toLowerCase();\n    if (q) return MONS.filter((r) => r[2].toLowerCase().includes(q) || r[3].toLowerCase().includes(q));')
+    src = src.replace('id="ebglink" href="../bg/"', f'id="ebglink" href="/{("en", "ja")[li]}/bg/"')  # 배경 입혀보기는 그 언어판으로(스크립트의 BGTOOL과 짝)
     src = src.replace('"shinypokemongo.github.io/trade"', '"shinypokemongo.github.io/en/trade"' if li == 0 else '"shinypokemongo.github.io/ja/trade"')
     return src
 
@@ -206,6 +207,27 @@ TABLE = {
     '"포켓몬_교환_리스트.png"': ('"pokemon_trade_list.png"', '"ポケモン交換リスト.png"'),
     'toast("이미지를 저장했어요")': ('toast("Image saved")', 'toast("画像を保存しました")'),
     '"포켓몬 교환"), document.fonts.load(\'700 26px "IBM Plex Sans KR"\', "공간절단")': ('"Pokemon Trade"), document.fonts.load(\'700 26px "IBM Plex Sans KR"\', "Spacial Rend")', '"ポケモン交換"), document.fonts.load(\'700 26px "IBM Plex Sans KR"\', "あくうせつだん")'),
+    # 2026-11-28 활용성 2차: 주소로 받은 목록 · 배경 입혀보기 링크 · 자주 묻는 질문
+    '<p>주소로 받은 목록을 보고 있어요. 저장해 둔 내 목록은 그대로 있고, 여기서 고친 것은 저장되지 않아요.</p>': (
+        '<p>You are viewing a list from a link. Your saved list is untouched, and changes made here are not saved.</p>',
+        '<p>リンクのリストを表示しています。保存してあるリストはそのままで、ここでの変更は保存されません。</p>'),
+    '>내 목록으로 돌아가기<': ('>Back to my list<', '>自分のリストに戻る<'),
+    '>이 목록을 내 목록으로<': ('>Use this as my list<', '>このリストを自分のリストにする<'),
+    'FX.toast("이 목록을 내 목록으로 바꿨어요"': ('FX.toast("This is now your list"', 'FX.toast("このリストを自分のリストにしました"'),
+    'toast("잠시 뒤에 다시 눌러 주세요")': ('toast("Please tap again in a moment")', 'toast("少ししてからもう一度押してください")'),
+    '>배경 입혀보기에서 보기<': ('>See in Background Preview<', '>背景きせかえで見る<'),
+    '<summary>포켓몬고 교환 리스트 이미지는 어떻게 만드나요?</summary><div>아래 목록에서 포켓몬을 누르면 카드의 「구해요」나 「드려요」에 들어가요. 이로치·코스튬을 고르고, 배경이 붙은 개체는 배경까지 입히고, 레거시 기술은 칸 아래에 적은 다음 「이미지로 저장」을 누르면 그림 한 장이 됩니다. 한 장에 96칸까지 넣을 수 있어요.</div>': (
+        '<summary>How do I make a Pokémon GO trade list image?</summary><div>Tap Pokémon in the list below to add them to "Looking for" or "Can give" on the card. Pick shinies and costumes, add backgrounds to the ones that have them, write legacy moves under the slots, then tap "Save as image" to get one picture. A card holds up to 96 slots.</div>',
+        '<summary>ポケモンGOの交換リスト画像はどうやって作りますか？</summary><div>下のリストでポケモンをタップすると、カードの「ほしい」か「あげられる」に入ります。色違い・コスチュームを選び、背景つきの個体は背景も付けて、レガシー技をマスの下に書いてから「画像で保存」を押すと1枚の画像になります。1枚に入るのは96マスまでです。</div>'),
+    '<summary>만든 교환 리스트는 어디에 저장되나요?</summary><div>만든 목록은 이 브라우저에만 저장돼요. 서버로 보내지 않습니다. 다른 기기에서는 처음부터 다시 만들어야 해요.</div>': (
+        '<summary>Where is my trade list saved?</summary><div>Your list is saved only in this browser and never sent to a server. On another device you\'ll need to make it again.</div>',
+        '<summary>作った交換リストはどこに保存されますか？</summary><div>作ったリストはこのブラウザだけに保存され、サーバーには送られません。ほかの端末では最初から作り直す必要があります。</div>'),
+    '<summary>목록에 있는 이로치는 전부 게임에 나온 포켓몬인가요?</summary><div>그렇지 않아요. 여기 있는 이로치는 게임 파일에 그림이 들어 있는 것 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다.</div>': (
+        '<summary>Has every shiny in the list been released in the game?</summary><div>No. The shinies here are every shiny that has a picture in the game files. Pictures sometimes arrive weeks before an event, and some are in the files but not released yet.</div>',
+        '<summary>リストにある色違いはすべてゲームに実装済みですか？</summary><div>いいえ。ここにある色違いはゲームファイルに絵が入っているものすべてです。絵はイベントの数週間前に先に入ることもあり、入っているだけでまだ出ていないものもあります。</div>'),
+    '<summary>배경에 붙는 초록 표시는 무슨 뜻인가요?</summary><div>그 포켓몬이 그 배경으로 나온 기록이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습이나 아머드·APEX 같은 폼에는 표시하지 않아요.</div>': (
+        '<summary>What does the green tag on a background mean?</summary><div>It means there is a record of that Pokémon appearing with that background. Records only list the species number, so costumes share the tag, but other forms like Galarian, Alolan, Armored or Apex don\'t get it.</div>',
+        '<summary>背景に付く緑の表示はどういう意味ですか？</summary><div>そのポケモンがその背景で出た記録があるという意味です。記録は図鑑番号だけなので、コスチュームには同じく表示し、ガラル・アローラなどの別の姿やアーマード・APEXなどのフォルムには表示しません。</div>'),
     # 배경 종류: 데이터와 스크립트에서 같은 낱말로 바꾼다
     '"특별"': ('"Special"', '"スペシャル"'),
     '"지역"': ('"Location"', '"ロケーション"'),

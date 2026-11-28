@@ -73,6 +73,20 @@ TABLE = {
     '손을 떼도 원 크기가 남는 것, 볼이 날아가는 시간은 직접 찍은 포획 영상 두 편을 0.1초 단위로 재서 맞췄어요. 연습용 포켓몬은 이 도구를 위해 그린 그림입니다. 닌텐도·나이언틱과 무관한 팬 도구입니다.': (
         'That the circle size stays after you let go, and the ball\'s flight time, were matched by timing two of our own catch recordings to 0.1 s. The practice Pokémon is an original drawing made for this tool. A fan-made tool, not affiliated with Nintendo or Niantic.',
         '指を離してもサークルの大きさが残ること、ボールが飛ぶ時間は、自分で撮った捕獲動画2本を0.1秒単位で測って合わせました。練習用のポケモンはこのツールのために描いた絵です。任天堂・Nianticとは関係のないファン製ツールです。'),
+    # 자주 묻는 질문(2차) — about·다섯 단계·실제 게임과 다른 점 문구에서만 가져옴
+    '>자주 묻는 질문<': ('>Frequently asked questions<', '>よくある質問<'),
+    '<summary>원고정이 뭔가요?</summary><div>원을 원하는 크기에 멈춰 두고, 포켓몬이 날뛰는 틈에 던져서 매번 같은 크기에 맞히는 방법이에요. 볼을 꾹 누르고만 있어도 원이 줄고, 원하는 크기에서 손을 떼면 원은 안 보여도 그 크기로 남아 있어요.</div>': (
+        '<summary>What is the circle-lock throw in Pokémon GO?</summary><div>You freeze the circle at the size you want, throw while the Pokémon is attacking, and hit the same size every time. Just holding the ball shrinks the circle; let go at the size you want and the circle disappears but stays at that size.</div>',
+        '<summary>サークル固定とは何ですか？</summary><div>サークルを好きな大きさで止めておき、ポケモンが暴れているすきに投げて、毎回同じ大きさに当てる方法です。ボールを押しているだけでサークルが縮み、好きな大きさで指を離すと、サークルは見えなくてもその大きさのまま残ります。</div>'),
+    '<summary>원고정에서 볼은 언제 던져야 하나요?</summary><div>날뛰는 동작이 끝나기 1초 전에 던져요. 볼이 날아가는 데 1초쯤 걸려서, 동작이 끝난 걸 보고 던지면 늦습니다. 던지는 순간이 아니라 도착하는 순간에 포켓몬이 가만히 있어야 해요.</div>': (
+        '<summary>When should you throw the ball with circle lock?</summary><div>Throw 1 second before the attack ends. The ball takes about 1 second to fly, so if you wait to see the attack end, you\'re too late. The Pokémon has to be still when the ball arrives, not when you throw.</div>',
+        '<summary>サークル固定ではいつボールを投げますか？</summary><div>暴れる動きが終わる1秒前に投げます。ボールが飛ぶのに1秒ほどかかるので、動きが終わったのを見てから投げると遅れます。投げる瞬間ではなく、届く瞬間にポケモンがじっとしている必要があります。</div>'),
+    '<summary>이 연습기는 어떻게 쓰나요?</summary><div>아래 볼을 꾹 눌러 원을 줄이고 손을 뗀 다음, 포켓몬이 날뛰기 시작하면 볼을 잡아 끝나기 1초 전에 던집니다. 나이스부터 시작해서 세 번 연속 성공하면 다음 단계로 올라가요. 일반·그림자, 짧은 동작 0.8초·긴 동작 1.8초를 골라 연습할 수 있고, 연속 기록은 날뛰는 중에 던진 것만 셉니다.</div>': (
+        '<summary>How do you use this practice tool?</summary><div>Press and hold the ball to shrink the circle and let go; when the Pokémon starts attacking, grab the ball and throw 1 second before the attack ends. Start at Nice; three hits in a row moves you up a level. You can practice with a normal or Shadow Pokémon and a short 0.8 s or long 1.8 s attack, and the streak only counts throws made during an attack.</div>',
+        '<summary>この練習ツールはどう使いますか？</summary><div>下のボールを長押ししてサークルを縮めて指を離し、ポケモンが暴れ始めたらボールをつかんで、終わる1秒前に投げます。Niceから始めて3回連続で成功すると次の段階に上がります。通常・シャドウ、短い動き0.8秒・長い動き1.8秒を選んで練習でき、連続記録は暴れている間に投げたものだけ数えます。</div>'),
+    '<summary>실제 게임과 다른 점이 있나요?</summary><div>포켓몬마다 날뛰는 동작의 길이와 모양이 달라요. 그림자 포켓몬은 훨씬 자주 날뛰고요. 여기서는 일반·그림자, 짧은 동작·긴 동작으로만 연습하니, 게임에서는 잡으려는 포켓몬의 동작이 어떻게 끝나는지 먼저 한두 번 지켜보세요. 커브볼은 넣지 않았습니다.</div>': (
+        '<summary>How is it different from the real game?</summary><div>Each Pokémon\'s attack differs in length and shape, and Shadow Pokémon attack much more often. Here you only practice normal/Shadow and short/long attacks, so in the game, watch how your target\'s attack ends once or twice first. Curveballs are not included.</div>',
+        '<summary>実際のゲームと違うところはありますか？</summary><div>ポケモンごとに暴れる動きの長さと形が違います。シャドウポケモンはずっとよく暴れます。ここでは通常・シャドウ、短い動き・長い動きだけで練習するので、ゲームでは捕まえたいポケモンの動きがどう終わるかを先に1〜2回見てください。カーブボールは入れていません。</div>'),
     # 스크립트 안 문구
     'ko: "나이스"': ('ko: "Nice"', 'ko: "Nice"'), 'ko: "그레이트"': ('ko: "Great"', 'ko: "Great"'), 'ko: "엑설런트"': ('ko: "Excellent"', 'ko: "Excellent"'),
     'text: "튕겨냈다!"': ('text: "Knocked away!"', 'text: "はじかれた！"'),

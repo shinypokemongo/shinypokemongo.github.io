@@ -327,6 +327,22 @@ TABLE = {
         '`次の個体（${second.r.a}/${second.r.d}/${second.r.s}）よりレイド性能が${gap}%高いです。${reason}`'),
     '`별의모래 (→레벨 ${S.target})`': ('`Stardust (→Lv ${S.target})`', '`ほしのすな（→レベル${S.target}）`'),
     "'기준'": ("'Base'", "'基準'"),
+    # 2026-11-28 활용성: 다음 도구 링크 · 자주 묻는 질문
+    '강화 비용 보기</a>': ('See power-up cost</a>', '強化コストを見る</a>'),
+    '메가 배틀리그 CP 보기</a>': ('See Mega CP for GO Battle League</a>', 'メガシンカのGOバトルリーグCPを見る</a>'),
+    '<h2>자주 묻는 질문</h2>': ('<h2>Frequently asked questions</h2>', '<h2>よくある質問</h2>'),
+    '<summary>뭘 키울까에는 무엇을 넣으면 되나요?</summary><div>포켓몬을 고르고, 가진 개체마다 공격·방어·체력 개체값(0~15)을 넣으면 돼요. CP까지 넣으면 지금 레벨을 알아내서 목표 레벨까지 드는 별의모래를 계산하고, 비워 두면 레벨 20으로 가정해요.</div>': (
+        '<summary>What do I enter in this IV comparison tool?</summary><div>Pick a Pokémon, then enter the Attack, Defense and HP IVs (0–15) of each one you have. Add the CP too and it works out the current level to give the Stardust needed to the target level; left blank, level 20 is assumed.</div>',
+        '<summary>この個体値比較ツールには何を入れればいいですか？</summary><div>ポケモンを選び、持っている個体ごとにこうげき・ぼうぎょ・HPの個体値（0〜15）を入れます。CPまで入れると今のレベルを割り出して目標レベルまでのほしのすなを計算し、空欄ならレベル20と仮定します。</div>'),
+    '<summary>레이드에 쓸 개체는 어떻게 비교하나요?</summary><div>같은 포켓몬이라 기술은 같다고 보고, 목표 레벨에서의 공격·방어·체력만 비교해요. 여럿이 하는 레이드는 공격을 크게 치고, 소수·솔로는 오래 버티는 힘도 같이 쳐요. 그림자는 주는 피해 1.2배, 받는 피해 1.2배로 계산해요.</div>': (
+        '<summary>How does it compare Pokémon for raids?</summary><div>Since it is the same Pokémon, moves are assumed to be the same; only Attack, Defense and HP at the target level are compared. In big-group raids Attack is weighted heavily, and for small groups and solo, staying power counts too. Shadow Pokémon are calculated as dealing 1.2× damage and taking 1.2× damage.</div>',
+        '<summary>レイドで使う個体はどうやって比べますか？</summary><div>同じポケモンなので技は同じとみなし、目標レベルでのこうげき・ぼうぎょ・HPだけを比べます。大人数のレイドはこうげきを重く見て、少人数・ソロは長く耐える力も一緒に見ます。シャドウポケモンは与えるダメージ1.2倍、受けるダメージ1.2倍で計算します。</div>'),
+    '<summary>배틀리그 개체값 순위는 어떻게 계산하나요?</summary><div>CP 한도 안에서 가장 높은 레벨에 맞췄을 때의 공격×방어×체력(스탯 곱)으로 비교해요. 순위는 같은 포켓몬 개체값 4,096가지 중 몇 위인지예요. 공격 우선권과 특정 상대와의 브레이크포인트는 반영하지 않아요.</div>': (
+        '<summary>How is the GO Battle League IV rank calculated?</summary><div>It compares Attack × Defense × HP (stat product) at the highest level under the CP cap. The rank is its place among all 4,096 IV combinations of the same Pokémon. CMP and breakpoints against specific opponents are not reflected.</div>',
+        '<summary>GOバトルリーグの個体値順位はどうやって計算しますか？</summary><div>CP上限の中でいちばん高いレベルに合わせたときのこうげき×ぼうぎょ×HP（ステータス積）で比べます。順位は同じポケモンの個体値4,096通りの中で何位かです。CMPと特定の相手とのブレイクポイントは反映していません。</div>'),
+    '<summary>성능이 거의 같으면 어느 개체를 고르나요?</summary><div>성능 차이가 1% 안쪽이면 별의모래가 덜 드는 쪽(반짝반짝, 이미 키운 개체)을 골라요.</div>': (
+        '<summary>Which one does it pick when they are about the same?</summary><div>If the difference is within 1%, it picks the one that needs less Stardust (Lucky, or already powered up).</div>',
+        '<summary>性能がほぼ同じときはどちらを選びますか？</summary><div>性能差が1%以内なら、ほしのすなが少なくて済む方（キラ、すでに育てた個体）を選びます。</div>'),
 }
 DESC = ('Pokémon GO IV comparison: pick which of the same Pokémon to power up for raids or GO Battle League, with the Stardust needed.',
         'ポケモンGOの個体値比較。同じポケモンのどれをレイド・GOバトルリーグ用に育てるか、必要なほしのすなと一緒にわかります。')

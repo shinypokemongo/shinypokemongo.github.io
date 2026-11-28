@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/research/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Current Pokémon GO Field Research tasks and their reward encounters on one page. Find the task that gives a Pokémon, filter by category, and save the list as an image. Data from Leek Duck via ScrapedDuck, refreshed every time the page opens.">
+<link rel="canonical" href="https://shinypokemongo.github.io/en/research/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/research/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/research/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/research/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/research/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiny Collector Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pokémon GO Field Research Tasks & Rewards Now · Shiny Collector Tools">
+<meta property="og:description" content="Current Pokémon GO Field Research tasks and their reward encounters on one page. Find the task that gives a Pokémon, filter by category, and save the list as an image. Data from Leek Duck via ScrapedDuck, refreshed every time the page opens.">
+<meta property="og:url" content="https://shinypokemongo.github.io/en/research/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/research.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pokémon GO Field Research Tasks & Rewards Now · Shiny Collector Tools", "description": "Current Pokémon GO Field Research tasks and their reward encounters on one page. Find the task that gives a Pokémon, filter by category, and save the list as an image. Data from Leek Duck via ScrapedDuck, refreshed every time the page opens.", "url": "https://shinypokemongo.github.io/en/research/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the Field Research task and reward data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Leek Duck compiles it, and it is received through ScrapedDuck (data published with Leek Duck’s permission)."}}, {"@type": "Question", "name": "When is the task list updated?", "acceptedAnswer": {"@type": "Answer", "text": "The data is fetched again every time the page opens, so it changes automatically when the event changes."}}, {"@type": "Question", "name": "What does the CP next to a reward Pokémon mean?", "acceptedAnswer": {"@type": "Answer", "text": "It is the maximum CP, for a 100% IV Pokémon."}}, {"@type": "Question", "name": "How do you get a Field Research task?", "acceptedAnswer": {"@type": "Answer", "text": "Spinning a PokéStop gives you that stop’s one task, and on the same day every Trainer gets the same task from it."}}]}</script>
+<title>Pokémon GO Field Research Tasks & Rewards Now · Shiny Collector Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0F1A2A; --surface: #172538; --surface-2: #1F3048; --line: #2E4460;
+    --text: #F1F5FB; --dim: #A9B8CC; --faint: #94A1B4;
+    --task: #3FC7E0; --task-deep: #123A49; --reward: #FFC94D; --reward-deep: #3D2E0C; --event: #FF9A3B;
+    --on-accent: #0F1A2A; --track: rgba(255,255,255,.06);
+    --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F3F6FB; --surface: #FFFFFF; --surface-2: #EAF0F8; --line: #D3DCE8;
+      --text: #15202E; --dim: #55667C; --faint: #5C6D85;
+      --task: #15748A; --task-deep: #DDF4F9; --reward: #8A6600; --reward-deep: #FFF3C4; --event: #C16910;
+      --on-accent: #FFFFFF; --track: rgba(30,60,100,.07);
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: keep-all; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 16px 60px; display: grid; gap: 40px; }
+  a { color: var(--task); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--reward); outline-offset: 2px; }
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -26px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--reward); }
+  .brand a { color: inherit; text-decoration: none; }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--reward); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .about h2 em { font-style: normal; color: var(--reward); }
+  .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 12px; color: var(--dim); font-size: 14.5px; }
+
+  .status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--dim); }
+  .status b { color: var(--text); }
+  .status .src { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .find { margin-top: 12px; }
+  .find input { width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .find input::placeholder { color: var(--faint); }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .filters button[aria-pressed="true"] { border-color: var(--reward); color: var(--reward); background: var(--reward-deep); }
+  .filters button b { font-family: var(--mono); margin-left: 4px; }
+
+  .group { display: grid; gap: 10px; }
+  .group h2 { display: flex; align-items: center; gap: 10px; }
+  .group h2 small { font-size: 13px; font-weight: 700; color: var(--dim); }
+  .group.event h2 { color: var(--event); }
+  .card { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+  .card.event { border-color: var(--event); box-shadow: 0 0 0 3px color-mix(in srgb, var(--event) 22%, transparent); }
+  .card .task { display: grid; gap: 4px; padding: 14px 16px; background: var(--task-deep); border-bottom: 1px solid var(--line); }
+  .card .task .k { font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--task); }
+  .card .task .t { font-family: var(--display); font-weight: 900; font-size: 20px; line-height: 1.25; }
+  .card .task .en { font-size: 12.5px; color: var(--faint); }
+  .card .rw { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 12px 14px; background: var(--reward-deep); }
+  .mon { display: grid; grid-template-columns: 56px 1fr; gap: 8px; align-items: center; min-width: 150px; flex: 1 1 150px; padding: 8px 10px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .mon img { width: 56px; height: 56px; object-fit: contain; }
+  .mon .nm { font-family: var(--display); font-weight: 800; font-size: 15px; line-height: 1.2; }
+  .mon .cp { font-size: 12.5px; color: var(--dim); font-family: var(--mono); }
+  .mon .cp b { color: var(--reward); }
+  .mon.item .nm { font-weight: 700; }
+  .mon.hit { border-color: var(--reward); box-shadow: 0 0 0 2px color-mix(in srgb, var(--reward) 35%, transparent); }
+  .empty, .err { padding: 18px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--line); color: var(--dim); font-size: 14px; }
+  .skel { height: 120px; border-radius: 18px; background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  .tip { font-size: 13px; padding: 10px 12px; border-radius: 10px; background: var(--track); color: var(--dim); }
+  .sub { margin: 4px 0 12px; color: var(--dim); font-size: 14px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btns button { padding: 11px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 800; cursor: pointer; }
+  .btns button.main { background: var(--reward); color: var(--on-accent); border-color: var(--reward); }
+  .btns button:disabled { opacity: .45; cursor: not-allowed; }
+  .out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+  .out img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  .out a { font-weight: 800; }
+
+  .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  .go a.yt b::before { content: "▶ "; color: #FF5A5A; }
+  .go a.bl b::before { content: "▤ "; color: #4CD37A; }
+  footer { display: grid; gap: 8px; font-size: 13px; color: var(--faint); border-top: 1px solid var(--line); padding-top: 18px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--dim); }
+  footer .who b { color: var(--reward); }
+  footer a { color: var(--dim); padding-block: 10.5px; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .rise .card { animation: rise .45s cubic-bezier(.16,1,.3,1) both; }
+  @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .rise .card { animation: none; } }
+  @media (min-width: 560px) { .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .group.event .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/en/">Pokémon GO <b>Shiny Collector</b> Tools</a><span class="here">Research</span><nav class="lang" aria-label="Language"><a href="/research/" hreflang="ko" lang="ko">한국어</a><a href="/en/research/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/research/" hreflang="ja" lang="ja">日本語</a></nav></div>
+    <h1>Field Research Now</h1>
+  </header>
+
+  <section aria-labelledby="st-h">
+    <h2 id="st-h" class="vh">Status</h2>
+    <div class="status" id="status"><span class="src">Data: Leek Duck (ScrapedDuck) · fetched every time you open</span><span id="when">Loading…</span></div>
+    <div class="find"><label class="vh" for="q">Find by reward Pokémon name</label><input type="search" id="q" data-fx-param="q" placeholder="Find by reward Pokémon name" autocomplete="off" enterkeyhint="search"></div>
+    <div class="filters" id="filters" style="margin-top:12px"></div>
+  </section>
+
+  <section aria-labelledby="list-h" id="list">
+    <h2 id="list-h" class="vh">Task list</h2>
+    <div id="stopbox"><div class="skel"></div></div>
+  </section>
+
+  <section aria-labelledby="sv-h" id="sv">
+    <h2 id="sv-h">Save as image</h2>
+    <p class="sub">Turns the event tasks and rewards into one image. Send it straight to your raid group or friends.</p>
+    <div class="btns">
+      <button type="button" class="main" id="save" data-fx-shutter="#sv" disabled>Make event task image</button>
+      <button type="button" id="saveAll" data-fx-shutter="#sv" disabled>All groups shown now</button>
+    </div>
+    <div class="out" id="out" hidden></div>
+  </section>
+
+  <p class="tip">Task text is shown as listed by Leek Duck. Check official announcements for shiny availability and reward amounts. Spinning a PokéStop gives you that stop’s one task, and on the same day every Trainer gets the same task from it.</p>
+
+  <nav class="go" aria-label="More">
+    <a class="yt" href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1"><b>YouTube</b><span>This week’s schedule videos (Korean)</span></a>
+    <a class="bl" href="https://blog.naver.com/shinypokemongo"><b>Blog</b><span>This month’s schedule on one page (Korean)</span></a>
+  </nav>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">Win 3 raids — <em>who do you meet?</em> Current tasks at a glance</h2>
+    <p class="lede">The Field Research tasks you get from spinning PokéStops, with their rewards. Event tasks come first, and the rest are grouped by kind, such as catching, throwing and battling. The data collected by Leek Duck is fetched the moment the page opens, so it changes automatically when the event changes.</p>
+    <details class="faq"><summary>Where does the Field Research task and reward data come from?</summary><div><a href="https://leekduck.com/research/">Leek Duck</a> compiles it, and it is received through <a href="https://github.com/bigfoott/ScrapedDuck">ScrapedDuck</a> (data published with Leek Duck’s permission).</div></details>
+    <details class="faq"><summary>When is the task list updated?</summary><div>The data is fetched again every time the page opens, so it changes automatically when the event changes.</div></details>
+    <details class="faq"><summary>What does the CP next to a reward Pokémon mean?</summary><div>It is the maximum CP, for a 100% IV Pokémon.</div></details>
+    <details class="faq"><summary>How do you get a Field Research task?</summary><div>Spinning a PokéStop gives you that stop’s one task, and on the same day every Trainer gets the same task from it.</div></details>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>Shiny Collector</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a></div>
+    <div>Task and reward data: compiled by <a href="https://leekduck.com/research/">Leek Duck</a> and received through <a href="https://github.com/bigfoott/ScrapedDuck">ScrapedDuck</a> (data published with Leek Duck’s permission). This page runs with no ads and no paid features. CP is the maximum, for a 100% IV Pokémon. Task text, Pokémon names and costume descriptions are shown as listed by Leek Duck. A fan tool not affiliated with Nintendo or Niantic.</div>
+  </footer>
+</div>
+
+<script>
+  const NAMES = {"16":["Pidgey","Pidgey"],"1":["Bulbasaur","Bulbasaur"],"4":["Charmander","Charmander"],"2":["Ivysaur","Ivysaur"],"14":["Kakuna","Kakuna"],"10":["Caterpie","Caterpie"],"12":["Butterfree","Butterfree"],"13":["Weedle","Weedle"],"6":["Charizard","Charizard"],"15":["Beedrill","Beedrill"],"7":["Squirtle","Squirtle"],"3":["Venusaur","Venusaur"],"5":["Charmeleon","Charmeleon"],"9":["Blastoise","Blastoise"],"11":["Metapod","Metapod"],"8":["Wartortle","Wartortle"],"24":["Arbok","Arbok"],"21":["Spearow","Spearow"],"22":["Fearow","Fearow"],"23":["Ekans","Ekans"],"17":["Pidgeotto","Pidgeotto"],"18":["Pidgeot","Pidgeot"],"25":["Pikachu","Pikachu"],"20":["Raticate","Raticate"],"19":["Rattata","Rattata"],"27":["Sandshrew","Sandshrew"],"28":["Sandslash","Sandslash"],"31":["Nidoqueen","Nidoqueen"],"29":["Nidoran♀","Nidoran♀"],"26":["Raichu","Raichu"],"32":["Nidoran♂","Nidoran♂"],"30":["Nidorina","Nidorina"],"43":["Oddish","Oddish"],"37":["Vulpix","Vulpix"],"36":["Clefable","Clefable"],"34":["Nidoking","Nidoking"],"39":["Jigglypuff","Jigglypuff"],"40":["Wigglytuff","Wigglytuff"],"41":["Zubat","Zubat"],"35":["Clefairy","Clefairy"],"42":["Golbat","Golbat"],"33":["Nidorino","Nidorino"],"38":["Ninetales","Ninetales"],"44":["Gloom","Gloom"],"45":["Vileplume","Vileplume"],"46":["Paras","Paras"],"47":["Parasect","Parasect"],"48":["Venonat","Venonat"],"49":["Venomoth","Venomoth"],"51":["Dugtrio","Dugtrio"],"53":["Persian","Persian"],"54":["Psyduck","Psyduck"],"52":["Meowth","Meowth"],"59":["Arcanine","Arcanine"],"50":["Diglett","Diglett"],"58":["Growlithe","Growlithe"],"56":["Mankey","Mankey"],"57":["Primeape","Primeape"],"55":["Golduck","Golduck"],"62":["Poliwrath","Poliwrath"],"60":["Poliwag","Poliwag"],"63":["Abra","Abra"],"64":["Kadabra","Kadabra"],"61":["Poliwhirl","Poliwhirl"],"70":["Weepinbell","Weepinbell"],"71":["Victreebel","Victreebel"],"75":["Graveler","Graveler"],"74":["Geodude","Geodude"],"69":["Bellsprout","Bellsprout"],"65":["Alakazam","Alakazam"],"73":["Tentacruel","Tentacruel"],"78":["Rapidash","Rapidash"],"72":["Tentacool","Tentacool"],"66":["Machop","Machop"],"68":["Machamp","Machamp"],"67":["Machoke","Machoke"],"77":["Ponyta","Ponyta"],"79":["Slowpoke","Slowpoke"],"80":["Slowbro","Slowbro"],"76":["Golem","Golem"],"83":["Farfetch'd","Farfetch’d"],"84":["Doduo","Doduo"],"85":["Dodrio","Dodrio"],"87":["Dewgong","Dewgong"],"86":["Seel","Seel"],"92":["Gastly","Gastly"],"91":["Cloyster","Cloyster"],"81":["Magnemite","Magnemite"],"82":["Magneton","Magneton"],"89":["Muk","Muk"],"88":["Grimer","Grimer"],"90":["Shellder","Shellder"],"93":["Haunter","Haunter"],"94":["Gengar","Gengar"],"95":["Onix","Onix"],"96":["Drowzee","Drowzee"],"103":["Exeggutor","Exeggutor"],"99":["Kingler","Kingler"],"98":["Krabby","Krabby"],"107":["Hitmonchan","Hitmonchan"],"97":["Hypno","Hypno"],"101":["Electrode","Electrode"],"106":["Hitmonlee","Hitmonlee"],"100":["Voltorb","Voltorb"],"105":["Marowak","Marowak"],"102":["Exeggcute","Exeggcute"],"104":["Cubone","Cubone"],"108":["Lickitung","Lickitung"],"109":["Koffing","Koffing"],"110":["Weezing","Weezing"],"111":["Rhyhorn","Rhyhorn"],"112":["Rhydon","Rhydon"],"114":["Tangela","Tangela"],"117":["Seadra","Seadra"],"116":["Horsea","Horsea"],"118":["Goldeen","Goldeen"],"120":["Staryu","Staryu"],"119":["Seaking","Seaking"],"113":["Chansey","Chansey"],"122":["Mr. Mime","Mr. Mime"],"115":["Kangaskhan","Kangaskhan"],"121":["Starmie","Starmie"],"124":["Jynx","Jynx"],"123":["Scyther","Scyther"],"125":["Electabuzz","Electabuzz"],"126":["Magmar","Magmar"],"127":["Pinsir","Pinsir"],"128":["Tauros","Tauros"],"138":["Omanyte","Omanyte"],"134":["Vaporeon","Vaporeon"],"139":["Omastar","Omastar"],"140":["Kabuto","Kabuto"],"135":["Jolteon","Jolteon"],"137":["Porygon","Porygon"],"133":["Eevee","Eevee"],"132":["Ditto","Ditto"],"131":["Lapras","Lapras"],"136":["Flareon","Flareon"],"130":["Gyarados","Gyarados"],"141":["Kabutops","Kabutops"],"142":["Aerodactyl","Aerodactyl"],"143":["Snorlax","Snorlax"],"144":["Articuno","Articuno"],"129":["Magikarp","Magikarp"],"153":["Bayleef","Bayleef"],"152":["Chikorita","Chikorita"],"151":["Mew","Mew"],"154":["Meganium","Meganium"],"146":["Moltres","Moltres"],"156":["Quilava","Quilava"],"147":["Dratini","Dratini"],"149":["Dragonite","Dragonite"],"155":["Cyndaquil","Cyndaquil"],"150":["Mewtwo","Mewtwo"],"148":["Dragonair","Dragonair"],"145":["Zapdos","Zapdos"],"157":["Typhlosion","Typhlosion"],"158":["Totodile","Totodile"],"159":["Croconaw","Croconaw"],"160":["Feraligatr","Feraligatr"],"161":["Sentret","Sentret"],"170":["Chinchou","Chinchou"],"168":["Ariados","Ariados"],"162":["Furret","Furret"],"165":["Ledyba","Ledyba"],"167":["Spinarak","Spinarak"],"169":["Crobat","Crobat"],"166":["Ledian","Ledian"],"163":["Hoothoot","Hoothoot"],"164":["Noctowl","Noctowl"],"171":["Lanturn","Lanturn"],"174":["Igglybuff","Igglybuff"],"172":["Pichu","Pichu"],"173":["Cleffa","Cleffa"],"175":["Togepi","Togepi"],"183":["Marill","Marill"],"182":["Bellossom","Bellossom"],"179":["Mareep","Mareep"],"181":["Ampharos","Ampharos"],"177":["Natu","Natu"],"176":["Togetic","Togetic"],"184":["Azumarill","Azumarill"],"188":["Skiploom","Skiploom"],"185":["Sudowoodo","Sudowoodo"],"187":["Hoppip","Hoppip"],"180":["Flaaffy","Flaaffy"],"186":["Politoed","Politoed"],"189":["Jumpluff","Jumpluff"],"190":["Aipom","Aipom"],"178":["Xatu","Xatu"],"191":["Sunkern","Sunkern"],"201":["Unown","Unown"],"203":["Girafarig","Girafarig"],"192":["Sunflora","Sunflora"],"202":["Wobbuffet","Wobbuffet"],"193":["Yanma","Yanma"],"195":["Quagsire","Quagsire"],"194":["Wooper","Wooper"],"200":["Misdreavus","Misdreavus"],"199":["Slowking","Slowking"],"204":["Pineco","Pineco"],"197":["Umbreon","Umbreon"],"196":["Espeon","Espeon"],"206":["Dunsparce","Dunsparce"],"205":["Forretress","Forretress"],"198":["Murkrow","Murkrow"],"207":["Gligar","Gligar"],"213":["Shuckle","Shuckle"],"211":["Qwilfish","Qwilfish"],"208":["Steelix","Steelix"],"210":["Granbull","Granbull"],"212":["Scizor","Scizor"],"209":["Snubbull","Snubbull"],"216":["Teddiursa","Teddiursa"],"214":["Heracross","Heracross"],"215":["Sneasel","Sneasel"],"217":["Ursaring","Ursaring"],"221":["Piloswine","Piloswine"],"219":["Magcargo","Magcargo"],"218":["Slugma","Slugma"],"220":["Swinub","Swinub"],"222":["Corsola","Corsola"],"223":["Remoraid","Remoraid"],"231":["Phanpy","Phanpy"],"232":["Donphan","Donphan"],"228":["Houndour","Houndour"],"229":["Houndoom","Houndoom"],"226":["Mantine","Mantine"],"224":["Octillery","Octillery"],"227":["Skarmory","Skarmory"],"225":["Delibird","Delibird"],"235":["Smeargle","Smeargle"],"234":["Stantler","Stantler"],"230":["Kingdra","Kingdra"],"233":["Porygon2","Porygon2"],"236":["Tyrogue","Tyrogue"],"238":["Smoochum","Smoochum"],"237":["Hitmontop","Hitmontop"],"239":["Elekid","Elekid"],"247":["Pupitar","Pupitar"],"245":["Suicune","Suicune"],"246":["Larvitar","Larvitar"],"244":["Entei","Entei"],"243":["Raikou","Raikou"],"249":["Lugia","Lugia"],"248":["Tyranitar","Tyranitar"],"242":["Blissey","Blissey"],"241":["Miltank","Miltank"],"252":["Treecko","Treecko"],"240":["Magby","Magby"],"250":["Ho-Oh","Ho-Oh"],"254":["Sceptile","Sceptile"],"253":["Grovyle","Grovyle"],"251":["Celebi","Celebi"],"255":["Torchic","Torchic"],"259":["Marshtomp","Marshtomp"],"257":["Blaziken","Blaziken"],"262":["Mightyena","Mightyena"],"261":["Poochyena","Poochyena"],"263":["Zigzagoon","Zigzagoon"],"267":["Beautifly","Beautifly"],"266":["Silcoon","Silcoon"],"256":["Combusken","Combusken"],"260":["Swampert","Swampert"],"258":["Mudkip","Mudkip"],"265":["Wurmple","Wurmple"],"264":["Linoone","Linoone"],"270":["Lotad","Lotad"],"269":["Dustox","Dustox"],"268":["Cascoon","Cascoon"],"271":["Lombre","Lombre"],"272":["Ludicolo","Ludicolo"],"282":["Gardevoir","Gardevoir"],"274":["Nuzleaf","Nuzleaf"],"281":["Kirlia","Kirlia"],"283":["Surskit","Surskit"],"273":["Seedot","Seedot"],"276":["Taillow","Taillow"],"277":["Swellow","Swellow"],"279":["Pelipper","Pelipper"],"280":["Ralts","Ralts"],"275":["Shiftry","Shiftry"],"278":["Wingull","Wingull"],"286":["Breloom","Breloom"],"285":["Shroomish","Shroomish"],"284":["Masquerain","Masquerain"],"287":["Slakoth","Slakoth"],"288":["Vigoroth","Vigoroth"],"292":["Shedinja","Shedinja"],"295":["Exploud","Exploud"],"289":["Slaking","Slaking"],"296":["Makuhita","Makuhita"],"290":["Nincada","Nincada"],"291":["Ninjask","Ninjask"],"294":["Loudred","Loudred"],"298":["Azurill","Azurill"],"299":["Nosepass","Nosepass"],"297":["Hariyama","Hariyama"],"300":["Skitty","Skitty"],"301":["Delcatty","Delcatty"],"302":["Sableye","Sableye"],"303":["Mawile","Mawile"],"304":["Aron","Aron"],"306":["Aggron","Aggron"],"305":["Lairon","Lairon"],"308":["Medicham","Medicham"],"307":["Meditite","Meditite"],"311":["Plusle","Plusle"],"310":["Manectric","Manectric"],"309":["Electrike","Electrike"],"313":["Volbeat","Volbeat"],"312":["Minun","Minun"],"314":["Illumise","Illumise"],"315":["Roselia","Roselia"],"317":["Swalot","Swalot"],"316":["Gulpin","Gulpin"],"318":["Carvanha","Carvanha"],"293":["Whismur","Whismur"],"322":["Numel","Numel"],"320":["Wailmer","Wailmer"],"319":["Sharpedo","Sharpedo"],"321":["Wailord","Wailord"],"326":["Grumpig","Grumpig"],"325":["Spoink","Spoink"],"323":["Camerupt","Camerupt"],"324":["Torkoal","Torkoal"],"328":["Trapinch","Trapinch"],"329":["Vibrava","Vibrava"],"327":["Spinda","Spinda"],"331":["Cacnea","Cacnea"],"330":["Flygon","Flygon"],"332":["Cacturne","Cacturne"],"333":["Swablu","Swablu"],"334":["Altaria","Altaria"],"335":["Zangoose","Zangoose"],"336":["Seviper","Seviper"],"338":["Solrock","Solrock"],"337":["Lunatone","Lunatone"],"340":["Whiscash","Whiscash"],"339":["Barboach","Barboach"],"343":["Baltoy","Baltoy"],"341":["Corphish","Corphish"],"344":["Claydol","Claydol"],"342":["Crawdaunt","Crawdaunt"],"345":["Lileep","Lileep"],"346":["Cradily","Cradily"],"348":["Armaldo","Armaldo"],"347":["Anorith","Anorith"],"350":["Milotic","Milotic"],"349":["Feebas","Feebas"],"355":["Duskull","Duskull"],"353":["Shuppet","Shuppet"],"352":["Kecleon","Kecleon"],"358":["Chimecho","Chimecho"],"357":["Tropius","Tropius"],"359":["Absol","Absol"],"356":["Dusclops","Dusclops"],"354":["Banette","Banette"],"351":["Castform","Castform"],"360":["Wynaut","Wynaut"],"362":["Glalie","Glalie"],"361":["Snorunt","Snorunt"],"363":["Spheal","Spheal"],"364":["Sealeo","Sealeo"],"366":["Clamperl","Clamperl"],"365":["Walrein","Walrein"],"373":["Salamence","Salamence"],"368":["Gorebyss","Gorebyss"],"367":["Huntail","Huntail"],"369":["Relicanth","Relicanth"],"371":["Bagon","Bagon"],"370":["Luvdisc","Luvdisc"],"374":["Beldum","Beldum"],"372":["Shelgon","Shelgon"],"376":["Metagross","Metagross"],"375":["Metang","Metang"],"377":["Regirock","Regirock"],"378":["Regice","Regice"],"379":["Registeel","Registeel"],"380":["Latias","Latias"],"382":["Kyogre","Kyogre"],"381":["Latios","Latios"],"388":["Grotle","Grotle"],"383":["Groudon","Groudon"],"384":["Rayquaza","Rayquaza"],"385":["Jirachi","Jirachi"],"389":["Torterra","Torterra"],"387":["Turtwig","Turtwig"],"386":["Deoxys","Deoxys"],"391":["Monferno","Monferno"],"390":["Chimchar","Chimchar"],"393":["Piplup","Piplup"],"392":["Infernape","Infernape"],"394":["Prinplup","Prinplup"],"396":["Starly","Starly"],"395":["Empoleon","Empoleon"],"398":["Staraptor","Staraptor"],"397":["Staravia","Staravia"],"399":["Bidoof","Bidoof"],"401":["Kricketot","Kricketot"],"402":["Kricketune","Kricketune"],"400":["Bibarel","Bibarel"],"403":["Shinx","Shinx"],"408":["Cranidos","Cranidos"],"407":["Roserade","Roserade"],"410":["Shieldon","Shieldon"],"406":["Budew","Budew"],"405":["Luxray","Luxray"],"404":["Luxio","Luxio"],"412":["Burmy","Burmy"],"411":["Bastiodon","Bastiodon"],"409":["Rampardos","Rampardos"],"413":["Wormadam","Wormadam"],"414":["Mothim","Mothim"],"417":["Pachirisu","Pachirisu"],"419":["Floatzel","Floatzel"],"416":["Vespiquen","Vespiquen"],"418":["Buizel","Buizel"],"421":["Cherrim","Cherrim"],"420":["Cherubi","Cherubi"],"424":["Ambipom","Ambipom"],"423":["Gastrodon","Gastrodon"],"415":["Combee","Combee"],"422":["Shellos","Shellos"],"425":["Drifloon","Drifloon"],"428":["Lopunny","Lopunny"],"426":["Drifblim","Drifblim"],"427":["Buneary","Buneary"],"429":["Mismagius","Mismagius"],"431":["Glameow","Glameow"],"432":["Purugly","Purugly"],"434":["Stunky","Stunky"],"435":["Skuntank","Skuntank"],"436":["Bronzor","Bronzor"],"433":["Chingling","Chingling"],"430":["Honchkrow","Honchkrow"],"438":["Bonsly","Bonsly"],"437":["Bronzong","Bronzong"],"439":["Mime Jr.","Mime Jr."],"440":["Happiny","Happiny"],"441":["Chatot","Chatot"],"442":["Spiritomb","Spiritomb"],"444":["Gabite","Gabite"],"443":["Gible","Gible"],"445":["Garchomp","Garchomp"],"446":["Munchlax","Munchlax"],"448":["Lucario","Lucario"],"449":["Hippopotas","Hippopotas"],"447":["Riolu","Riolu"],"451":["Skorupi","Skorupi"],"454":["Toxicroak","Toxicroak"],"452":["Drapion","Drapion"],"450":["Hippowdon","Hippowdon"],"453":["Croagunk","Croagunk"],"456":["Finneon","Finneon"],"455":["Carnivine","Carnivine"],"458":["Mantyke","Mantyke"],"457":["Lumineon","Lumineon"],"459":["Snover","Snover"],"461":["Weavile","Weavile"],"465":["Tangrowth","Tangrowth"],"462":["Magnezone","Magnezone"],"464":["Rhyperior","Rhyperior"],"460":["Abomasnow","Abomasnow"],"463":["Lickilicky","Lickilicky"],"466":["Electivire","Electivire"],"470":["Leafeon","Leafeon"],"468":["Togekiss","Togekiss"],"471":["Glaceon","Glaceon"],"469":["Yanmega","Yanmega"],"472":["Gliscor","Gliscor"],"467":["Magmortar","Magmortar"],"473":["Mamoswine","Mamoswine"],"474":["Porygon-Z","Porygon-Z"],"476":["Probopass","Probopass"],"475":["Gallade","Gallade"],"480":["Uxie","Uxie"],"479":["Rotom","Rotom"],"477":["Dusknoir","Dusknoir"],"481":["Mesprit","Mesprit"],"478":["Froslass","Froslass"],"482":["Azelf","Azelf"],"488":["Cresselia","Cresselia"],"483":["Dialga","Dialga"],"485":["Heatran","Heatran"],"484":["Palkia","Palkia"],"486":["Regigigas","Regigigas"],"487":["Giratina","Giratina"],"489":["Phione","Phione"],"490":["Manaphy","Manaphy"],"491":["Darkrai","Darkrai"],"492":["Shaymin","Shaymin"],"495":["Snivy","Snivy"],"494":["Victini","Victini"],"493":["Arceus","Arceus"],"498":["Tepig","Tepig"],"499":["Pignite","Pignite"],"496":["Servine","Servine"],"497":["Serperior","Serperior"],"501":["Oshawott","Oshawott"],"500":["Emboar","Emboar"],"502":["Dewott","Dewott"],"503":["Samurott","Samurott"],"504":["Patrat","Patrat"],"505":["Watchog","Watchog"],"506":["Lillipup","Lillipup"],"507":["Herdier","Herdier"],"508":["Stoutland","Stoutland"],"512":["Simisage","Simisage"],"511":["Pansage","Pansage"],"510":["Liepard","Liepard"],"509":["Purrloin","Purrloin"],"513":["Pansear","Pansear"],"515":["Panpour","Panpour"],"516":["Simipour","Simipour"],"514":["Simisear","Simisear"],"518":["Musharna","Musharna"],"517":["Munna","Munna"],"519":["Pidove","Pidove"],"521":["Unfezant","Unfezant"],"520":["Tranquill","Tranquill"],"522":["Blitzle","Blitzle"],"524":["Roggenrola","Roggenrola"],"523":["Zebstrika","Zebstrika"],"532":["Timburr","Timburr"],"526":["Gigalith","Gigalith"],"525":["Boldore","Boldore"],"529":["Drilbur","Drilbur"],"528":["Swoobat","Swoobat"],"531":["Audino","Audino"],"530":["Excadrill","Excadrill"],"534":["Conkeldurr","Conkeldurr"],"533":["Gurdurr","Gurdurr"],"535":["Tympole","Tympole"],"527":["Woobat","Woobat"],"537":["Seismitoad","Seismitoad"],"536":["Palpitoad","Palpitoad"],"538":["Throh","Throh"],"539":["Sawk","Sawk"],"540":["Sewaddle","Sewaddle"],"543":["Venipede","Venipede"],"542":["Leavanny","Leavanny"],"541":["Swadloon","Swadloon"],"545":["Scolipede","Scolipede"],"546":["Cottonee","Cottonee"],"547":["Whimsicott","Whimsicott"],"548":["Petilil","Petilil"],"549":["Lilligant","Lilligant"],"550":["Basculin","Basculin"],"544":["Whirlipede","Whirlipede"],"552":["Krokorok","Krokorok"],"551":["Sandile","Sandile"],"553":["Krookodile","Krookodile"],"554":["Darumaka","Darumaka"],"555":["Darmanitan","Darmanitan"],"556":["Maractus","Maractus"],"557":["Dwebble","Dwebble"],"558":["Crustle","Crustle"],"563":["Cofagrigus","Cofagrigus"],"559":["Scraggy","Scraggy"],"561":["Sigilyph","Sigilyph"],"560":["Scrafty","Scrafty"],"562":["Yamask","Yamask"],"564":["Tirtouga","Tirtouga"],"565":["Carracosta","Carracosta"],"566":["Archen","Archen"],"567":["Archeops","Archeops"],"570":["Zorua","Zorua"],"568":["Trubbish","Trubbish"],"569":["Garbodor","Garbodor"],"571":["Zoroark","Zoroark"],"572":["Minccino","Minccino"],"574":["Gothita","Gothita"],"573":["Cinccino","Cinccino"],"581":["Swanna","Swanna"],"577":["Solosis","Solosis"],"575":["Gothorita","Gothorita"],"578":["Duosion","Duosion"],"576":["Gothitelle","Gothitelle"],"582":["Vanillite","Vanillite"],"580":["Ducklett","Ducklett"],"583":["Vanillish","Vanillish"],"579":["Reuniclus","Reuniclus"],"585":["Deerling","Deerling"],"584":["Vanilluxe","Vanilluxe"],"586":["Sawsbuck","Sawsbuck"],"587":["Emolga","Emolga"],"588":["Karrablast","Karrablast"],"589":["Escavalier","Escavalier"],"590":["Foongus","Foongus"],"592":["Frillish","Frillish"],"591":["Amoonguss","Amoonguss"],"594":["Alomomola","Alomomola"],"595":["Joltik","Joltik"],"597":["Ferroseed","Ferroseed"],"598":["Ferrothorn","Ferrothorn"],"593":["Jellicent","Jellicent"],"596":["Galvantula","Galvantula"],"599":["Klink","Klink"],"600":["Klang","Klang"],"602":["Tynamo","Tynamo"],"601":["Klinklang","Klinklang"],"603":["Eelektrik","Eelektrik"],"604":["Eelektross","Eelektross"],"609":["Chandelure","Chandelure"],"605":["Elgyem","Elgyem"],"607":["Litwick","Litwick"],"606":["Beheeyem","Beheeyem"],"608":["Lampent","Lampent"],"612":["Haxorus","Haxorus"],"610":["Axew","Axew"],"613":["Cubchoo","Cubchoo"],"616":["Shelmet","Shelmet"],"614":["Beartic","Beartic"],"611":["Fraxure","Fraxure"],"615":["Cryogonal","Cryogonal"],"617":["Accelgor","Accelgor"],"618":["Stunfisk","Stunfisk"],"619":["Mienfoo","Mienfoo"],"620":["Mienshao","Mienshao"],"624":["Pawniard","Pawniard"],"625":["Bisharp","Bisharp"],"622":["Golett","Golett"],"621":["Druddigon","Druddigon"],"626":["Bouffalant","Bouffalant"],"631":["Heatmor","Heatmor"],"629":["Vullaby","Vullaby"],"630":["Mandibuzz","Mandibuzz"],"627":["Rufflet","Rufflet"],"632":["Durant","Durant"],"623":["Golurk","Golurk"],"633":["Deino","Deino"],"628":["Braviary","Braviary"],"634":["Zweilous","Zweilous"],"635":["Hydreigon","Hydreigon"],"636":["Larvesta","Larvesta"],"643":["Reshiram","Reshiram"],"640":["Virizion","Virizion"],"639":["Terrakion","Terrakion"],"638":["Cobalion","Cobalion"],"641":["Tornadus","Tornadus"],"642":["Thundurus","Thundurus"],"637":["Volcarona","Volcarona"],"646":["Kyurem","Kyurem"],"648":["Meloetta","Meloetta"],"644":["Zekrom","Zekrom"],"647":["Keldeo","Keldeo"],"650":["Chespin","Chespin"],"651":["Quilladin","Quilladin"],"649":["Genesect","Genesect"],"645":["Landorus","Landorus"],"652":["Chesnaught","Chesnaught"],"653":["Fennekin","Fennekin"],"657":["Frogadier","Frogadier"],"655":["Delphox","Delphox"],"658":["Greninja","Greninja"],"654":["Braixen","Braixen"],"656":["Froakie","Froakie"],"665":["Spewpa","Spewpa"],"659":["Bunnelby","Bunnelby"],"660":["Diggersby","Diggersby"],"663":["Talonflame","Talonflame"],"661":["Fletchling","Fletchling"],"664":["Scatterbug","Scatterbug"],"662":["Fletchinder","Fletchinder"],"666":["Vivillon","Vivillon"],"667":["Litleo","Litleo"],"668":["Pyroar","Pyroar"],"671":["Florges","Florges"],"673":["Gogoat","Gogoat"],"669":["Flabébé","Flabébé"],"675":["Pangoro","Pangoro"],"670":["Floette","Floette"],"672":["Skiddo","Skiddo"],"674":["Pancham","Pancham"],"676":["Furfrou","Furfrou"],"677":["Espurr","Espurr"],"679":["Honedge","Honedge"],"682":["Spritzee","Spritzee"],"678":["Meowstic","Meowstic"],"681":["Aegislash","Aegislash"],"680":["Doublade","Doublade"],"683":["Aromatisse","Aromatisse"],"684":["Swirlix","Swirlix"],"688":["Binacle","Binacle"],"686":["Inkay","Inkay"],"691":["Dragalge","Dragalge"],"687":["Malamar","Malamar"],"689":["Barbaracle","Barbaracle"],"690":["Skrelp","Skrelp"],"692":["Clauncher","Clauncher"],"693":["Clawitzer","Clawitzer"],"685":["Slurpuff","Slurpuff"],"695":["Heliolisk","Heliolisk"],"696":["Tyrunt","Tyrunt"],"697":["Tyrantrum","Tyrantrum"],"694":["Helioptile","Helioptile"],"698":["Amaura","Amaura"],"699":["Aurorus","Aurorus"],"701":["Hawlucha","Hawlucha"],"702":["Dedenne","Dedenne"],"707":["Klefki","Klefki"],"706":["Goodra","Goodra"],"703":["Carbink","Carbink"],"700":["Sylveon","Sylveon"],"705":["Sliggoo","Sliggoo"],"704":["Goomy","Goomy"],"709":["Trevenant","Trevenant"],"708":["Phantump","Phantump"],"712":["Bergmite","Bergmite"],"711":["Gourgeist","Gourgeist"],"713":["Avalugg","Avalugg"],"710":["Pumpkaboo","Pumpkaboo"],"714":["Noibat","Noibat"],"715":["Noivern","Noivern"],"719":["Diancie","Diancie"],"720":["Hoopa","Hoopa"],"717":["Yveltal","Yveltal"],"721":["Volcanion","Volcanion"],"723":["Dartrix","Dartrix"],"724":["Decidueye","Decidueye"],"718":["Zygarde","Zygarde"],"722":["Rowlet","Rowlet"],"726":["Torracat","Torracat"],"725":["Litten","Litten"],"716":["Xerneas","Xerneas"],"727":["Incineroar","Incineroar"],"728":["Popplio","Popplio"],"730":["Primarina","Primarina"],"729":["Brionne","Brionne"],"731":["Pikipek","Pikipek"],"733":["Toucannon","Toucannon"],"734":["Yungoos","Yungoos"],"737":["Charjabug","Charjabug"],"736":["Grubbin","Grubbin"],"735":["Gumshoos","Gumshoos"],"740":["Crabominable","Crabominable"],"741":["Oricorio","Oricorio"],"742":["Cutiefly","Cutiefly"],"738":["Vikavolt","Vikavolt"],"739":["Crabrawler","Crabrawler"],"743":["Ribombee","Ribombee"],"744":["Rockruff","Rockruff"],"732":["Trumbeak","Trumbeak"],"746":["Wishiwashi","Wishiwashi"],"745":["Lycanroc","Lycanroc"],"747":["Mareanie","Mareanie"],"750":["Mudsdale","Mudsdale"],"749":["Mudbray","Mudbray"],"751":["Dewpider","Dewpider"],"748":["Toxapex","Toxapex"],"752":["Araquanid","Araquanid"],"756":["Shiinotic","Shiinotic"],"759":["Stufful","Stufful"],"753":["Fomantis","Fomantis"],"754":["Lurantis","Lurantis"],"758":["Salazzle","Salazzle"],"757":["Salandit","Salandit"],"755":["Morelull","Morelull"],"762":["Steenee","Steenee"],"761":["Bounsweet","Bounsweet"],"760":["Bewear","Bewear"],"763":["Tsareena","Tsareena"],"765":["Oranguru","Oranguru"],"766":["Passimian","Passimian"],"769":["Sandygast","Sandygast"],"767":["Wimpod","Wimpod"],"764":["Comfey","Comfey"],"768":["Golisopod","Golisopod"],"770":["Palossand","Palossand"],"772":["Type: Null","Type: Null"],"775":["Komala","Komala"],"776":["Turtonator","Turtonator"],"771":["Pyukumuku","Pyukumuku"],"773":["Silvally","Silvally"],"774":["Minior","Minior"],"778":["Mimikyu","Mimikyu"],"777":["Togedemaru","Togedemaru"],"779":["Bruxish","Bruxish"],"780":["Drampa","Drampa"],"782":["Jangmo-o","Jangmo-o"],"781":["Dhelmise","Dhelmise"],"785":["Tapu Koko","Tapu Koko"],"783":["Hakamo-o","Hakamo-o"],"787":["Tapu Bulu","Tapu Bulu"],"786":["Tapu Lele","Tapu Lele"],"788":["Tapu Fini","Tapu Fini"],"791":["Solgaleo","Solgaleo"],"793":["Nihilego","Nihilego"],"789":["Cosmog","Cosmog"],"790":["Cosmoem","Cosmoem"],"792":["Lunala","Lunala"],"794":["Buzzwole","Buzzwole"],"784":["Kommo-o","Kommo-o"],"795":["Pheromosa","Pheromosa"],"796":["Xurkitree","Xurkitree"],"800":["Necrozma","Necrozma"],"797":["Celesteela","Celesteela"],"801":["Magearna","Magearna"],"799":["Guzzlord","Guzzlord"],"798":["Kartana","Kartana"],"802":["Marshadow","Marshadow"],"803":["Poipole","Poipole"],"804":["Naganadel","Naganadel"],"806":["Blacephalon","Blacephalon"],"805":["Stakataka","Stakataka"],"808":["Meltan","Meltan"],"807":["Zeraora","Zeraora"],"810":["Grookey","Grookey"],"809":["Melmetal","Melmetal"],"812":["Rillaboom","Rillaboom"],"811":["Thwackey","Thwackey"],"813":["Scorbunny","Scorbunny"],"815":["Cinderace","Cinderace"],"817":["Drizzile","Drizzile"],"814":["Raboot","Raboot"],"816":["Sobble","Sobble"],"820":["Greedent","Greedent"],"818":["Inteleon","Inteleon"],"819":["Skwovet","Skwovet"],"821":["Rookidee","Rookidee"],"823":["Corviknight","Corviknight"],"822":["Corvisquire","Corvisquire"],"826":["Orbeetle","Orbeetle"],"825":["Dottler","Dottler"],"824":["Blipbug","Blipbug"],"827":["Nickit","Nickit"],"828":["Thievul","Thievul"],"829":["Gossifleur","Gossifleur"],"830":["Eldegoss","Eldegoss"],"832":["Dubwool","Dubwool"],"834":["Drednaw","Drednaw"],"835":["Yamper","Yamper"],"831":["Wooloo","Wooloo"],"833":["Chewtle","Chewtle"],"839":["Coalossal","Coalossal"],"837":["Rolycoly","Rolycoly"],"838":["Carkol","Carkol"],"836":["Boltund","Boltund"],"841":["Flapple","Flapple"],"840":["Applin","Applin"],"842":["Appletun","Appletun"],"844":["Sandaconda","Sandaconda"],"843":["Silicobra","Silicobra"],"845":["Cramorant","Cramorant"],"850":["Sizzlipede","Sizzlipede"],"848":["Toxel","Toxel"],"847":["Barraskewda","Barraskewda"],"849":["Toxtricity","Toxtricity"],"846":["Arrokuda","Arrokuda"],"852":["Clobbopus","Clobbopus"],"854":["Sinistea","Sinistea"],"853":["Grapploct","Grapploct"],"851":["Centiskorch","Centiskorch"],"856":["Hatenna","Hatenna"],"855":["Polteageist","Polteageist"],"858":["Hatterene","Hatterene"],"857":["Hattrem","Hattrem"],"859":["Impidimp","Impidimp"],"860":["Morgrem","Morgrem"],"862":["Obstagoon","Obstagoon"],"863":["Perrserker","Perrserker"],"861":["Grimmsnarl","Grimmsnarl"],"866":["Mr. Rime","Mr. Rime"],"867":["Runerigus","Runerigus"],"865":["Sirfetch'd","Sirfetch’d"],"870":["Falinks","Falinks"],"868":["Milcery","Milcery"],"869":["Alcremie","Alcremie"],"864":["Cursola","Cursola"],"874":["Stonjourner","Stonjourner"],"872":["Snom","Snom"],"871":["Pincurchin","Pincurchin"],"873":["Frosmoth","Frosmoth"],"876":["Indeedee","Indeedee"],"875":["Eiscue","Eiscue"],"879":["Copperajah","Copperajah"],"878":["Cufant","Cufant"],"877":["Morpeko","Morpeko"],"881":["Arctozolt","Arctozolt"],"884":["Duraludon","Duraludon"],"880":["Dracozolt","Dracozolt"],"882":["Dracovish","Dracovish"],"883":["Arctovish","Arctovish"],"885":["Dreepy","Dreepy"],"886":["Drakloak","Drakloak"],"890":["Eternatus","Eternatus"],"889":["Zamazenta","Zamazenta"],"887":["Dragapult","Dragapult"],"888":["Zacian","Zacian"],"891":["Kubfu","Kubfu"],"892":["Urshifu","Urshifu"],"893":["Zarude","Zarude"],"894":["Regieleki","Regieleki"],"896":["Glastrier","Glastrier"],"900":["Kleavor","Kleavor"],"898":["Calyrex","Calyrex"],"897":["Spectrier","Spectrier"],"895":["Regidrago","Regidrago"],"901":["Ursaluna","Ursaluna"],"902":["Basculegion","Basculegion"],"899":["Wyrdeer","Wyrdeer"],"903":["Sneasler","Sneasler"],"904":["Overqwil","Overqwil"],"906":["Sprigatito","Sprigatito"],"905":["Enamorus","Enamorus"],"907":["Floragato","Floragato"],"908":["Meowscarada","Meowscarada"],"910":["Crocalor","Crocalor"],"909":["Fuecoco","Fuecoco"],"911":["Skeledirge","Skeledirge"],"912":["Quaxly","Quaxly"],"913":["Quaxwell","Quaxwell"],"918":["Spidops","Spidops"],"915":["Lechonk","Lechonk"],"916":["Oinkologne","Oinkologne"],"917":["Tarountula","Tarountula"],"914":["Quaquaval","Quaquaval"],"919":["Nymble","Nymble"],"922":["Pawmo","Pawmo"],"921":["Pawmi","Pawmi"],"920":["Lokix","Lokix"],"923":["Pawmot","Pawmot"],"925":["Maushold","Maushold"],"924":["Tandemaus","Tandemaus"],"926":["Fidough","Fidough"],"927":["Dachsbun","Dachsbun"],"929":["Dolliv","Dolliv"],"928":["Smoliv","Smoliv"],"932":["Nacli","Nacli"],"933":["Naclstack","Naclstack"],"931":["Squawkabilly","Squawkabilly"],"930":["Arboliva","Arboliva"],"936":["Armarouge","Armarouge"],"937":["Ceruledge","Ceruledge"],"934":["Garganacl","Garganacl"],"935":["Charcadet","Charcadet"],"938":["Tadbulb","Tadbulb"],"941":["Kilowattrel","Kilowattrel"],"940":["Wattrel","Wattrel"],"939":["Bellibolt","Bellibolt"],"942":["Maschiff","Maschiff"],"944":["Shroodle","Shroodle"],"943":["Mabosstiff","Mabosstiff"],"945":["Grafaiai","Grafaiai"],"946":["Bramblin","Bramblin"],"947":["Brambleghast","Brambleghast"],"949":["Toedscruel","Toedscruel"],"948":["Toedscool","Toedscool"],"950":["Klawf","Klawf"],"951":["Capsakid","Capsakid"],"953":["Rellor","Rellor"],"952":["Scovillain","Scovillain"],"955":["Flittle","Flittle"],"954":["Rabsca","Rabsca"],"956":["Espathra","Espathra"],"957":["Tinkatink","Tinkatink"],"958":["Tinkatuff","Tinkatuff"],"959":["Tinkaton","Tinkaton"],"960":["Wiglett","Wiglett"],"961":["Wugtrio","Wugtrio"],"962":["Bombirdier","Bombirdier"],"964":["Palafin","Palafin"],"963":["Finizen","Finizen"],"965":["Varoom","Varoom"],"966":["Revavroom","Revavroom"],"968":["Orthworm","Orthworm"],"969":["Glimmet","Glimmet"],"967":["Cyclizar","Cyclizar"],"970":["Glimmora","Glimmora"],"972":["Houndstone","Houndstone"],"974":["Cetoddle","Cetoddle"],"973":["Flamigo","Flamigo"],"975":["Cetitan","Cetitan"],"971":["Greavard","Greavard"],"977":["Dondozo","Dondozo"],"976":["Veluza","Veluza"],"978":["Tatsugiri","Tatsugiri"],"979":["Annihilape","Annihilape"],"980":["Clodsire","Clodsire"],"981":["Farigiraf","Farigiraf"],"984":["Great Tusk","Great Tusk"],"982":["Dudunsparce","Dudunsparce"],"983":["Kingambit","Kingambit"],"985":["Scream Tail","Scream Tail"],"986":["Brute Bonnet","Brute Bonnet"],"987":["Flutter Mane","Flutter Mane"],"988":["Slither Wing","Slither Wing"],"989":["Sandy Shocks","Sandy Shocks"],"990":["Iron Treads","Iron Treads"],"994":["Iron Moth","Iron Moth"],"991":["Iron Bundle","Iron Bundle"],"992":["Iron Hands","Iron Hands"],"997":["Arctibax","Arctibax"],"993":["Iron Jugulis","Iron Jugulis"],"996":["Frigibax","Frigibax"],"1000":["Gholdengo","Gholdengo"],"999":["Gimmighoul","Gimmighoul"],"1002":["Chien-Pao","Chien-Pao"],"1003":["Ting-Lu","Ting-Lu"],"1006":["Iron Valiant","Iron Valiant"],"1005":["Roaring Moon","Roaring Moon"],"1004":["Chi-Yu","Chi-Yu"],"1007":["Koraidon","Koraidon"],"1008":["Miraidon","Miraidon"],"995":["Iron Thorns","Iron Thorns"],"1009":["Walking Wake","Walking Wake"],"1010":["Iron Leaves","Iron Leaves"],"1011":["Dipplin","Dipplin"],"1012":["Poltchageist","Poltchageist"],"1013":["Sinistcha","Sinistcha"],"1014":["Okidogi","Okidogi"],"998":["Baxcalibur","Baxcalibur"],"1015":["Munkidori","Munkidori"],"1016":["Fezandipiti","Fezandipiti"],"1017":["Ogerpon","Ogerpon"],"1001":["Wo-Chien","Wo-Chien"],"1020":["Gouging Fire","Gouging Fire"],"1018":["Archaludon","Archaludon"],"1021":["Raging Bolt","Raging Bolt"],"1019":["Hydrapple","Hydrapple"],"1022":["Iron Boulder","Iron Boulder"],"1023":["Iron Crown","Iron Crown"],"1024":["Terapagos","Terapagos"],"1025":["Pecharunt","Pecharunt"]};
+  const EN2DEX = {}; for (const k in NAMES) EN2DEX[NAMES[k][1].toLowerCase()] = +k;
+  const FEED = "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/research.json";
+  const ICON_LD = "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/";
+  const ICON_PM = "https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon%20-%20256x256/Addressable%20Assets/";
+  
+  const GROUP = { event: "Event tasks now", catch: "Catch", throw: "Throw", battle: "Battle", explore: "Explore", training: "Training", buddy: "Buddy & Friends", rocket: "Team GO Rocket" };
+  const ko = (t) => null;
+
+  const ORDER = ["event", "catch", "throw", "battle", "explore", "training", "buddy", "rocket"];
+  const SIZE = {}, FORM = {}, ITEM = {"GO Battle League Timed Research Pass":"GO Battle League Timed Research Pass","Zygarde Cell":"Zygarde Cell","Beast Ball":"Beast Ball","Bluk Berry":"Bluk Berry","Zygarde Cube":"Zygarde Cube","Dragon Scale":"Dragon Scale","Pass Points":"Pass Points","Ticket":"Ticket","Extra Ticket":"Extra Ticket","Raid Pass":"Raid Pass","Gift":"Gift","Sinnoh Stone":"Sinnoh Stone","Unova Stone":"Unova Stone","Super Rocket Radar":"Super Rocket Radar","Silver Pinap Berry":"Silver Pinap Berry","Golden Razz Berry":"Golden Razz Berry","Great Ball":"Great Ball","Hyper Potion":"Hyper Potion","Mystery Box":"Mystery Box","Daily Adventure Incense":"Daily Adventure Incense","Sunsteel Strike":"Sunsteel Strike","Moongeist Beam":"Moongeist Beam","Incense":"Incense","Coin Bag":"Coin Bag","Egg Incubator":"Egg Incubator","Incubator ∞":"Incubator ∞","Super Incubator":"Super Incubator","Item Pack":"Item Pack","Item Bag":"Item Bag","King's Rock":"King's Rock","Mysterious Component":"Mysterious Component","Rocket Radar":"Rocket Radar","EX Raid Pass":"EX Raid Pass","Lucky Egg":"Lucky Egg","Lucky Trinket":"Lucky Trinket","Master Ball":"Master Ball","Max Mushroom":"Max Mushroom","Max Potion":"Max Potion","Max Revive":"Max Revive","Metal Coat":"Metal Coat","Elite Fast TM":"Elite Fast TM","Elite Charged TM":"Elite Charged TM","Fast TM":"Fast TM","Meteorite":"Meteorite","Charged TM":"Charged TM","Max Particle":"Max Particle","Max Particle Pack":"Max Particle Pack","Nanab Berry":"Nanab Berry","Gimmighoul Coins":"Gimmighoul Coins","Sweet Apple":"Sweet Apple","Tart Apple":"Tart Apple","Syrupy Apple":"Syrupy Apple","Premium Battle Pass":"Premium Battle Pass","Pinap Berry":"Pinap Berry","Poffin":"Poffin","Poké Ball":"Poké Ball","Pokémon Box Upgrade":"Pokémon Box Upgrade","Pokémon Storage":"Pokémon Storage","Postcard Book":"Postcard Book","Postcard Pages":"Postcard Pages","Potion":"Potion","Premier Ball":"Premier Ball","Rare Candy":"Rare Candy","Razz Berry":"Razz Berry","Remote Raid Pass":"Remote Raid Pass","Crowned Sword Energy":"Crowned Sword Energy","Crowned Shield Energy":"Crowned Shield Energy","Revive":"Revive","Shadow Shard":"Shadow Shard","Purified Gem":"Purified Gem","Silver Bottle Cap":"Silver Bottle Cap","Camera":"Camera","Star Piece":"Star Piece","Stickers":"Stickers","Sun Stone":"Sun Stone","Super Potion":"Super Potion","Team Medallion":"Team Medallion","Safari Ticket: Seoul":"Safari Ticket: Seoul","Safari Ticket: Barcelona":"Safari Ticket: Barcelona","Safari Ticket: Mexico City":"Safari Ticket: Mexico City","Safari Ticket: Tainan":"Safari Ticket: Tainan","Gold Bottle Cap":"Gold Bottle Cap","Glacial Lure Module":"Glacial Lure Module","Magnetic Lure Module":"Magnetic Lure Module","Mossy Lure Module":"Mossy Lure Module","Lure Module":"Lure Module","Rainy Lure Module":"Rainy Lure Module","Golden Lure Module":"Golden Lure Module","Ultra Ball":"Ultra Ball","Upgrade":"Upgrade","Wepear Berry":"Wepear Berry","GO Safari Ball":"GO Safari Ball","X Attack":"X Attack","X Defense":"X Defense","UNDEFINED":"UNDEFINED","Rare Candy XL":"Rare Candy XL","Stardust":"Stardust"}, MEGA = "";
+  function rewardKo(name) {
+    const mega = name.match(/^(.+?) Mega Energy$/);
+    if (mega) { const d = EN2DEX[mega[1].toLowerCase()]; return { kind: "item", ko: d && MEGA ? MEGA.replace("{0}", NAMES[d][0]) : name }; }
+    if (ITEM[name]) return { kind: "item", ko: ITEM[name] };
+    let base = name, form = "", tail = "";
+    const w = name.match(/^(.+?) (wearing .+)$/); if (w) { base = w[1]; tail = ` (${w[2]})`; }
+    const p = base.match(/^(\w+) (.+)$/); if (p && FORM[p[1]]) { form = FORM[p[1]]; base = p[2]; }
+    const sz = base.match(/^(.+?) \((Small|Average|Large|Super)\)$/); if (sz) { base = sz[1]; tail = ` (${SIZE[sz[2]]})`; }
+    const sn = base.match(/^Spinda (\d+)$/); if (sn) { base = "Spinda"; tail = ` ${sn[1]}`; }
+    const d = EN2DEX[base.toLowerCase()];
+    if (!d || !MEGA) return { kind: "mon", ko: name, dex: d };
+    return { kind: "mon", ko: `${NAMES[d][0]}${form ? ` (${form})` : ""}${tail}`, dex: d };
+  }
+
+  const iconList = (url) => {
+    const f = (url || "").split("/").pop();
+    const m = f.match(/^pm(\d+)(?:\.([^.]+))?\.icon\.png$/);
+    const list = [];
+    if (m) { list.push(`/trade/mon/${m[1]}${m[2] ? "-" + m[2] : ""}.webp`); list.push(ICON_PM + f); }
+    if (url) list.push(url);
+    return list;
+  };
+  window.fb = (img) => { const left = (img.dataset.alt || "").split("|").filter(Boolean); if (!left.length) { img.onerror = null; return; } img.src = left.shift(); img.dataset.alt = left.join("|"); };
+  const strip = (s) => (s || "").replace(/<[^>]+>/g, "").trim();
+  const $ = (id) => document.getElementById(id);
+  let DATA = null, FILTER = "all", Q = "";
+  const GKEY = "research-group", PARAM = new URLSearchParams(location.search);
+  const nz = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
+  const okGroup = (g) => g === "all" || ORDER.includes(g);
+  { let g = (PARAM.get("group") || "").toLowerCase(); if (!okGroup(g)) { try { g = localStorage.getItem(GKEY) || ""; } catch (e) { g = ""; } } if (okGroup(g)) FILTER = g; }
+  if (PARAM.get("q")) { $("q").value = PARAM.get("q"); Q = nz(PARAM.get("q")); }
+  const hitW = (w) => { const k = rewardKo(w.name || ""); return /^\d+$/.test(Q) ? k.dex === +Q : nz(k.ko).includes(Q) || nz(w.name).includes(Q); };
+  const hitR = (r) => !Q || (r.rewards || []).some(hitW);
+  $("q").addEventListener("input", (e) => { Q = nz(e.target.value); render(); });
+
+  function render() {
+    if (!DATA) return;
+    const groups = {};
+    DATA.forEach((r) => { const g = r.type || "event"; (groups[g] ??= []).push(r); });
+    const keys = ORDER.filter((k) => groups[k]);
+    const sig = keys.join(",");
+    if ($("filters").dataset.sig !== sig) { $("filters").dataset.sig = sig; $("filters").innerHTML = [["all", "All", DATA.length], ...keys.map((k) => [k, GROUP[k], groups[k].length])].map(([k, n, c]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${n}<b>${c}</b></button>`).join(""); }
+    else $("filters").querySelectorAll("button[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(FILTER === b.dataset.f)));
+    const html = keys.filter((k) => FILTER === "all" || FILTER === k).map((k) => { const list = groups[k].filter(hitR); return !list.length ? "" : `
+      <div class="group ${k}">
+        <h2>${GROUP[k]} <small>${list.length}</small></h2>
+        <div class="cards">${list.map(card).join("")}</div>
+      </div>`; }).join("");
+    $("list").innerHTML = html || `<div class="empty">No tasks to show.</div>`;
+  }
+  function card(r) {
+    const en = strip(r.text), t = ko(en);
+    const isEvent = !r.type;
+    const seen = new Set();
+    const rw = (r.rewards || []).filter((w) => { const key = `${w.name}|${w.image}`; if (seen.has(key)) return false; seen.add(key); return true; }).map((w) => {
+      const k = rewardKo(w.name || "");
+      const cp = w.combatPower && w.combatPower.max ? `<div class="cp">100% CP <b>${w.combatPower.max}</b></div>` : (w.amount ? `<div class="cp">×${w.amount}</div>` : "");
+      const [first, ...rest] = iconList(w.image);
+      return `<div class="mon ${k.kind}${Q && hitW(w) ? " hit" : ""}"><img src="${first || ""}" data-alt="${rest.join("|")}" alt="" loading="lazy" onerror="fb(this)"><div><div class="nm">${k.ko}</div>${cp}</div></div>`;
+    }).join("");
+    return `<div class="card ${isEvent ? "event" : ""}"><div class="task"><div class="k">${isEvent ? "EVENT TASK" : "TASK"}</div><div class="t">${t ?? en}</div>${t ? `<div class="en">${en}</div>` : ""}</div><div class="rw">${rw || `<div class="empty">No reward data</div>`}</div></div>`;
+  }
+  $("filters").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { FILTER = b.dataset.f; try { localStorage.setItem(GKEY, FILTER); } catch (x) {} render(); } });
+
+  const loadImg = (srcs) => new Promise((res) => { const tryNext = () => { const s = srcs.shift(); if (!s) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = tryNext; im.src = s; }; tryNext(); });
+  const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  async function drawSheet(tasks, title) {
+    const W = 1080, PAD = 40, CARD_W = W - PAD * 2, COL = 2, CELL_W = (CARD_W - 24) / COL, CELL_H = 104;
+    await Promise.all(tasks.flatMap((t) => t.rewards.map(async (w) => { w._img = await loadImg(iconList(w.image).filter((s) => !s.includes("leekduck"))); })));
+    let y = 150;
+    const heights = tasks.map((t) => 86 + Math.ceil(t.rewards.length / COL) * (CELL_H + 12) + 20);
+    const H = y + heights.reduce((a, b) => a + b + 18, 0) + 90;
+    const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#1F3048"); bg.addColorStop(1, "#0F1A2A"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#FFC94D"; g.font = "900 44px 'Gothic A1', sans-serif"; g.textAlign = "left"; g.fillText(title, PAD, 70);
+    const d = new Date(); g.fillStyle = "#A9B8CC"; g.font = "700 24px 'IBM Plex Sans KR', sans-serif"; g.fillText(`As of ${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()} · Tasks from spinning PokéStops`, PAD, 112);
+    tasks.forEach((t, i) => {
+      const h = heights[i];
+      g.fillStyle = "#172538"; rr(g, PAD, y, CARD_W, h, 22); g.fill();
+      g.strokeStyle = t.event ? "#FF9A3B" : "#2E4460"; g.lineWidth = 4; rr(g, PAD, y, CARD_W, h, 22); g.stroke();
+      g.fillStyle = "#123A49"; rr(g, PAD, y, CARD_W, 70, 22); g.fill(); g.fillRect(PAD, y + 40, CARD_W, 30);
+      g.fillStyle = "#F1F5FB"; g.font = "900 30px 'Gothic A1', sans-serif"; g.fillText(t.ko, PAD + 24, y + 46);
+      t.rewards.forEach((w, j) => {
+        const cx = PAD + 12 + (j % COL) * (CELL_W + 24 / COL), cy = y + 86 + Math.floor(j / COL) * (CELL_H + 12);
+        g.fillStyle = "#1F3048"; rr(g, cx, cy, CELL_W, CELL_H, 16); g.fill();
+        if (w._img) g.drawImage(w._img, cx + 10, cy + 8, 88, 88); else { g.fillStyle = "#2E4460"; g.beginPath(); g.arc(cx + 54, cy + 52, 36, 0, Math.PI * 2); g.fill(); }
+        g.fillStyle = "#F1F5FB"; g.font = "800 24px 'Gothic A1', sans-serif";
+        const lines = []; let cur = ""; for (const ch of w.ko) { if (g.measureText(cur + ch).width > CELL_W - 130) { const sp = cur.lastIndexOf(" "); if (sp > 0 && ch !== " ") { lines.push(cur.slice(0, sp)); cur = cur.slice(sp + 1) + ch; } else { lines.push(cur); cur = ch.trim(); } } else cur += ch; } lines.push(cur);
+        lines.slice(0, 2).forEach((l, k) => g.fillText(l, cx + 110, cy + 40 + k * 28));
+        if (w.cp) { g.fillStyle = "#FFC94D"; g.font = "700 20px 'JetBrains Mono', monospace"; g.fillText(`100% CP ${w.cp}`, cx + 110, cy + 40 + Math.min(lines.length, 2) * 28); }
+      });
+      y += h + 18;
+    });
+    g.fillStyle = "#A9B8CC"; g.font = "700 22px 'IBM Plex Sans KR', sans-serif"; g.textAlign = "center";
+    g.fillText("Pokémon GO Shiny Collector · shinypokemongo.github.io · Data: Leek Duck (ScrapedDuck)", W / 2, H - 36);
+    return c;
+  }
+  const pack = (r) => ({ ko: ko(strip(r.text)) ?? strip(r.text), event: !r.type, rewards: (() => { const seen = new Set(); return (r.rewards || []).filter((w) => { const k = `${w.name}|${w.image}`; if (seen.has(k)) return false; seen.add(k); return true; }).map((w) => ({ ko: rewardKo(w.name || "").ko, image: w.image, cp: w.combatPower && w.combatPower.max })); })() });
+  async function saveSheet(all) {
+    const jobs = all
+      ? ORDER.filter((k) => FILTER === "all" || FILTER === k).map((k) => [GROUP[k], DATA.filter((r) => (r.type || "event") === k && hitR(r))]).filter(([, l]) => l.length)
+      : [["Event Field Research Now", DATA.filter((r) => !r.type)]];
+    if (!jobs.length) return;
+    const btn = all ? $("saveAll") : $("save"); btn.disabled = true;
+    const out = $("out"); out.hidden = false; out.innerHTML = ""; out.scrollIntoView({ behavior: "smooth", block: "start" });
+    try {
+      for (let i = 0; i < jobs.length; i++) {
+        const [title, list] = jobs[i]; btn.textContent = `Making… ${i + 1}/${jobs.length}`;
+        const url = (await drawSheet(list.map(pack), title)).toDataURL("image/png");
+        out.insertAdjacentHTML("beforeend", `<img src="${url}" alt="${title} image"><a download="field-research_${title}.png" href="${url}">Download image: ${title}</a>`);
+      }
+    } finally { btn.disabled = false; btn.textContent = all ? "All groups shown now" : "Make event task image"; }
+  }
+  $("save").addEventListener("click", () => saveSheet(false));
+  $("saveAll").addEventListener("click", () => saveSheet(true));
+  let loader = null, failed = false;
+  const startStop = () => { const box = $("stopbox"); if (!DATA && !failed && window.FX && box) loader = FX.stop(box); };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startStop); else startStop();
+  const showCards = () => {
+    $("list").classList.add("rise"); render();
+    $("list").querySelectorAll(".card").forEach((c, i) => { c.style.animationDelay = Math.min(i, 12) * 45 + "ms"; });
+    setTimeout(() => $("list").classList.remove("rise"), 1500);
+  };
+  fetch(FEED, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+    DATA = d; if (FILTER !== "all" && !d.some((r) => (r.type || "event") === FILTER)) FILTER = "all";
+    const now = new Date(); $("save").disabled = !d.some((r) => !r.type); $("saveAll").disabled = false;
+    $("when").innerHTML = `Loaded <b>${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</b> · <b>${d.length}</b> tasks`;
+    if (loader) {
+      const msg = `Got ${d.length} tasks`, ua = navigator.userActivation;
+      if (!ua || ua.hasBeenActive) loader.done(msg);
+      else {
+        const w = $("stopbox").querySelector(".fx-stop");
+        if (w) { w.classList.remove("spin"); w.classList.add("used"); w.querySelector("p").textContent = msg; FX.burst(w.querySelector("svg"), 8, 50); }
+      }
+      setTimeout(showCards, 650);
+    } else showCards();
+  }).catch((e) => {
+    failed = true;
+    $("when").textContent = "Could not get the data.";
+    $("list").innerHTML = `<div class="err">The data could not be loaded right now (${e.message}). Open the page again in a moment, or see <a href="https://leekduck.com/research/">the original on Leek Duck</a>.</div>`;
+  });
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

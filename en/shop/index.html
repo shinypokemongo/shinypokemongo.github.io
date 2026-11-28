@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shop Box Calculator · Shiny Collector Tools", "description": "Pokémon GO shop box calculator: the real discount against bundles, the cost of one raid, and all-time lows for each item.", "url": "https://shinypokemongo.github.io/en/shop/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you trust the discount shown on a Pokémon GO shop box?", "acceptedAnswer": {"@type": "Answer", "text": "The crossed-out \"original price\" in the shop is what the items cost if you bought them one by one. But a 3-pack of Premium Battle Passes works out to 83 coins each, so the real discount against bundles is smaller."}}, {"@type": "Question", "name": "What do I enter in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Just the box price in coins and the items and counts inside. You get the real discount, the cost of one raid, and a comparison with the cheapest it has ever been. Enter what you paid and the coins you got to see the box in real money too."}}, {"@type": "Question", "name": "How are the other items that come with raid passes counted?", "acceptedAnswer": {"@type": "Answer", "text": "By default only raid passes are counted, and the rest (Egg Incubators, Star Pieces, etc.) count as 0 coins — freebies. Check “Count the other items' value too” to include them. Items not sold alone in the shop, like Ultra Balls and TMs, are counted as 0 coins."}}, {"@type": "Question", "name": "Where do the regular prices and all-time lows come from?", "acceptedAnswer": {"@type": "Answer", "text": "Regular prices are from the in-game shop and Web Store in Korea on October 10, 2026, using the cheapest of the single and bundle prices. The all-time low is the lowest box price ÷ that item's count among shop boxes since April 2023 (when Remote Raid Pass prices went up), using only dated screenshots and event records. Shop boxes can differ by account, date and region."}}]}</script>
 <title>Shop Box Calculator · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,6 +151,10 @@
   .grp { display: grid; gap: 18px; }
   footer a { display: inline-block; padding: 10px 0; }
   .sharerow { display: flex; justify-content: flex-end; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .faq summary { font-family: var(--display); font-weight: 800; cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
   .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
   .sharebtn:hover { border-color: var(--coin); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -179,7 +190,7 @@
       <div class="q"><i>2</i>What's inside <span class="hint">tap to add, then set the count</span></div>
       <div class="palette" id="palette"></div>
       <div class="rows" id="rows"></div>
-      <label class="only" id="onlyWrap" hidden><input type="checkbox" id="extra" data-fx-state><span><b>Count the other items' value too</b><small>By default only raid passes are counted, and the rest (Egg Incubators, Star Pieces, etc.) count as 0 coins — freebies. Check this if you'll really use them too.</small></span></label>
+      <label class="only" id="onlyWrap" hidden><input type="checkbox" id="extra" data-fx-state data-fx-param="extra"><span><b>Count the other items' value too</b><small>By default only raid passes are counted, and the rest (Egg Incubators, Star Pieces, etc.) count as 0 coins — freebies. Check this if you'll really use them too.</small></span></label>
       </div>
       <input type="hidden" id="modeState" data-fx-state>
       <div class="q"><i>3</i>What did you pay for coins? <span class="hint">to convert to real money</span></div>
@@ -224,6 +235,11 @@
     <h2 id="ab-h">Is the shop's "46% OFF" <em>real</em>?</h2>
     <p>The crossed-out "original price" in the shop is what the items cost if you bought them <b>one by one</b>. But a 3-pack of Premium Battle Passes works out to 83 coins each, so the real discount against bundles is smaller. Enter the box price and contents to see the real discount, the cost of one raid, and how it compares with the cheapest it has ever been.</p>
     <p>Regular prices were checked directly in the in-game shop and Web Store (Korea) on October 10, 2026. All-time lows use only dated screenshots and event records.</p>
+    <h3 class="faqh">FAQ</h3>
+    <details class="faq"><summary>Can you trust the discount shown on a Pokémon GO shop box?</summary><div>The crossed-out "original price" in the shop is what the items cost if you bought them one by one. But a 3-pack of Premium Battle Passes works out to 83 coins each, so the real discount against bundles is smaller.</div></details>
+    <details class="faq"><summary>What do I enter in this calculator?</summary><div>Just the box price in coins and the items and counts inside. You get the real discount, the cost of one raid, and a comparison with the cheapest it has ever been. Enter what you paid and the coins you got to see the box in real money too.</div></details>
+    <details class="faq"><summary>How are the other items that come with raid passes counted?</summary><div>By default only raid passes are counted, and the rest (Egg Incubators, Star Pieces, etc.) count as 0 coins — freebies. Check “Count the other items' value too” to include them. Items not sold alone in the shop, like Ultra Balls and TMs, are counted as 0 coins.</div></details>
+    <details class="faq"><summary>Where do the regular prices and all-time lows come from?</summary><div>Regular prices are from the in-game shop and Web Store in Korea on October 10, 2026, using the cheapest of the single and bundle prices. The all-time low is the lowest box price ÷ that item's count among shop boxes since April 2023 (when Remote Raid Pass prices went up), using only dated screenshots and event records. Shop boxes can differ by account, date and region.</div></details>
     <div class="links">
       <a href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1" target="_blank" rel="noopener"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#FF0033"/><path d="M10.5 5v8l7-4z" fill="#fff"/></svg>YouTube (Korean)</a>
       <a href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#03C75A"/><path d="M6 5h2.6l3 4.6V5H14v10h-2.6l-3-4.6V15H6z" fill="#fff"/></svg>Blog (Korean)</a>
@@ -315,7 +331,8 @@
       b.setAttribute("aria-checked", on ? "true" : "false");
       b.querySelectorAll("select, input").forEach((x) => (x.disabled = !on));
     });
-    try { localStorage.setItem("shopcalc-en-mode", m); } catch (e) {}
+    $("modeState").value = m;
+    if (!linkMode) try { localStorage.setItem("shopcalc-en-mode", m); } catch (e) {}
     if (focus && m === "custom") $("cWon").focus();
     calc();
   };
@@ -411,7 +428,16 @@
     zn.hidden = !zeros.length;
     zn.textContent = zeros.length ? `${zeros.join(" · ")}: not sold alone in the shop, so counted as 0 coins (freebie).` : "";
   }
+  let linkMode = false;
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const num = (k) => { const v = +(q.get(k) || "").replace(/,/g, ""); return isFinite(v) && v > 0 ? v : 0; };
+    ITEMS.forEach((it) => { const n = Math.floor(num(it.k)); if (n > 0) cnt[it.k] = n; });
+    if (num("price")) $("price").value = num("price");
+    if (num("won") && num("coin")) { $("cWon").value = num("won"); $("cCoin").value = num("coin"); startMode = "custom"; linkMode = true; }
+  })();
   setMode(startMode);
+  linkMode = false;
   draw();
 
   document.querySelectorAll("[data-preset]").forEach((chip) => chip.addEventListener("click", () => {

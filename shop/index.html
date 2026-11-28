@@ -19,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 상점 박스 계산기", "description": "상점 박스 가격과 구성만 넣으면 묶음 기준 진짜 할인율, 레이드 한 판 가격, 역대 최저가를 계산해 주는 포켓몬고 팬 도구", "url": "https://shinypokemongo.github.io/shop/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "포켓몬고 상점 박스의 할인율은 그대로 믿어도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "상점이 줄 그어 보여주는 원래 가격은 안에 든 아이템을 하나씩 샀을 때 값이에요. 그런데 배틀패스는 3장 묶음이면 1장에 83코인이라, 묶음으로 따지면 진짜 할인은 더 작아요."}}, {"@type": "Question", "name": "이 계산기에는 무엇을 넣으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "박스 가격(코인)과 들어 있는 아이템·개수만 넣으면 됩니다. 진짜 할인율, 레이드 한 판 가격, 지금까지 가장 쌌던 때와의 비교가 나와요. 낸 돈과 받은 코인을 넣으면 박스 값을 실제 돈으로도 바꿔 보여 줍니다."}}, {"@type": "Question", "name": "레이드패스와 같이 든 다른 아이템은 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본은 레이드패스만 계산하고 부화장치·별의조각 같은 나머지는 0코인(덤)으로 쳐요. 「같이 든 아이템도 값으로 치기」를 체크하면 나머지도 값으로 셉니다. 하이퍼볼·기술머신처럼 상점에서 단품으로 안 파는 아이템은 0코인으로 계산합니다."}}, {"@type": "Question", "name": "정가와 역대 최저가는 어떤 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "정가는 2026년 10월 10일 한국 게임 상점·Web Store 화면 기준으로, 상점 단품·묶음 중 가장 싼 값입니다. 역대 최저는 2023년 4월(리모트 레이드패스 가격 인상) 이후 상점 박스 중 박스 가격 ÷ 그 아이템 개수가 가장 낮았던 값이고, 날짜가 남아 있는 실제 화면 캡처와 이벤트 기록만 씁니다. 상점 박스는 계정·날짜마다 다르게 뜰 수 있어요."}}]}</script>
 <title>이로치수집가 상점 박스 계산기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,6 +152,11 @@
   .grp { display: grid; gap: 18px; }
   footer a { display: inline-block; padding: 10px 0; }
   .sharerow { display: flex; justify-content: flex-end; }
+  /* 자주 묻는 질문 */
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .faq summary { font-family: var(--display); font-weight: 800; cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
   .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
   .sharebtn:hover { border-color: var(--coin); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -179,7 +191,7 @@
       <div class="q"><i>2</i>들어 있는 것 <span class="hint">눌러서 넣고 개수 입력</span></div>
       <div class="palette" id="palette"></div>
       <div class="rows" id="rows"></div>
-      <label class="only" id="onlyWrap" hidden><input type="checkbox" id="extra" data-fx-state><span><b>같이 든 아이템도 값으로 치기</b><small>기본은 레이드패스만 계산하고 부화장치·별의조각 같은 나머지는 0코인(덤)으로 쳐요. 나머지도 꼭 쓴다면 체크하세요.</small></span></label>
+      <label class="only" id="onlyWrap" hidden><input type="checkbox" id="extra" data-fx-state data-fx-param="extra"><span><b>같이 든 아이템도 값으로 치기</b><small>기본은 레이드패스만 계산하고 부화장치·별의조각 같은 나머지는 0코인(덤)으로 쳐요. 나머지도 꼭 쓴다면 체크하세요.</small></span></label>
       </div>
       <input type="hidden" id="modeState" data-fx-state>
       <div class="q"><i>3</i>코인은 어디서 샀나요 <span class="hint">원화 환산용</span></div>
@@ -224,6 +236,11 @@
     <h2 id="ab-h">상점의 "46% OFF", <em>진짜</em>일까</h2>
     <p>상점이 줄 그어 보여주는 원래 가격은 안에 든 아이템을 <b>하나씩</b> 샀을 때 값이에요. 그런데 배틀패스는 3장 묶음이면 1장에 83코인이라, 묶음으로 따지면 진짜 할인은 더 작아요. 박스 가격과 구성만 넣으면 진짜 할인율, 레이드 한 판 가격, 지금까지 가장 쌌던 때와 비교해 드려요.</p>
     <p>정가는 2026년 10월 10일 게임 상점·Web Store 화면에서 직접 확인했어요. 역대 최저가는 날짜가 남아 있는 실제 화면 캡처와 이벤트 기록만 모았어요.</p>
+    <h3 class="faqh">자주 묻는 질문</h3>
+    <details class="faq"><summary>포켓몬고 상점 박스의 할인율은 그대로 믿어도 되나요?</summary><div>상점이 줄 그어 보여주는 원래 가격은 안에 든 아이템을 하나씩 샀을 때 값이에요. 그런데 배틀패스는 3장 묶음이면 1장에 83코인이라, 묶음으로 따지면 진짜 할인은 더 작아요.</div></details>
+    <details class="faq"><summary>이 계산기에는 무엇을 넣으면 되나요?</summary><div>박스 가격(코인)과 들어 있는 아이템·개수만 넣으면 됩니다. 진짜 할인율, 레이드 한 판 가격, 지금까지 가장 쌌던 때와의 비교가 나와요. 낸 돈과 받은 코인을 넣으면 박스 값을 실제 돈으로도 바꿔 보여 줍니다.</div></details>
+    <details class="faq"><summary>레이드패스와 같이 든 다른 아이템은 어떻게 계산하나요?</summary><div>기본은 레이드패스만 계산하고 부화장치·별의조각 같은 나머지는 0코인(덤)으로 쳐요. 「같이 든 아이템도 값으로 치기」를 체크하면 나머지도 값으로 셉니다. 하이퍼볼·기술머신처럼 상점에서 단품으로 안 파는 아이템은 0코인으로 계산합니다.</div></details>
+    <details class="faq"><summary>정가와 역대 최저가는 어떤 기준인가요?</summary><div>정가는 2026년 10월 10일 한국 게임 상점·Web Store 화면 기준으로, 상점 단품·묶음 중 가장 싼 값입니다. 역대 최저는 2023년 4월(리모트 레이드패스 가격 인상) 이후 상점 박스 중 박스 가격 ÷ 그 아이템 개수가 가장 낮았던 값이고, 날짜가 남아 있는 실제 화면 캡처와 이벤트 기록만 씁니다. 상점 박스는 계정·날짜마다 다르게 뜰 수 있어요.</div></details>
     <div class="links">
       <a href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1" target="_blank" rel="noopener"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#FF0033"/><path d="M10.5 5v8l7-4z" fill="#fff"/></svg>유튜브로 가기</a>
       <a href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#03C75A"/><path d="M6 5h2.6l3 4.6V5H14v10h-2.6l-3-4.6V15H6z" fill="#fff"/></svg>블로그로 가기</a>
@@ -318,7 +335,8 @@
       b.setAttribute("aria-checked", on ? "true" : "false");
       b.querySelectorAll("select, input").forEach((x) => (x.disabled = !on));
     });
-    try { localStorage.setItem("shopcalc-mode", m); } catch (e) {}
+    $("modeState").value = m;
+    if (!linkMode) try { localStorage.setItem("shopcalc-mode", m); } catch (e) {}
     if (focus && m === "custom") $("cWon").focus();
     calc();
   };
@@ -415,7 +433,17 @@
     zn.hidden = !zeros.length;
     zn.textContent = zeros.length ? `${zeros.join(" · ")}: 상점에서 단품으로 안 팔아서 0코인으로 계산했어요(덤).` : "";
   }
+  // 주소로 값 채우기: ?price=2825&pass=40&starpiece=5 (아이템 이름 = ic/ 아이콘 파일 이름) · won·coin = 낸 돈과 받은 코인. 잘못된 값은 조용히 무시
+  let linkMode = false; // 주소로 들어온 「직접 입력」은 이 기기에 저장해 둔 방법을 덮어쓰지 않는다
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const num = (k) => { const v = +(q.get(k) || "").replace(/,/g, ""); return isFinite(v) && v > 0 ? v : 0; };
+    ITEMS.forEach((it) => { const n = Math.floor(num(it.k)); if (n > 0) cnt[it.k] = n; });
+    if (num("price")) $("price").value = num("price");
+    if (num("won") && num("coin")) { $("cWon").value = num("won"); $("cCoin").value = num("coin"); startMode = "custom"; linkMode = true; }
+  })();
   setMode(startMode);
+  linkMode = false;
   draw();
 
   // 17 상자 쏟아지기: 예시 칩을 누르면 칩에서 구성 아이템 칸으로 아이콘이 날아가 칸이 톡 튄다 (화면 밖 칸은 튀기만)

@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Up Cost Calculator · Shiny Collector Tools", "description": "Pokémon GO power-up cost calculator: Stardust, Candy and Candy XL to reach any level, from just the number on the Power Up button. Shadow, Purified and Lucky included.", "url": "https://shinypokemongo.github.io/en/powerup/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What decides the Power Up cost in Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on level, not CP. Two Pokémon at CP 1500 can cost differently depending on the species. Each power-up adds 0.5 levels, and the same cost repeats four times (two levels) before moving to the next step."}}, {"@type": "Question", "name": "I don't know my Pokémon's level. What do I enter in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Pick the Stardust number shown on the Power Up button. That number alone narrows the level to within two levels, and without the exact level the result is shown as a range. Set a target level or a number of power-ups to see the Stardust, Candy and Candy XL needed."}}, {"@type": "Question", "name": "How much Stardust does it take to power up from level 40 to 50?", "acceptedAnswer": {"@type": "Answer", "text": "Level 1 to 40 takes about 270,000 Stardust; 40 to 50 takes 250,000. The last ten levels cost about as much as everything before them. From 40, it takes 296 Candy XL instead of Candy."}}, {"@type": "Question", "name": "How do Lucky, Shadow and Purified Pokémon change the Power Up cost?", "acceptedAnswer": {"@type": "Answer", "text": "Lucky Pokémon cost half the Stardust, and Candy stays the same. Shadow Pokémon cost 1.2× Stardust and Candy; Purified cost 0.9×. A Purified Pokémon that is also Lucky is the cheapest at 0.45×."}}]}</script>
 <title>Power Up Cost Calculator · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,6 +160,9 @@
   .card .fx-steps .d { font-size: 12.5px; }
   footer a { display: inline-block; padding: 10px 0; }
   .sharerow { display: flex; justify-content: flex-end; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq summary { min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
   .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
   .sharebtn:hover { border-color: var(--dust); }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 70px 1fr; } .trio b { font-size: 16px; } }
@@ -174,11 +184,11 @@
       <div class="step" data-fx-step="Pokémon">
         <div class="q"><i>1</i>What kind of Pokémon?</div>
         <div class="seg" id="state" role="group" aria-label="Pokémon type">
-          <button type="button" id="st-normal" data-fx-state data-v="normal" aria-pressed="true">Normal</button>
-          <button type="button" id="st-shadow" data-fx-state data-v="shadow" aria-pressed="false">Shadow</button>
-          <button type="button" id="st-purified" data-fx-state data-v="purified" aria-pressed="false">Purified</button>
+          <button type="button" id="st-normal" data-fx-state data-fx-param="kind" data-fx-value="normal" data-v="normal" aria-pressed="true">Normal</button>
+          <button type="button" id="st-shadow" data-fx-state data-fx-param="kind" data-fx-value="shadow" data-v="shadow" aria-pressed="false">Shadow</button>
+          <button type="button" id="st-purified" data-fx-state data-fx-param="kind" data-fx-value="purified" data-v="purified" aria-pressed="false">Purified</button>
         </div>
-        <label class="check"><input type="checkbox" id="lucky" data-fx-state> It's a Lucky Pokémon <small id="luckyhint">(half Stardust)</small></label>
+        <label class="check"><input type="checkbox" id="lucky" data-fx-state data-fx-param="lucky"> It's a Lucky Pokémon <small id="luckyhint">(half Stardust)</small></label>
       </div>
 
       <div class="step" data-fx-step="Now">
@@ -253,8 +263,8 @@
 
     <div class="days">
       <div class="grid2">
-        <div class="field"><label for="have">Stardust you have</label><input id="have" data-fx-state type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-        <div class="field"><label for="perday">Stardust earned per day</label><input id="perday" data-fx-state type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
+        <div class="field"><label for="have">Stardust you have</label><input id="have" data-fx-state data-fx-param="have" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+        <div class="field"><label for="perday">Stardust earned per day</label><input id="perday" data-fx-state data-fx-param="perday" type="number" inputmode="numeric" min="0" step="1000" value="30000"></div>
       </div>
       <div class="chips" id="daychips">
         <button type="button" data-n="10000">Casual 10K</button><button type="button" data-n="30000">Daily 30K</button><button type="button" data-n="50000">Hard 50K</button><button type="button" data-n="100000">Event 100K</button>
@@ -289,6 +299,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h"><em>How much</em> Stardust to max it out?</h2>
     <p class="lede">The game doesn't show a Pokémon's level, so this works from just the number on the Power Up button. The cost table comes straight from the game data.</p>
+    <h3 class="faqh">FAQ</h3>
+    <details class="faq"><summary>What decides the Power Up cost in Pokémon GO?</summary><div>It depends on level, not CP. Two Pokémon at CP 1500 can cost differently depending on the species. Each power-up adds 0.5 levels, and the same cost repeats four times (two levels) before moving to the next step.</div></details>
+    <details class="faq"><summary>I don't know my Pokémon's level. What do I enter in this calculator?</summary><div>Pick the Stardust number shown on the Power Up button. That number alone narrows the level to within two levels, and without the exact level the result is shown as a range. Set a target level or a number of power-ups to see the Stardust, Candy and Candy XL needed.</div></details>
+    <details class="faq"><summary>How much Stardust does it take to power up from level 40 to 50?</summary><div>Level 1 to 40 takes about 270,000 Stardust; 40 to 50 takes 250,000. The last ten levels cost about as much as everything before them. From 40, it takes 296 Candy XL instead of Candy.</div></details>
+    <details class="faq"><summary>How do Lucky, Shadow and Purified Pokémon change the Power Up cost?</summary><div>Lucky Pokémon cost half the Stardust, and Candy stays the same. Shadow Pokémon cost 1.2× Stardust and Candy; Purified cost 0.9×. A Purified Pokémon that is also Lucky is the cheapest at 0.45×.</div></details>
   </section>
 
   <footer>
@@ -441,6 +456,19 @@
   $("cntchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.cnt = +b.dataset.n; render(); } });
   $("daychips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("perday").value = b.dataset.n; render(); } });
   ["have", "perday"].forEach((id) => $(id).addEventListener("input", render));
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const half = (k, lo, hi) => { const v = parseFloat(q.get(k)), h = Math.round(v * 2); return isFinite(v) && Math.abs(v * 2 - h) < 1e-9 && h >= lo && h <= hi ? h : 0; };
+    const kind = q.get("kind");
+    if (kind === "normal" || kind === "shadow" || kind === "purified") S.state = kind;
+    if (q.get("lucky") === "1" && S.state !== "shadow") S.lucky = true;
+    const from = half("level", 2, MAXH - 1), to = half("target", 3, MAXH);
+    const n = Math.floor(+q.get("count")), d = +(q.get("dust") || "").replace(/,/g, "");
+    if (from) { S.startMode = "level"; S.from = from; }
+    else if (d > 0) { const bi = BANDS.findIndex((b) => shown(b.base) === d); if (bi >= 0) { S.startMode = "dust"; S.band = bi; S.exact = 0; } }
+    if (to) { S.toMode = "level"; S.to = to; }
+    else if (n >= 1) { S.toMode = "count"; S.cnt = Math.min(98, n); }
+  })();
   render();
 
   (() => {

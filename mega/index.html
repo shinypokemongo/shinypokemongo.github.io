@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="메가진화한 포켓몬을 배틀리그에 넣으면 CP가 얼마로 조정되는지 — 개체값·지금 CP로 슈퍼·하이퍼·마스터리그 CP와 레벨, 메가 기준 개체값 순위까지">
 <link rel="canonical" href="https://shinypokemongo.github.io/mega/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/mega/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/mega/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/mega/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/mega/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이로치수집가 도구함">
 <meta property="og:locale" content="ko_KR">
@@ -15,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 메가 배틀리그 CP", "description": "메가진화한 포켓몬을 배틀리그에 넣으면 CP가 얼마로 조정되는지 — 개체값·지금 CP로 슈퍼·하이퍼·마스터리그 CP와 레벨, 메가 기준 개체값 순위까지", "url": "https://shinypokemongo.github.io/mega/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "메가진화한 포켓몬은 배틀리그에서 CP가 어떻게 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "메가 종족값으로 CP를 다시 계산해요. 그 CP가 리그 상한(슈퍼 1,500 · 하이퍼 2,500)을 넘으면 상한 아래로 내려올 때까지 레벨을 반 레벨씩 낮추고, 개체값은 그대로예요. 마스터리그는 상한이 없어 조정하지 않아요. 공식 설명이 아니라 게임 문구(메가레벨 안내)와 실기기 확인을 바탕으로 한 방식이에요."}}, {"@type": "Question", "name": "이 계산기에는 무엇을 넣으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "메가진화할 수 있는 포켓몬을 고르고, 개체값(공격 / 방어 / 체력, 0~15)과 지금 CP를 넣으면 돼요. CP는 일반 모습 CP나 메가진화한 모습 CP 중 하나를 넣고, 레벨을 알면 레벨로 넣어도 돼요. 슈퍼·하이퍼·마스터리그에서 보일 CP와 레벨이 나와요."}}, {"@type": "Question", "name": "슈퍼리그에 맞춰 둔 포켓몬을 메가진화하면 CP가 1,500에 딱 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "딱 맞지 않을 수 있어요. 레벨이 반 레벨 단위로 내려가서 상한 조금 아래에 멈춰요. 일반 모습일 때 1,496이던 칼라마네로 1/15/14는 메가로는 1,469(레벨 24 → 17.5)가 돼요. 슈퍼리그용으로 맞춰 둔 개체라도 메가진화하면 CP를 다시 봐야 해요."}}, {"@type": "Question", "name": "메가 모습의 개체값 1위는 일반 모습의 1위와 같은가요?", "acceptedAnswer": {"@type": "Answer", "text": "다를 수 있어요. 순위는 같은 메가 모습의 개체값 4,096가지를 리그 상한 안에서 가장 높은 레벨로 맞췄을 때의 공격×방어×체력 곱으로 매겨요. 메가는 종족값이 달라서 일반 모습의 1위 개체값과 다를 수 있어요."}}]}</script>
 <title>이로치수집가 메가 배틀리그 CP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +75,7 @@
   .brand b { color: var(--pick); }
   .brand .here { color: var(--faint); }
   .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
-  .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
   .lang a[aria-current] { color: var(--text); border-color: var(--pick); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(22px, 6vw, 28px); line-height: 1.2; letter-spacing: -.03em; }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
@@ -93,10 +104,15 @@
   .recent button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; cursor: pointer; }
   .recent button img { width: 32px; height: 32px; }
   .recent button:hover { border-color: var(--pick-line); }
-  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
   .sharerow[hidden] { display: none; }
   .sharerow button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
-  .sharerow button:hover { border-color: var(--pick-line); }
+  .sharerow button:hover, .sharerow a:hover { border-color: var(--pick-line); }
+  .sharerow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; text-decoration: none; color: var(--text); }
+  .sharerow a::after { content: "\203A"; margin-left: 6px; color: var(--pick); }
+  .q .try { margin-left: auto; align-self: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--pick-line); background: var(--pick-deep); color: var(--text); font-family: var(--body); font-size: 14px; font-weight: 600; cursor: pointer; }
+  .q .try:hover { border-color: var(--pick); }
+  .q .try[hidden] { display: none; }
   .lede { margin: 0; }
   #lvRow { grid-template-columns: 1fr; }
   .cprow[hidden] { display: none; }
@@ -150,6 +166,13 @@
   .about { display: grid; gap: 8px; font-size: 14px; color: var(--dim); }
   .about ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
   .about b { color: var(--text); }
+  .faqs { display: grid; gap: 8px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.45; color: var(--text); list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "\2212"; }
+  .faq > div { padding: 0 14px 14px; font-size: 14.5px; overflow-wrap: anywhere; }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
   .links a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; }
   .links a:hover { border-color: var(--pick-line); }
@@ -163,14 +186,14 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="https://shinypokemongo.github.io/">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">메가 배틀리그 CP</span></div>
+    <div class="brand"><a class="home" href="https://shinypokemongo.github.io/">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">메가 배틀리그 CP</span><nav class="lang" aria-label="Language"><a href="/mega/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/mega/" hreflang="en" lang="en">English</a><a href="/ja/mega/" hreflang="ja" lang="ja">日本語</a></nav></div>
     <h1>메가 배틀리그 CP 계산기</h1>
   </header>
 
   <section class="card" id="calc" data-fx-steps>
     <input type="hidden" id="monDex" data-fx-state>
     <div class="step" data-fx-step="포켓몬">
-      <div class="q"><i>1</i> 포켓몬</div>
+      <div class="q"><i>1</i> 포켓몬 <button type="button" class="try" id="try">예시로 채워 보기</button></div>
       <input class="search" id="q" type="search" placeholder="이름으로 찾기 (예: 칼라마네로)" autocomplete="off" aria-label="포켓몬 이름 검색">
       <div class="recent" id="recent" hidden></div>
       <div class="list" id="list" role="listbox" aria-label="메가진화할 수 있는 포켓몬" data-fx-pick></div>
@@ -210,7 +233,7 @@
   </section>
 
   <section class="result" id="result" aria-live="polite" data-fx-roll></section>
-  <div class="sharerow" id="sharerow" hidden><button type="button" data-fx-share="#calc">이 결과 링크 복사</button></div>
+  <div class="sharerow" id="sharerow" hidden><a id="toPick" href="../pick/">이 포켓몬 뭘 키울까에서 보기</a><button type="button" data-fx-share="#calc">이 결과 링크 복사</button></div>
 
   <section class="about">
     <h2>메가진화하면 배틀리그 CP가 얼마가 될까</h2>
@@ -221,11 +244,18 @@
       <li>배틀리그에 넣을 때 CP가 리그 상한(슈퍼 1,500 · 하이퍼 2,500)을 넘으면, <b>상한 아래로 내려올 때까지 레벨을 반 레벨씩 낮춰요</b>. 개체값은 그대로예요. 마스터리그는 상한이 없어 조정하지 않아요.</li>
       <li>반 레벨 단위라 딱 상한에 맞지 않고 조금 아래에 멈춰요. 그래서 일반 모습일 때 1,496이던 칼라마네로 1/15/14가 메가로는 <b>1,469</b>(레벨 24 → 17.5)가 돼요. 슈퍼리그용으로 맞춰 둔 개체라도 메가진화하면 CP를 다시 봐야 해요.</li>
       <li>실기기로 맞춰 본 사례 4건: 칼라마네로 1/15/14 → 슈퍼리그 1,469 · 독침붕 15/15/15 → 1,498 · 메가 마기라스 14/12/12 → 1,426(레벨 9.5) · 메가뮤츠Y 100% → 하이퍼리그 2,479(레벨 13.5). 모두 계산과 같았어요(2026-11-02 · 11-05).</li>
-      <li>이 방식은 공식 설명이 아니라 게임 문구(메가 레벨 안내)와 실기기 확인을 바탕으로 한 거예요. 다른 결과가 나오면 아래 메일로 알려 주세요.</li>
+      <li>이 방식은 공식 설명이 아니라 게임 문구(메가레벨 안내)와 실기기 확인을 바탕으로 한 거예요. 다른 결과가 나오면 아래 메일로 알려 주세요.</li>
       <li>개체값 순위는 같은 메가 모습의 개체값 4,096가지를 <b>리그 상한 안에서 가장 높은 레벨</b>로 맞췄을 때의 공격×방어×체력 곱으로 매겼어요(같은 점수는 공동 순위). 메가는 종족값이 달라서 <b>일반 모습의 1위 개체값과 다를 수 있어요</b>.</li>
       <li>목록은 게임 데이터에 메가·원시 종족값이 들어 있는 포켓몬 전부예요. 포켓몬 GO에 아직 안 나온 메가도 들어 있어요.</li>
       <li>리그마다 타입 제한(예: 메가 핼러윈컵은 벌레·독·악·페어리·고스트만)은 따로 확인해야 해요. 여기서는 CP만 계산해요.</li>
     </ul>
+    <h2>자주 묻는 질문</h2>
+    <div class="faqs">
+      <details class="faq"><summary>메가진화한 포켓몬은 배틀리그에서 CP가 어떻게 정해지나요?</summary><div>메가 종족값으로 CP를 다시 계산해요. 그 CP가 리그 상한(슈퍼 1,500 · 하이퍼 2,500)을 넘으면 상한 아래로 내려올 때까지 레벨을 반 레벨씩 낮추고, 개체값은 그대로예요. 마스터리그는 상한이 없어 조정하지 않아요. 공식 설명이 아니라 게임 문구(메가레벨 안내)와 실기기 확인을 바탕으로 한 방식이에요.</div></details>
+      <details class="faq"><summary>이 계산기에는 무엇을 넣으면 되나요?</summary><div>메가진화할 수 있는 포켓몬을 고르고, 개체값(공격 / 방어 / 체력, 0~15)과 지금 CP를 넣으면 돼요. CP는 일반 모습 CP나 메가진화한 모습 CP 중 하나를 넣고, 레벨을 알면 레벨로 넣어도 돼요. 슈퍼·하이퍼·마스터리그에서 보일 CP와 레벨이 나와요.</div></details>
+      <details class="faq"><summary>슈퍼리그에 맞춰 둔 포켓몬을 메가진화하면 CP가 1,500에 딱 맞나요?</summary><div>딱 맞지 않을 수 있어요. 레벨이 반 레벨 단위로 내려가서 상한 조금 아래에 멈춰요. 일반 모습일 때 1,496이던 칼라마네로 1/15/14는 메가로는 1,469(레벨 24 → 17.5)가 돼요. 슈퍼리그용으로 맞춰 둔 개체라도 메가진화하면 CP를 다시 봐야 해요.</div></details>
+      <details class="faq"><summary>메가 모습의 개체값 1위는 일반 모습의 1위와 같은가요?</summary><div>다를 수 있어요. 순위는 같은 메가 모습의 개체값 4,096가지를 리그 상한 안에서 가장 높은 레벨로 맞췄을 때의 공격×방어×체력 곱으로 매겨요. 메가는 종족값이 달라서 일반 모습의 1위 개체값과 다를 수 있어요.</div></details>
+    </div>
     <div class="links">
       <a href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1">유튜브 이로치 수집가</a>
       <a href="https://blog.naver.com/shinypokemongo">네이버 블로그</a>
@@ -296,11 +326,16 @@ const S = { mon: null, mode: 'cp', level: null, levels: [] };
 const $ = id => document.getElementById(id);
 const monKey = m => m.dex;
 
+// 다른 도구로 값 넘기기: 번역판은 그 언어판으로(번역판은 <base href> 때문에 ../pick/ 이 한국어판으로 간다)
+const LANG = (document.documentElement.lang || 'ko').slice(0, 2);
+const PICK = LANG === 'ko' ? '../pick/' : '/' + LANG + '/pick/';
+
 // ---- 목록
 function markPicked() {
   for (const el of $('list').querySelectorAll('.mon')) el.setAttribute('aria-pressed', S.mon && el.dataset.dex === String(S.mon.dex) ? 'true' : 'false');
   const p = $('picked');
-  p.hidden = !S.mon;
+  p.hidden = !S.mon; $('try').hidden = !!S.mon;
+  if (S.mon) $('toPick').href = PICK + '?mon=' + S.mon.dex;
   if (S.mon) p.innerHTML = `고른 포켓몬: <b>${S.mon.ko}</b> (${S.mon.megas.map(x => x.ko).join(' · ')}) — 결과는 아래 표에 나와요`;
 }
 function renderList() {
@@ -435,6 +470,52 @@ $('monDex').addEventListener('change', () => {
 // 개체값 막대를 쓸 때 칸(label)이 숫자 칸에 포커스를 주며 폰 키보드를 띄우지 않게
 document.querySelectorAll('.iv').forEach(l => l.addEventListener('click', e => { if (e.target.closest('.fx-iv')) e.preventDefault(); }));
 new MutationObserver(() => { $('sharerow').hidden = !$('result').querySelector('.form'); }).observe($('result'), { childList: true });
+// ---- 처음 온 사람: 설명에 나온 칼라마네로 1/15/14 · 일반 모습 CP 1,496 을 채워 본다 — 2026-11-28 활용성
+function setVal(id, v) { const el = $(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+function pickMon(m, keep) {
+  S.mon = m; S.level = null; $('monDex').value = m.dex; markPicked();
+  if (keep && window.FX) { FX.recent.add('mega', m.dex, 6); drawRecent(); }
+  const el = $('list').querySelector(`.mon[data-dex="${m.dex}"]`);
+  if (el) { const L = $('list'); L.scrollTop = el.offsetTop - L.offsetTop - 8; }
+}
+$('try').addEventListener('click', () => {
+  const m = D.mons.find(x => x.dex === 687) || D.mons[0];
+  if ($('q').value) { $('q').value = ''; renderList(); }
+  pickMon(m, true);
+  const ex = m.dex === 687 ? [1, 15, 14, 1496] : [15, 15, 15, ''];
+  setVal('iva', ex[0]); setVal('ivd', ex[1]); setVal('ivs', ex[2]);
+  if (ex[3]) { setMode('cp'); setVal('cp', ex[3]); } else setMode('lv');
+  update();
+});
+// ---- 주소로 값 채우기: ?mon=687&atk=1&def=15&hp=14&cp=1496 (mode=cp·mega·level, level=17.5) — 잘못된 값은 조용히 무시
+function findMon(v) {
+  v = String(v || '').trim(); if (!v) return null;
+  if (/^\d+$/.test(v)) return D.mons.find(m => m.dex === +v) || null;
+  const k = v.toLowerCase().replace(/\s+/g, '');
+  const nm = m => [m.ko, m.en].concat(m.alt || []).map(x => String(x).toLowerCase().replace(/\s+/g, ''));
+  return D.mons.find(m => nm(m).includes(k)) || null;
+}
+function applyUrl() {
+  if (/^#s=/.test(location.hash)) return;
+  let p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
+  const iv = k => { const v = p.get(k); return v !== null && /^\d{1,2}$/.test(v) && +v <= 15 ? +v : null; };
+  let touched = false;
+  for (const [k, id] of [['atk', 'iva'], ['def', 'ivd'], ['hp', 'ivs']]) { const v = iv(k); if (v !== null) { setVal(id, v); touched = true; } }
+  const c = p.get('cp'), cpv = c !== null && /^\d{2,4}$/.test(c) && +c >= 10 ? +c : null;
+  const l = p.get('level'), lv = l !== null && /^\d{1,2}(\.[05]0*)?$/.test(l) && +l >= 1 && +l <= LMAX ? +l : null;
+  let mode = { cp: 'cp', mega: 'mega', lv: 'lv', level: 'lv' }[String(p.get('mode') || '').toLowerCase()] || null;
+  if (!mode) mode = cpv !== null ? 'cp' : lv !== null ? 'lv' : null;
+  if (mode) { setMode(mode); touched = true; }
+  if (cpv !== null) { setVal('cp', cpv); touched = true; }
+  if (lv !== null) { setVal('lv', String(lv)); touched = true; }
+  const m = findMon(p.get('mon'));
+  if (m) { pickMon(m, false); touched = true; }
+  if (!touched) return;
+  S.level = null; update();
+  // CP로 넣었는데 그 CP가 나오는 레벨이 여럿이면 level= 로 고를 수 있다
+  if (S.mon && S.mode !== 'lv' && lv !== null && S.levels.includes(lv)) { S.level = lv; update(); }
+}
+document.addEventListener('DOMContentLoaded', applyUrl);
 renderList(); update();
 window.addEventListener('load', drawRecent);
 </script>

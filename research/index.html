@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="지금 포켓스톱에서 나오는 필드리서치 과제와 보상을 한국어로 — 이벤트 과제는 맨 위에">
 <link rel="canonical" href="https://shinypokemongo.github.io/research/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/research/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/research/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/research/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/research/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="이로치수집가 도구함">
 <meta property="og:locale" content="ko_KR">
@@ -15,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 지금 필드리서치", "description": "지금 포켓스톱에서 나오는 필드리서치 과제와 보상을 한국어로 — 이벤트 과제는 맨 위에", "url": "https://shinypokemongo.github.io/research/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "필드리서치 과제와 보상 자료는 어디에서 가져오나요?", "acceptedAnswer": {"@type": "Answer", "text": "Leek Duck 이 정리한 것을 ScrapedDuck (Leek Duck 허락 아래 공개된 데이터)을 통해 받습니다."}}, {"@type": "Question", "name": "과제 목록은 언제 갱신되나요?", "acceptedAnswer": {"@type": "Answer", "text": "페이지가 열릴 때마다 자료를 새로 받아오기 때문에 이벤트가 바뀌면 자동으로 바뀝니다."}}, {"@type": "Question", "name": "보상 포켓몬 옆 CP는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "100% 개체 기준 최대값입니다."}}, {"@type": "Question", "name": "필드리서치 과제는 어떻게 받나요?", "acceptedAnswer": {"@type": "Answer", "text": "포켓스톱을 돌리면 그 스톱의 과제 하나를 받고, 같은 날엔 모든 트레이너가 같은 과제를 받아요."}}]}</script>
 <title>이로치수집가 지금 필드리서치</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,16 +66,28 @@
   .brand .here { color: var(--faint); }
   .brand b { color: var(--reward); }
   .brand a { color: inherit; text-decoration: none; }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--reward); }
   h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
   .about { display: grid; gap: 10px; }
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--reward); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 12px; color: var(--dim); font-size: 14.5px; }
 
   .status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 13px; color: var(--dim); }
   .status b { color: var(--text); }
   .status .src { padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .find { margin-top: 12px; }
+  .find input { width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+  .find input::placeholder { color: var(--faint); }
   .filters { display: flex; flex-wrap: wrap; gap: 6px; }
   .filters button { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
   .filters button[aria-pressed="true"] { border-color: var(--reward); color: var(--reward); background: var(--reward-deep); }
@@ -87,6 +110,7 @@
   .mon .cp { font-size: 12.5px; color: var(--dim); font-family: var(--mono); }
   .mon .cp b { color: var(--reward); }
   .mon.item .nm { font-weight: 700; }
+  .mon.hit { border-color: var(--reward); box-shadow: 0 0 0 2px color-mix(in srgb, var(--reward) 35%, transparent); }
   .empty, .err { padding: 18px; border-radius: 14px; background: var(--surface); border: 1px dashed var(--line); color: var(--dim); font-size: 14px; }
   .skel { height: 120px; border-radius: 18px; background: linear-gradient(90deg, var(--surface), var(--surface-2), var(--surface)); background-size: 200% 100%; animation: sh 1.2s infinite; }
   @keyframes sh { from { background-position: 200% 0; } to { background-position: -200% 0; } }
@@ -122,13 +146,14 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">리서치</span></div>
+    <div class="brand"><a class="home" href="/">포켓몬고 <b>이로치 수집가</b> 도구함</a><span class="here">리서치</span><nav class="lang" aria-label="Language"><a href="/research/" hreflang="ko" lang="ko" aria-current="page">한국어</a><a href="/en/research/" hreflang="en" lang="en">English</a><a href="/ja/research/" hreflang="ja" lang="ja">日本語</a></nav></div>
     <h1>지금 필드리서치</h1>
   </header>
 
   <section aria-labelledby="st-h">
     <h2 id="st-h" class="vh">상태</h2>
     <div class="status" id="status"><span class="src">자료: Leek Duck (ScrapedDuck) · 열 때마다 새로 받음</span><span id="when">불러오는 중…</span></div>
+    <div class="find"><label class="vh" for="q">보상 포켓몬 이름으로 찾기</label><input type="search" id="q" data-fx-param="q" placeholder="보상 포켓몬 이름으로 찾기" autocomplete="off" enterkeyhint="search"></div>
     <div class="filters" id="filters" style="margin-top:12px"></div>
   </section>
 
@@ -157,6 +182,10 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">레이드 3번 이기면 <em>누굴 만나나</em> — 지금 과제가 한눈에</h2>
     <p class="lede">포켓스톱을 돌리면 받는 필드리서치 과제와 그 보상을 한국어로 정리했어요. 이벤트 과제는 맨 위에, 나머지는 잡기·던지기·배틀처럼 종류별로요. 자료는 Leek Duck이 모은 것을 페이지가 열릴 때 바로 받아오기 때문에 이벤트가 바뀌면 자동으로 바뀝니다.</p>
+    <details class="faq"><summary>필드리서치 과제와 보상 자료는 어디에서 가져오나요?</summary><div><a href="https://leekduck.com/research/">Leek Duck</a>이 정리한 것을 <a href="https://github.com/bigfoott/ScrapedDuck">ScrapedDuck</a>(Leek Duck 허락 아래 공개된 데이터)을 통해 받습니다.</div></details>
+    <details class="faq"><summary>과제 목록은 언제 갱신되나요?</summary><div>페이지가 열릴 때마다 자료를 새로 받아오기 때문에 이벤트가 바뀌면 자동으로 바뀝니다.</div></details>
+    <details class="faq"><summary>보상 포켓몬 옆 CP는 무슨 뜻인가요?</summary><div>100% 개체 기준 최대값입니다.</div></details>
+    <details class="faq"><summary>필드리서치 과제는 어떻게 받나요?</summary><div>포켓스톱을 돌리면 그 스톱의 과제 하나를 받고, 같은 날엔 모든 트레이너가 같은 과제를 받아요.</div></details>
   </section>
 
   <footer>
@@ -172,6 +201,7 @@
   const FEED = "https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/research.json";
   const ICON_LD = "https://cdn.leekduck.com/assets/img/pokemon_icons_crop/";
   const ICON_PM = "https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon%20-%20256x256/Addressable%20Assets/";
+  /*L10N[*/
   const TYPE = { Normal: "노말", Fire: "불꽃", Water: "물", Electric: "전기", Grass: "풀", Ice: "얼음", Fighting: "격투", Poison: "독", Ground: "땅", Flying: "비행", Psychic: "에스퍼", Bug: "벌레", Rock: "바위", Ghost: "고스트", Dragon: "드래곤", Dark: "악", Steel: "강철", Fairy: "페어리" };
   const GROUP = { event: "지금 이벤트 과제", catch: "잡기", throw: "던지기", battle: "배틀", explore: "탐험", training: "육성", buddy: "파트너·프렌드", rocket: "GO로켓단" };
   const ORDER = ["event", "catch", "throw", "battle", "explore", "training", "buddy", "rocket"];
@@ -210,7 +240,7 @@
   // 보상 이름(영어) → 한국어. 코스튬·지역 폼은 공식 표기를 아는 것만 앞에 붙인다
   const FORM = { Alolan: "알로라", Galarian: "가라르", Hisuian: "히스이", Paldean: "팔데아" };
   const COSTUME = { "wearing a top hat": "톱 해트를 쓴", "wearing a hat and capelet": "해트와 케이프의", "wearing a bow": "리본을 단", "wearing a Pokémon Halloween costume": "핼러윈 의상의" };
-  const ITEM = { "Rare Candy": "이상한사탕", "Rare Candy XL": "이상한사탕XL", "Stardust": "별의모래", "Poké Ball": "몬스터볼", "Great Ball": "슈퍼볼", "Ultra Ball": "하이퍼볼", "Pinap Berry": "파인열매", "Silver Pinap Berry": "은빛 파인열매", "Golden Razz Berry": "황금 라즈열매", "Razz Berry": "라즈열매", "Nanab Berry": "나나열매", "Sinnoh Stone": "신오의돌", "Unova Stone": "하나의돌", "Premium Battle Pass": "프리미엄 배틀패스", "Remote Raid Pass": "리모트 레이드패스", "Max Revive": "기력의덩어리", "Hyper Potion": "고급 회복약", "Max Potion": "풀회복약", "Incense": "향로", "Lucky Egg": "행복의알", "Star Piece": "별의조각" };
+  const ITEM = { "Rare Candy": "이상한사탕", "Rare Candy XL": "이상한사탕XL", "Stardust": "별의모래", "Poké Ball": "몬스터볼", "Great Ball": "슈퍼볼", "Ultra Ball": "하이퍼볼", "Pinap Berry": "파인열매", "Silver Pinap Berry": "은 파인열매", "Golden Razz Berry": "황금 라즈열매", "Razz Berry": "라즈열매", "Nanab Berry": "나나열매", "Sinnoh Stone": "신오의 돌", "Unova Stone": "하나의 돌", "Premium Battle Pass": "프리미엄 배틀패스", "Remote Raid Pass": "리모트 레이드패스", "Max Revive": "기력의덩어리", "Hyper Potion": "고급상처약", "Max Potion": "풀회복약", "Incense": "향로", "Lucky Egg": "행복의알", "Star Piece": "별의조각" };
   function rewardKo(name) {
     const mega = name.match(/^(.+?) Mega Energy$/);
     if (mega) { const d = EN2DEX[mega[1].toLowerCase()]; return { kind: "item", ko: `${d ? NAMES[d][0] : mega[1]} 메가 에너지` }; }
@@ -223,6 +253,7 @@
     const d = EN2DEX[base.toLowerCase()];
     return { kind: "mon", ko: `${prefix ? prefix + " " : ""}${d ? NAMES[d][0] : base}${suffix}`, dex: d };
   }
+  /*]L10N*/
   // 그림: 1순위 우리 사이트 교환 리스트 그림(/trade/mon/{번호}[-{폼}].webp) → 2순위 PokeMiners → 3순위 Leek Duck
   const iconList = (url) => {
     const f = (url || "").split("/").pop();
@@ -235,7 +266,16 @@
   window.fb = (img) => { const left = (img.dataset.alt || "").split("|").filter(Boolean); if (!left.length) { img.onerror = null; return; } img.src = left.shift(); img.dataset.alt = left.join("|"); };
   const strip = (s) => (s || "").replace(/<[^>]+>/g, "").trim();
   const $ = (id) => document.getElementById(id);
-  let DATA = null, FILTER = "all";
+  let DATA = null, FILTER = "all", Q = "";
+  // 주소 ?group=묶음 · ?q=보상 포켓몬 이름(도감번호도) — 잘못된 값은 무시. 마지막에 본 묶음은 이 기기에 기억
+  const GKEY = "research-group", PARAM = new URLSearchParams(location.search);
+  const nz = (s) => (s || "").toLowerCase().replace(/\s+/g, "");
+  const okGroup = (g) => g === "all" || ORDER.includes(g);
+  { let g = (PARAM.get("group") || "").toLowerCase(); if (!okGroup(g)) { try { g = localStorage.getItem(GKEY) || ""; } catch (e) { g = ""; } } if (okGroup(g)) FILTER = g; }
+  if (PARAM.get("q")) { $("q").value = PARAM.get("q"); Q = nz(PARAM.get("q")); }
+  const hitW = (w) => { const k = rewardKo(w.name || ""); return /^\d+$/.test(Q) ? k.dex === +Q : nz(k.ko).includes(Q) || nz(w.name).includes(Q); };
+  const hitR = (r) => !Q || (r.rewards || []).some(hitW);
+  $("q").addEventListener("input", (e) => { Q = nz(e.target.value); render(); });
 
   function render() {
     if (!DATA) return;
@@ -246,11 +286,11 @@
     const sig = keys.join(",");
     if ($("filters").dataset.sig !== sig) { $("filters").dataset.sig = sig; $("filters").innerHTML = [["all", "전부", DATA.length], ...keys.map((k) => [k, GROUP[k], groups[k].length])].map(([k, n, c]) => `<button type="button" data-f="${k}" aria-pressed="${FILTER === k}">${n}<b>${c}</b></button>`).join(""); }
     else $("filters").querySelectorAll("button[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(FILTER === b.dataset.f)));
-    const html = keys.filter((k) => FILTER === "all" || FILTER === k).map((k) => `
+    const html = keys.filter((k) => FILTER === "all" || FILTER === k).map((k) => { const list = groups[k].filter(hitR); return !list.length ? "" : `
       <div class="group ${k}">
-        <h2>${GROUP[k]} <small>${groups[k].length}개</small></h2>
-        <div class="cards">${groups[k].map(card).join("")}</div>
-      </div>`).join("");
+        <h2>${GROUP[k]} <small>${list.length}개</small></h2>
+        <div class="cards">${list.map(card).join("")}</div>
+      </div>`; }).join("");
     $("list").innerHTML = html || `<div class="empty">보여 줄 과제가 없어요.</div>`;
   }
   function card(r) {
@@ -261,11 +301,11 @@
       const k = rewardKo(w.name || "");
       const cp = w.combatPower && w.combatPower.max ? `<div class="cp">100% CP <b>${w.combatPower.max}</b></div>` : (w.amount ? `<div class="cp">×${w.amount}</div>` : "");
       const [first, ...rest] = iconList(w.image);
-      return `<div class="mon ${k.kind}"><img src="${first || ""}" data-alt="${rest.join("|")}" alt="" loading="lazy" onerror="fb(this)"><div><div class="nm">${k.ko}</div>${cp}</div></div>`;
+      return `<div class="mon ${k.kind}${Q && hitW(w) ? " hit" : ""}"><img src="${first || ""}" data-alt="${rest.join("|")}" alt="" loading="lazy" onerror="fb(this)"><div><div class="nm">${k.ko}</div>${cp}</div></div>`;
     }).join("");
     return `<div class="card ${isEvent ? "event" : ""}"><div class="task"><div class="k">${isEvent ? "이벤트 과제" : "과제"}</div><div class="t">${t ?? en}</div>${t ? `<div class="en">${en}</div>` : ""}</div><div class="rw">${rw || `<div class="empty">보상 자료 없음</div>`}</div></div>`;
   }
-  $("filters").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { FILTER = b.dataset.f; render(); } });
+  $("filters").addEventListener("click", (e) => { const b = e.target.closest("button[data-f]"); if (b) { FILTER = b.dataset.f; try { localStorage.setItem(GKEY, FILTER); } catch (x) {} render(); } });
 
   // ---- 그림으로 저장 (1080px 폭, 높이는 내용만큼). 그림은 같은 출처(/trade/mon)·PokeMiners만 캔버스에 올릴 수 있어 그 둘을 쓰고, 안 되면 빈 동그라미
   const loadImg = (srcs) => new Promise((res) => { const tryNext = () => { const s = srcs.shift(); if (!s) return res(null); const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = tryNext; im.src = s; }; tryNext(); });
@@ -292,7 +332,7 @@
         g.fillStyle = "#1F3048"; rr(g, cx, cy, CELL_W, CELL_H, 16); g.fill();
         if (w._img) g.drawImage(w._img, cx + 10, cy + 8, 88, 88); else { g.fillStyle = "#2E4460"; g.beginPath(); g.arc(cx + 54, cy + 52, 36, 0, Math.PI * 2); g.fill(); }
         g.fillStyle = "#F1F5FB"; g.font = "800 24px 'Gothic A1', sans-serif";
-        const lines = []; let cur = ""; for (const ch of w.ko) { if (g.measureText(cur + ch).width > CELL_W - 130) { lines.push(cur); cur = ch; } else cur += ch; } lines.push(cur);
+        const lines = []; let cur = ""; for (const ch of w.ko) { if (g.measureText(cur + ch).width > CELL_W - 130) { const sp = cur.lastIndexOf(" "); if (sp > 0 && ch !== " ") { lines.push(cur.slice(0, sp)); cur = cur.slice(sp + 1) + ch; } else { lines.push(cur); cur = ch.trim(); } } else cur += ch; } lines.push(cur);
         lines.slice(0, 2).forEach((l, k) => g.fillText(l, cx + 110, cy + 40 + k * 28));
         if (w.cp) { g.fillStyle = "#FFC94D"; g.font = "700 20px 'JetBrains Mono', monospace"; g.fillText(`100% CP ${w.cp}`, cx + 110, cy + 40 + Math.min(lines.length, 2) * 28); }
       });
@@ -306,7 +346,7 @@
   async function saveSheet(all) {
     // 이벤트 과제 한 장, '전부'는 보이는 묶음마다 한 장씩(한 장에 다 넣으면 세로 1만 px가 넘어 공유가 안 된다)
     const jobs = all
-      ? ORDER.filter((k) => FILTER === "all" || FILTER === k).map((k) => [GROUP[k], DATA.filter((r) => (r.type || "event") === k)]).filter(([, l]) => l.length)
+      ? ORDER.filter((k) => FILTER === "all" || FILTER === k).map((k) => [GROUP[k], DATA.filter((r) => (r.type || "event") === k && hitR(r))]).filter(([, l]) => l.length)
       : [["지금 이벤트 필드리서치", DATA.filter((r) => !r.type)]];
     if (!jobs.length) return;
     const btn = all ? $("saveAll") : $("save"); btn.disabled = true;
@@ -331,7 +371,8 @@
     setTimeout(() => $("list").classList.remove("rise"), 1500);
   };
   fetch(FEED, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
-    DATA = d; const now = new Date(); $("save").disabled = !d.some((r) => !r.type); $("saveAll").disabled = false;
+    DATA = d; if (FILTER !== "all" && !d.some((r) => (r.type || "event") === FILTER)) FILTER = "all";
+    const now = new Date(); $("save").disabled = !d.some((r) => !r.type); $("saveAll").disabled = false;
     $("when").innerHTML = `불러온 시각 <b>${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}</b> · 과제 <b>${d.length}</b>개`;
     if (loader) {
       const msg = `과제 ${d.length}개를 받았어요`, ua = navigator.userActivation;

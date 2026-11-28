@@ -41,7 +41,7 @@ TABLE = {
     '>알고 쌓아야 하는 것들<': ('>What to know before you stack<', '>積む前に知っておくこと<'),
     '크기만 보면 안 되는 이유가 하나씩 붙어 있어요.': ('Each one has a catch beyond its size.', 'どれも大きさだけでは判断できない理由があります。'),
     '<small>팀 파워</small>': ('<small>Party Power</small>', '<small>チームパワー</small>'),
-    '가장 크지만 <b>다음 스페셜 어택 한 방</b>에만 붙어요. 저절로 걸리지도 않습니다. 노말 어택으로 게이지를 채우고 왼쪽 아래 파란 원을 눌러야 해요.': (
+    '가장 크지만 <b>다음 스페셜 어택 한 방</b>에만 붙어요. 저절로 걸리지도 않습니다. 노말어택으로 게이지를 채우고 왼쪽 아래 파란 원을 눌러야 해요.': (
         'The biggest, but it applies only to <b>your next Charged Attack</b>. It doesn\'t trigger by itself: fill the gauge with Fast Attacks, then tap the blue circle at the bottom left.',
         '一番大きいですが、<b>次のスペシャルアタック1発</b>だけに付きます。自動ではかかりません。ノーマルアタックでゲージをためて、左下の青い丸をタップする必要があります。'),
     '<small>메가</small>': ('<small>Mega</small>', '<small>メガ</small>'),
@@ -74,7 +74,7 @@ TABLE = {
     'name: "자속", note: "기술 타입이 내 포켓몬 타입과 같을 때.", opts: [["없음", 1], ["자속", 1.2]]': (
         'name: "Same-type bonus", note: "When the move\'s type matches your Pokémon\'s type.", opts: [["None", 1], ["Same type", 1.2]]',
         'name: "タイプ一致", note: "技のタイプが自分のポケモンのタイプと同じとき。", opts: [["なし", 1], ["タイプ一致", 1.2]]'),
-    'name: "날씨 부스트", note: "<b>보스 기술에도 똑같이 붙어요.</b> GO 배틀리그에는 없습니다.", opts: [["없음", 1], ["부스트", 1.2]]': (
+    'name: "날씨 부스트", note: "<b>보스 기술에도 똑같이 붙어요.</b> GO배틀리그에는 없습니다.", opts: [["없음", 1], ["부스트", 1.2]]': (
         'name: "Weather Boost", note: "<b>It boosts the boss\'s moves too.</b> Not in GO Battle League.", opts: [["None", 1], ["Boosted", 1.2]]',
         'name: "天候ブースト", note: "<b>ボスの技にも同じく付きます。</b>GOバトルリーグにはありません。", opts: [["なし", 1], ["ブースト", 1.2]]'),
     'name: "그림자 포켓몬", note: "공격이 1.2배인 대신 <b>받는 데미지도 1.2배</b>예요.", opts: [["일반", 1], ["그림자", 1.2]]': (
@@ -87,7 +87,7 @@ TABLE = {
     'name: "친구와 함께", tag: "추정치", note: "공식은 소·중·대로만 밝혀요. 포에버 프렌드는 최단 180일.",\n      opts: [["없음", 1], ["굿", 1.03], ["그레이트", 1.05], ["울트라", 1.07], ["베스트", 1.1], ["포에버", 1.12]]': (
         'name: "With a friend", tag: "estimate", note: "Officially only small/medium/large. Forever Friend takes at least 180 days.",\n      opts: [["None", 1], ["Good", 1.03], ["Great", 1.05], ["Ultra", 1.07], ["Best", 1.1], ["Forever", 1.12]]',
         'name: "フレンドと一緒", tag: "推定値", note: "公式は小・中・大としか公開していません。フォーエバーは最短180日。",\n      opts: [["なし", 1], ["友達", 1.03], ["仲良し", 1.05], ["親友", 1.07], ["大親友", 1.1], ["フォーエバー", 1.12]]'),
-    'name: "자시안 거수참", note: "6분에 별의모래 5,000 + 자시안 사탕 5. 어드벤처 이펙트는 <b>한 번에 하나만</b> 켜져요.", opts: [["없음", 1], ["켬", 1.1]]': (
+    'name: "자시안 거수참", note: "6분에 별의모래 5,000 + 자시안 사탕 5. 필드 효과는 <b>한 번에 하나만</b> 켜져요.", opts: [["없음", 1], ["켬", 1.1]]': (
         'name: "Zacian Behemoth Blade", note: "6 minutes for 5,000 Stardust + 5 Zacian Candy. Only <b>one adventure effect at a time</b>.", opts: [["None", 1], ["On", 1.1]]',
         'name: "ザシアン きょじゅうざん", note: "6分でほしのすな5,000 + ザシアンのアメ5。アドベンチャーエフェクトは<b>一度に1つだけ</b>。", opts: [["なし", 1], ["オン", 1.1]]'),
     'name: "팀 파워", note: "<b>다음 스페셜 어택 한 방만.</b> 게이지를 채우고 왼쪽 아래 파란 원을 눌러야 걸려요.", opts: [["없음", 1], ["발동", 2]]': (
@@ -110,6 +110,16 @@ TABLE = {
         '`${names.join("・")}まで同じように掛け算されるなら<b>約${fx(all)}</b>。${S.party ? "チームパワーはその1発だけです。" : "確認されたことのない計算です。"}`'),
     # 2026-11-27 반응 다듬기(결과 링크)
     '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
+    # 2026-11-28 활용성(자주 묻는 질문)
+    '>자주 묻는 질문<': ('>FAQ<', '>よくある質問<'),
+    '<summary>포켓몬고에서 약점을 찌르면 데미지가 몇 배인가요?</summary>': ('<summary>How much more damage does a super effective move do in Pokémon GO?</summary>', '<summary>ポケモンGOで弱点を突くとダメージは何倍ですか？</summary>'),
+    '<div>포켓몬고의 약점은 2배가 아니라 1.6배, 이중약점은 4배가 아니라 2.56배예요. 0배도 없어서 가장 안 먹히는 경우가 0.244배입니다.</div>': ('<div>In Pokémon GO a weakness is 1.6×, not 2×, and a double weakness is 2.56×, not 4×. There is no 0× either: the least effective case is 0.244×.</div>', '<div>ポケモンGOの弱点は2倍ではなく1.6倍、二重弱点は4倍ではなく2.56倍です。0倍もなく、一番効かない場合で0.244倍です。</div>'),
+    '<summary>레이드에서 데미지 배율은 어디까지 겹칠 수 있나요?</summary>': ('<summary>How far can damage multipliers stack in a raid?</summary>', '<summary>レイドでダメージ倍率はどこまで重ねられますか？</summary>'),
+    '<div>약점만 찌르면 1.6배, 자속·날씨·친구·메가까지 겹치면 같은 기술이 5.3배로 들어갑니다. 스위치를 하나씩 켜 보면 무엇이 크고 무엇이 함정인지 확인할 수 있어요.</div>': ('<div>Hitting a weakness alone is 1.6×; stack same-type bonus, weather, a friend and a Mega and the same move lands at 5.3×. Turn the switches on one by one to see what is big and what is a trap.</div>', '<div>弱点を突くだけなら1.6倍、タイプ一致・天候・フレンド・メガまで重ねると同じ技が5.3倍で入ります。スイッチを1つずつオンにすると、何が大きくて何が落とし穴かを確認できます。</div>'),
+    '<summary>날씨 부스트는 무조건 이득인가요?</summary>': ('<summary>Is Weather Boost always a plus?</summary>', '<summary>天候ブーストはいつでも得ですか？</summary>'),
+    '<div>공짜지만 보스 기술에도 똑같이 붙어요. 보스 기술 타입이 부스트되는 날씨면 내가 더 빨리 쓰러집니다. GO배틀리그에는 없습니다.</div>': ("<div>It's free, but it boosts the boss's moves too. If the weather boosts the boss's move type, you faint faster. It does not exist in GO Battle League.</div>", '<div>タダですが、ボスの技にも同じく付きます。ボスの技のタイプがブーストされる天候だと、こちらが早く倒れます。GOバトルリーグにはありません。</div>'),
+    '<summary>메가진화 보너스와 팀 파워는 누구에게 얼마나 붙나요?</summary>': ('<summary>Who gets the Mega Evolution bonus and Party Power, and how much?</summary>', '<summary>メガシンカのボーナスとチームパワーは誰にどれだけ付きますか？</summary>'),
+    '<div>메가 +30%는 내가 아니라 같이 싸우는 다른 트레이너가 받아요. 메가와 타입이 달라도 +10%는 주고, 여러 명이 꺼내도 가장 높은 것 하나만 적용돼요. 팀 파워 2배는 다음 스페셜 어택 한 방에만 붙고, 노말어택으로 게이지를 채우고 왼쪽 아래 파란 원을 눌러야 걸려요.</div>': ("<div>The Mega +30% goes to the other Trainers fighting with you, not to you. A different type still gives +10%, and if several Trainers bring a Mega only the highest counts. Party Power's 2× applies only to your next Charged Attack: fill the gauge with Fast Attacks and tap the blue circle at the bottom left.</div>", '<div>メガの+30%は自分ではなく一緒に戦うほかのトレーナーが受けます。メガとタイプが違っても+10%は付き、何人が出しても一番高いもの1つだけが適用されます。チームパワーの2倍は次のスペシャルアタック1発だけで、ノーマルアタックでゲージをためて左下の青い丸をタップするとかかります。</div>'),
 }
 DESC = ('Pokémon GO raid damage multiplier stacker: type, same-type bonus, weather, Shadow, Mega and friendship — see what really multiplies and what is a trap.',
         'ポケモンGOのレイドダメージ倍率を積み上げる計算機。タイプ相性・タイプ一致・天候・シャドウ・メガ・フレンドで何倍になるかがわかります。')

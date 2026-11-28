@@ -19,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 검색어 검사기", "description": "검색어를 붙여넣으면 뜻을 풀어주고 틀린 곳을 고쳐 주는 포켓몬고 검색어 검사기. 상황별 레시피와 평가 막대 고르기까지, 한국어판에서 직접 확인했습니다.", "url": "https://shinypokemongo.github.io/search/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "이 검사기에는 무엇을 넣으면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "포켓몬고 보관함 검색창에 쓰는 검색어를 그대로 붙여넣으면 됩니다. 무슨 뜻인지 말로 풀어주고, 틀린 곳은 짚어서 고친 검색어를 복사할 수 있어요. 한국어판 게임에서 직접 쳐본 결과로 만들었습니다."}}, {"@type": "Question", "name": "포켓몬고 검색어에서 & , ! - 기호는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "& 는 그리고, , 는 또는, ! 는 바로 뒤 한 단어 빼고, 숫자 뒤 - 는 이상입니다. 쉼표는 &보다 먼저 묶이고, 괄호는 안 됩니다."}}, {"@type": "Question", "name": "!색이 다른,전설의 포켓몬 이라고 쓰면 왜 이로치 전설이 안 빠지나요?", "acceptedAnswer": {"@type": "Answer", "text": "느낌표는 바로 뒤 한 단어에만 붙어요. !색이 다른,전설의 포켓몬 은 \"이로치 아님 또는 전설\"로 읽혀서, 빼려던 게 도로 들어와요. 빼는 건 !색이 다른&!전설의 포켓몬 처럼 하나씩 &! 로 이으세요."}}, {"@type": "Question", "name": "거리100 과 거리100- 는 어떻게 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "대시가 없으면 '이내'예요. 거리100 은 100km 이내, 거리100- 는 100km 이상입니다. 리모트 레이드로 잡은 포켓몬은 거리를 레이드한 체육관 위치로 재서, 멀리서 잡은 걸 찾으면 리모트 레이드 전설이 섞여요. 교환용이면 &!전설의 포켓몬 을 붙이세요."}}]}</script>
 <title>이로치수집가 검색어 검사기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,6 +86,15 @@
   .about h2 em { font-style: normal; color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px; }
   .about h2 strong { color: var(--green); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  /* 자주 묻는 질문 */
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.4; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; overflow-wrap: anywhere; }
+  .faq > div code { color: var(--text); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
   .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
@@ -362,6 +378,12 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">기호 하나면 <em>이로치 전설</em>이 <strong>보낼 목록</strong>에</h2>
     <p class="lede">어디서 가져온 검색어든 붙여넣어 보세요. 무슨 뜻인지 말로 풀어주고, 틀린 곳은 짚어서 고친 걸 복사해 드립니다. 한국어판 게임에서 직접 쳐본 결과로 만들었어요.</p>
+    <div class="faqs">
+      <details class="faq"><summary>이 검사기에는 무엇을 넣으면 되나요?</summary><div>포켓몬고 보관함 검색창에 쓰는 검색어를 그대로 붙여넣으면 됩니다. 무슨 뜻인지 말로 풀어주고, 틀린 곳은 짚어서 고친 검색어를 복사할 수 있어요. 한국어판 게임에서 직접 쳐본 결과로 만들었습니다.</div></details>
+      <details class="faq"><summary>포켓몬고 검색어에서 &amp; , ! - 기호는 무슨 뜻인가요?</summary><div><code>&amp;</code>는 그리고, <code>,</code>는 또는, <code>!</code>는 바로 뒤 한 단어 빼고, 숫자 뒤 <code>-</code>는 이상입니다. 쉼표는 &amp;보다 먼저 묶이고, 괄호는 안 됩니다.</div></details>
+      <details class="faq"><summary>!색이 다른,전설의 포켓몬 이라고 쓰면 왜 이로치 전설이 안 빠지나요?</summary><div>느낌표는 바로 뒤 한 단어에만 붙어요. <code>!색이 다른,전설의 포켓몬</code> 은 "이로치 아님 또는 전설"로 읽혀서, 빼려던 게 도로 들어와요. 빼는 건 <code>!색이 다른&amp;!전설의 포켓몬</code> 처럼 하나씩 &amp;! 로 이으세요.</div></details>
+      <details class="faq"><summary>거리100 과 거리100- 는 어떻게 다른가요?</summary><div>대시가 없으면 '이내'예요. <code>거리100</code> 은 100km 이내, <code>거리100-</code> 는 100km 이상입니다. 리모트 레이드로 잡은 포켓몬은 거리를 레이드한 체육관 위치로 재서, 멀리서 잡은 걸 찾으면 리모트 레이드 전설이 섞여요. 교환용이면 <code>&amp;!전설의 포켓몬</code> 을 붙이세요.</div></details>
+    </div>
   </section>
 
   <footer>
@@ -711,6 +733,26 @@
     new MutationObserver(run).observe(el("rows"), { childList: true });
     new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
     run(); markCopy();
+  })();
+</script>
+<script>
+  /* ?q= : fill the search box from the address. Raw & , ! # and percent-encoded values both work. Display only - no checker logic here. */
+  (function () {
+    try {
+      const ta = document.getElementById("q"); if (!ta) return;
+      const href = String(location.href), qi = href.indexOf("?"), hi = href.indexOf("#");
+      if (qi < 0 || (hi >= 0 && hi < qi) || /^#s=/.test(location.hash)) return;
+      const segs = href.slice(qi + 1).split("&");
+      const at = segs.findIndex((x) => x.slice(0, 2) === "q="); if (at < 0) return;
+      const parts = [segs[at].slice(2)];
+      for (let i = at + 1; i < segs.length; i++) { if (/^#?[A-Za-z_][\w.\-]*=/.test(segs[i])) continue; parts.push(segs[i]); }
+      let v = parts.join("&").replace(/\+/g, "\u0001").replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } });
+      let out = "";
+      for (const ch of v) { if (ch !== "\u0001") { out += ch; continue; } const prev = out.replace(/\s+$/, "").slice(-1); out += !prev || "&,!;:".includes(prev) ? "+" : " "; }
+      out = out.replace(/[\r\n\t]+/g, " ").trim().slice(0, 2000);
+      if (!out) return;
+      ta.value = out; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {}
   })();
 </script>
 <script src="/fx/fx.js" defer></script>

@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ダメージ倍率の積み上げ · 色違いコレクター", "description": "ポケモンGOのレイドダメージ倍率を積み上げる計算機。タイプ相性・タイプ一致・天候・シャドウ・メガ・フレンドで何倍になるかがわかります。", "url": "https://shinypokemongo.github.io/ja/damage/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOで弱点を突くとダメージは何倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンGOの弱点は2倍ではなく1.6倍、二重弱点は4倍ではなく2.56倍です。0倍もなく、一番効かない場合で0.244倍です。"}}, {"@type": "Question", "name": "レイドでダメージ倍率はどこまで重ねられますか？", "acceptedAnswer": {"@type": "Answer", "text": "弱点を突くだけなら1.6倍、タイプ一致・天候・フレンド・メガまで重ねると同じ技が5.3倍で入ります。スイッチを1つずつオンにすると、何が大きくて何が落とし穴かを確認できます。"}}, {"@type": "Question", "name": "天候ブーストはいつでも得ですか？", "acceptedAnswer": {"@type": "Answer", "text": "タダですが、ボスの技にも同じく付きます。ボスの技のタイプがブーストされる天候だと、こちらが早く倒れます。GOバトルリーグにはありません。"}}, {"@type": "Question", "name": "メガシンカのボーナスとチームパワーは誰にどれだけ付きますか？", "acceptedAnswer": {"@type": "Answer", "text": "メガの+30%は自分ではなく一緒に戦うほかのトレーナーが受けます。メガとタイプが違っても+10%は付き、何人が出しても一番高いもの1つだけが適用されます。チームパワーの2倍は次のスペシャルアタック1発だけで、ノーマルアタックでゲージをためて左下の青い丸をタップするとかかります。"}}]}</script>
 <title>ダメージ倍率の積み上げ · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +147,9 @@
   footer .who b { color: var(--hit); }
   footer a { display: inline-block; padding: 10px 0; }
   .sharerow { display: flex; justify-content: flex-end; margin-top: -4px; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq summary { min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
   .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
   .sharebtn:hover { border-color: var(--hit); }
   @media (max-width: 440px) { nav.go { grid-template-columns: 1fr; } .rule { grid-template-columns: 60px 1fr; } .total .eg { text-align: left; } }
@@ -218,6 +228,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">同じ技なのに<em>1.6倍と5.3倍</em></h2>
     <p class="lede">弱点を突くだけなら1.6倍、タイプ一致・天候・フレンド・メガまで重ねると同じ技が5.3倍になります。スイッチを1つずつオンにして、何が大きくて何が落とし穴かを確かめてください。倍率は動画で出典を照らし合わせた値だけを入れています。</p>
+    <h3 class="faqh">よくある質問</h3>
+    <details class="faq"><summary>ポケモンGOで弱点を突くとダメージは何倍ですか？</summary><div>ポケモンGOの弱点は2倍ではなく1.6倍、二重弱点は4倍ではなく2.56倍です。0倍もなく、一番効かない場合で0.244倍です。</div></details>
+    <details class="faq"><summary>レイドでダメージ倍率はどこまで重ねられますか？</summary><div>弱点を突くだけなら1.6倍、タイプ一致・天候・フレンド・メガまで重ねると同じ技が5.3倍で入ります。スイッチを1つずつオンにすると、何が大きくて何が落とし穴かを確認できます。</div></details>
+    <details class="faq"><summary>天候ブーストはいつでも得ですか？</summary><div>タダですが、ボスの技にも同じく付きます。ボスの技のタイプがブーストされる天候だと、こちらが早く倒れます。GOバトルリーグにはありません。</div></details>
+    <details class="faq"><summary>メガシンカのボーナスとチームパワーは誰にどれだけ付きますか？</summary><div>メガの+30%は自分ではなく一緒に戦うほかのトレーナーが受けます。メガとタイプが違っても+10%は付き、何人が出しても一番高いもの1つだけが適用されます。チームパワーの2倍は次のスペシャルアタック1発だけで、ノーマルアタックでゲージをためて左下の青い丸をタップするとかかります。</div></details>
   </section>
 
   <footer>
@@ -248,6 +263,8 @@
     shadow: { type: 0, stab: 1, weather: 1, mega: 2, friend: 4, shadow: 1 },
   };
   const S = Object.fromEntries(ITEMS.map((it) => [it.id, it.def]));
+  const PV = { type: ["2.56", "1.6", "1", "0.625", "0.39", "0.244"], mega: ["0", "1.1", "1.3"], friend: ["0", "good", "great", "ultra", "best", "forever"] };
+  const pval = (it) => PV[it.id] || it.opts.map((o, i) => String(i));
   const fx = (v) => (v >= 1 ? `×${+v.toFixed(2)}` : `×${+v.toFixed(3)}`);
   const pct = (v) => (v === 1 ? "—" : v === 2 || v < 1 || v > 1.4 ? fx(v) : `+${Math.round((v - 1) * 100)}%`);
 
@@ -256,7 +273,7 @@
     ITEMS.forEach((it, idx) => {
       if (it.extra && !ITEMS[idx - 1].extra) html += `<div class="divider"><b>別に表示するもの</b><span>下の2つは、上の倍率と同じように掛け算されるか確認されたことがありません。そのため大きな数字には入れず、別に表示します。</span></div>`;
       html += `<div class="item${it.extra ? " extra" : ""}" id="it-${it.id}"><div class="top"><span class="name">${it.name}${it.tag ? `<small>${it.tag}</small>` : ""}</span><span class="mul"></span></div>
-        <div class="opts" role="group" aria-label="${it.name}">${it.opts.map((o, i) => `<button type="button" id="o-${it.id}-${i}" data-fx-state data-fx-float="${it.extra ? "#maybe" : "#tot"}" data-id="${it.id}" data-i="${i}">${o[0]}${o[1] !== 1 || it.id === "type" ? `<b>${it.id === "type" ? fx(o[1]) : pct(o[1])}</b>` : ""}</button>`).join("")}</div>
+        <div class="opts" role="group" aria-label="${it.name}">${it.opts.map((o, i) => `<button type="button" id="o-${it.id}-${i}" data-fx-state data-fx-param="${it.id}" data-fx-value="${pval(it)[i]}" data-fx-float="${it.extra ? "#maybe" : "#tot"}" data-id="${it.id}" data-i="${i}">${o[0]}${o[1] !== 1 || it.id === "type" ? `<b>${it.id === "type" ? fx(o[1]) : pct(o[1])}</b>` : ""}</button>`).join("")}</div>
         <p>${it.note}</p></div>`;
     });
     $("stack").innerHTML = html;
@@ -296,6 +313,16 @@
     const b = e.target.closest("button"); if (!b) return;
     ITEMS.forEach((it) => (S[it.id] = it.def)); Object.assign(S, PRESETS[b.dataset.p]); render();
   });
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const p = q.get("preset"); if (p && Object.prototype.hasOwnProperty.call(PRESETS, p)) Object.assign(S, PRESETS[p]);
+    ITEMS.forEach((it) => {
+      if (!q.has(it.id)) return;
+      const v = q.get(it.id).trim().toLowerCase(); let i = pval(it).indexOf(v);
+      if (i < 0 && v !== "" && isFinite(+v)) i = it.opts.findIndex((o) => Math.abs(o[1] - +v) < 0.006);
+      if (i >= 0) S[it.id] = i;
+    });
+  })();
   render();
 </script>
 <script src="/fx/fx.js" defer></script>

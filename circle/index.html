@@ -19,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 원고정 연습기", "description": "포켓몬고 원고정 연습기 — 원을 줄여 두고 날뛰는 틈에 던지는 타이밍을 브라우저에서 바로 연습합니다. 나이스부터 엑설런트까지.", "url": "https://shinypokemongo.github.io/circle/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원고정이 뭔가요?", "acceptedAnswer": {"@type": "Answer", "text": "원을 원하는 크기에 멈춰 두고, 포켓몬이 날뛰는 틈에 던져서 매번 같은 크기에 맞히는 방법이에요. 볼을 꾹 누르고만 있어도 원이 줄고, 원하는 크기에서 손을 떼면 원은 안 보여도 그 크기로 남아 있어요."}}, {"@type": "Question", "name": "원고정에서 볼은 언제 던져야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "날뛰는 동작이 끝나기 1초 전에 던져요. 볼이 날아가는 데 1초쯤 걸려서, 동작이 끝난 걸 보고 던지면 늦습니다. 던지는 순간이 아니라 도착하는 순간에 포켓몬이 가만히 있어야 해요."}}, {"@type": "Question", "name": "이 연습기는 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "아래 볼을 꾹 눌러 원을 줄이고 손을 뗀 다음, 포켓몬이 날뛰기 시작하면 볼을 잡아 끝나기 1초 전에 던집니다. 나이스부터 시작해서 세 번 연속 성공하면 다음 단계로 올라가요. 일반·그림자, 짧은 동작 0.8초·긴 동작 1.8초를 골라 연습할 수 있고, 연속 기록은 날뛰는 중에 던진 것만 셉니다."}}, {"@type": "Question", "name": "실제 게임과 다른 점이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "포켓몬마다 날뛰는 동작의 길이와 모양이 달라요. 그림자 포켓몬은 훨씬 자주 날뛰고요. 여기서는 일반·그림자, 짧은 동작·긴 동작으로만 연습하니, 게임에서는 잡으려는 포켓몬의 동작이 어떻게 끝나는지 먼저 한두 번 지켜보세요. 커브볼은 넣지 않았습니다."}}]}</script>
 <title>이로치수집가 원고정 연습기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +81,13 @@
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--ball); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqh { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 13px; font-size: 14px; color: var(--dim); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 14px; color: var(--dim); font-size: 14px; }
 
@@ -223,6 +237,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">원고정, <em>손에 익을 때까지</em></h2>
     <p class="lede">영상으로 봐도 손이 안 따라가는 기술이라 여기서 바로 연습할 수 있게 만들었어요. 나이스부터 시작해서 세 번 연속 성공하면 다음 단계로 올라갑니다. 볼이 아까울 일도 없어요.</p>
+    <h3 class="faqh">자주 묻는 질문</h3>
+    <details class="faq"><summary>원고정이 뭔가요?</summary><div>원을 원하는 크기에 멈춰 두고, 포켓몬이 날뛰는 틈에 던져서 매번 같은 크기에 맞히는 방법이에요. 볼을 꾹 누르고만 있어도 원이 줄고, 원하는 크기에서 손을 떼면 원은 안 보여도 그 크기로 남아 있어요.</div></details>
+    <details class="faq"><summary>원고정에서 볼은 언제 던져야 하나요?</summary><div>날뛰는 동작이 끝나기 1초 전에 던져요. 볼이 날아가는 데 1초쯤 걸려서, 동작이 끝난 걸 보고 던지면 늦습니다. 던지는 순간이 아니라 도착하는 순간에 포켓몬이 가만히 있어야 해요.</div></details>
+    <details class="faq"><summary>이 연습기는 어떻게 쓰나요?</summary><div>아래 볼을 꾹 눌러 원을 줄이고 손을 뗀 다음, 포켓몬이 날뛰기 시작하면 볼을 잡아 끝나기 1초 전에 던집니다. 나이스부터 시작해서 세 번 연속 성공하면 다음 단계로 올라가요. 일반·그림자, 짧은 동작 0.8초·긴 동작 1.8초를 골라 연습할 수 있고, 연속 기록은 날뛰는 중에 던진 것만 셉니다.</div></details>
+    <details class="faq"><summary>실제 게임과 다른 점이 있나요?</summary><div>포켓몬마다 날뛰는 동작의 길이와 모양이 달라요. 그림자 포켓몬은 훨씬 자주 날뛰고요. 여기서는 일반·그림자, 짧은 동작·긴 동작으로만 연습하니, 게임에서는 잡으려는 포켓몬의 동작이 어떻게 끝나는지 먼저 한두 번 지켜보세요. 커브볼은 넣지 않았습니다.</div></details>
   </section>
 
   <footer>
@@ -247,8 +266,16 @@
   const gradeOf = (rho) => (rho <= 0.3 ? 2 : rho <= 0.7 ? 1 : 0);
 
   const S = { stage: 0, long: false, shadow: false, aid: true, streak: 0, best: 0, n: 0, ok: 0 };
-  try { const o = JSON.parse(localStorage.getItem("circlelock") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; } catch (e) {}
-  const save = () => { try { localStorage.setItem("circlelock", JSON.stringify({ best: S.best, stage: S.stage })); } catch (e) {} };
+  try { const o = JSON.parse(localStorage.getItem("circlelock") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; if (o.shadow === true) S.shadow = true; if (o.long === true) S.long = true; if (o.aid === false) S.aid = false; } catch (e) {}
+  // 주소로 값 채우기 ?level=nice|great|excellent &mon=normal|shadow &len=short|long &hint=1|0 — 잘못된 값은 무시
+  try {
+    const P = new URLSearchParams(location.search), low = (k) => (P.get(k) || "").trim().toLowerCase();
+    const lv = ["nice", "great", "excellent"].indexOf(low("level")); if (lv >= 0) S.stage = lv;
+    if (low("mon") === "shadow") S.shadow = true; else if (low("mon") === "normal") S.shadow = false;
+    if (low("len") === "long") S.long = true; else if (low("len") === "short") S.long = false;
+    if (low("hint") === "0") S.aid = false; else if (low("hint") === "1") S.aid = true;
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("circlelock", JSON.stringify({ best: S.best, stage: S.stage, shadow: S.shadow, long: S.long, aid: S.aid })); } catch (e) {} };
 
   let W = 0, H = 0;
   const geo = () => ({ tx: W / 2, ty: H * 0.36, R0: Math.min(W * 0.17, H * 0.14, 80), hx: W / 2, hy: H * 0.85, br: Math.min(34, W * 0.085) });
@@ -472,14 +499,20 @@
     $("streak").firstElementChild.textContent = S.stage < 2 || S.streak <= 3 ? "연속" : `연속 ${S.streak}`;
   }
   $("grade").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.stage = +b.dataset.g; S.streak = 0; save(); paintStage(); say("", GRADES[S.stage].ko, S.stage === 0 ? "원은 조금만 줄이고 손을 떼도 돼요. 날뛰는 중에 던져서 끝난 뒤에 도착시키는 타이밍부터 익히세요." : `점선 안쪽까지 원이 줄었을 때 손을 떼세요. 세 번 연속이면 ${S.stage === 1 ? "엑설런트로 올라갑니다." : "완성입니다."}`); });
-  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "긴 동작" : "짧은 동작", S.long ? "볼이 날아가는 시간보다 동작이 길어요. 시작하자마자 던지면 튕겨냅니다. 잡고 기다렸다가 끝나기 1초 전에 던지세요." : "동작이 짧아서 날뛰기 시작한 걸 보고 바로 던지면 맞아요."); });
-  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "그림자 포켓몬" : "일반 포켓몬", S.shadow ? "쉴 틈 없이 날뜁니다. 한 번 놓쳐도 금방 또 날뛰니, 원만 줄여 두면 기회는 많아요. 대신 가만히 있을 때 던지면 거의 튕겨냅니다." : "가끔씩만 날뜁니다. 원을 줄여 두고 느긋하게 기다리세요."); });
-  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; });
+  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; save(); $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "긴 동작" : "짧은 동작", S.long ? "볼이 날아가는 시간보다 동작이 길어요. 시작하자마자 던지면 튕겨냅니다. 잡고 기다렸다가 끝나기 1초 전에 던지세요." : "동작이 짧아서 날뛰기 시작한 걸 보고 바로 던지면 맞아요."); });
+  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; save(); $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "그림자 포켓몬" : "일반 포켓몬", S.shadow ? "쉴 틈 없이 날뜁니다. 한 번 놓쳐도 금방 또 날뛰니, 원만 줄여 두면 기회는 많아요. 대신 가만히 있을 때 던지면 거의 튕겨냅니다." : "가끔씩만 날뜁니다. 원을 줄여 두고 느긋하게 기다리세요."); });
+  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; save(); });
+  // 기억해 둔 선택·주소 값을 버튼에 반영
+  function paintOpts() {
+    $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "shadow") === S.shadow)));
+    $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "long") === S.long)));
+    $("aid").checked = S.aid;
+  }
 
   let last = 0;
   function frame(ts) { const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; update(dt); draw(); requestAnimationFrame(frame); }
   addEventListener("resize", resize);
-  resize(); paintStage(); requestAnimationFrame(frame);
+  resize(); paintStage(); paintOpts(); requestAnimationFrame(frame);
 </script>
 <script src="/fx/fx.js" defer></script>
 

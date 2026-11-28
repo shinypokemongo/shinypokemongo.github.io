@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Search String Checker · Shiny Collector Tools", "description": "Pokémon GO search string checker: paste a search string to see what it means, catch mistakes, and build strings for storage cleanup, trades and GO Battle League.", "url": "https://shinypokemongo.github.io/en/search/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I put into this checker?", "acceptedAnswer": {"@type": "Answer", "text": "Paste a search string for the Pokémon GO storage search box as it is. It explains what the string means in plain words, points out mistakes and lets you copy a fixed version. The rules were tested by typing them into the Korean version of the game; the English keywords come from the game's text."}}, {"@type": "Question", "name": "What do & , ! and - mean in a Pokémon GO search string?", "acceptedAnswer": {"@type": "Answer", "text": "& means and, , means or, ! excludes the one word right after it, and - after a number means \"or more\". Commas group before &, and parentheses don't work."}}, {"@type": "Question", "name": "Why doesn't !shiny,legendary exclude shiny legendaries?", "acceptedAnswer": {"@type": "Answer", "text": "An exclamation mark only applies to the one word right after it. !shiny,legendary reads as \"not shiny or legendary\", so what you wanted to exclude comes back in. Exclude things one at a time with &! , like !shiny&!legendary ."}}, {"@type": "Question", "name": "What is the difference between distance100 and distance100-?", "acceptedAnswer": {"@type": "Answer", "text": "No dash means 'within'. distance100 means within 100 km, and distance100- means 100 km or more. Pokémon caught in remote raids are measured from the raid Gym, so searching for far-away catches pulls in remote-raid legendaries. For trades, add &!legendary ."}}]}</script>
 <title>Search String Checker · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,6 +84,14 @@
   .about h2 em { font-style: normal; color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px; }
   .about h2 strong { color: var(--green); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.4; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; overflow-wrap: anywhere; }
+  .faq > div code { color: var(--text); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
   .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
@@ -348,6 +363,12 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">One symbol, and your <em>shiny legendaries</em> end up in the <strong>transfer list</strong></h2>
     <p class="lede">Paste a search string from anywhere. It explains what it means in plain words, points out mistakes and gives you a fixed version to copy. The rules were tested by typing them into the Korean version of the game; the English keywords come from the game's text.</p>
+    <div class="faqs">
+      <details class="faq"><summary>What do I put into this checker?</summary><div>Paste a search string for the Pokémon GO storage search box as it is. It explains what the string means in plain words, points out mistakes and lets you copy a fixed version. The rules were tested by typing them into the Korean version of the game; the English keywords come from the game's text.</div></details>
+      <details class="faq"><summary>What do &amp; , ! and - mean in a Pokémon GO search string?</summary><div><code>&amp;</code> means and, <code>,</code> means or, <code>!</code> excludes the one word right after it, and <code>-</code> after a number means "or more". Commas group before &amp;, and parentheses don't work.</div></details>
+      <details class="faq"><summary>Why doesn't !shiny,legendary exclude shiny legendaries?</summary><div>An exclamation mark only applies to the one word right after it. <code>!shiny,legendary</code> reads as "not shiny or legendary", so what you wanted to exclude comes back in. Exclude things one at a time with &amp;! , like <code>!shiny&amp;!legendary</code>.</div></details>
+      <details class="faq"><summary>What is the difference between distance100 and distance100-?</summary><div>No dash means 'within'. <code>distance100</code> means within 100 km, and <code>distance100-</code> means 100 km or more. Pokémon caught in remote raids are measured from the raid Gym, so searching for far-away catches pulls in remote-raid legendaries. For trades, add <code>&amp;!legendary</code>.</div></details>
+    </div>
   </section>
 
   <footer>
@@ -637,6 +658,26 @@
     new MutationObserver(run).observe(el("rows"), { childList: true });
     new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
     run(); markCopy();
+  })();
+</script>
+<script>
+  /* ?q= : fill the search box from the address. Raw & , ! # and percent-encoded values both work. Display only - no checker logic here. */
+  (function () {
+    try {
+      const ta = document.getElementById("q"); if (!ta) return;
+      const href = String(location.href), qi = href.indexOf("?"), hi = href.indexOf("#");
+      if (qi < 0 || (hi >= 0 && hi < qi) || /^#s=/.test(location.hash)) return;
+      const segs = href.slice(qi + 1).split("&");
+      const at = segs.findIndex((x) => x.slice(0, 2) === "q="); if (at < 0) return;
+      const parts = [segs[at].slice(2)];
+      for (let i = at + 1; i < segs.length; i++) { if (/^#?[A-Za-z_][\w.\-]*=/.test(segs[i])) continue; parts.push(segs[i]); }
+      let v = parts.join("&").replace(/\+/g, "\u0001").replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } });
+      let out = "";
+      for (const ch of v) { if (ch !== "\u0001") { out += ch; continue; } const prev = out.replace(/\s+$/, "").slice(-1); out += !prev || "&,!;:".includes(prev) ? "+" : " "; }
+      out = out.replace(/[\r\n\t]+/g, " ").trim().slice(0, 2000);
+      if (!out) return;
+      ta.value = out; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {}
   })();
 </script>
 <script src="/fx/fx.js" defer></script>

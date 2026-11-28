@@ -23,6 +23,8 @@
    data-fx-arc             레벨 select/input 위에 CP 반원(14)
    data-fx-hp="배율선택자"   레이드 보스 HP 막대(15)
    data-fx-share="범위선택자" 결과 링크 복사(23). 범위 안 [data-fx-state] 칸 값·눌림을 #s= 로
+   data-fx-param="이름"     주소 ?이름=값 으로 칸 채우기 (버튼은 data-fx-value="값"도). 도구가 직접 읽을 값은 FX.params
+   (자동) 결과 링크 범위의 칸은 마지막 값을 이 기기에 기억 · 끄기 data-fx-noremember
    JS: FX.fly(from,to) · FX.toast(msg,{undo}) · FX.burst(el) · FX.stars(el) · FX.stop(el) · FX.recent · FX.buzz()
 */
 (function () {
@@ -434,6 +436,30 @@ button:not(:disabled):active,[role=button]:active{translate:0 2px;scale:.97}
     applyState(scope, o); setTimeout(() => applyState(scope, o), 250); // 버튼이 다른 칸을 다시 그리는 도구를 위해 한 번 더
   }
 
+  /* 주소로 값 채우기 (AI·블로그가 값이 든 링크를 줄 수 있게) — ?이름=값
+     칸에 data-fx-param="이름" (input·select·checkbox). 버튼 묶음은 버튼마다 data-fx-param="이름" data-fx-value="값".
+     도구가 직접 처리할 값(포켓몬 이름 등)은 FX.params.이름 으로 읽는다.
+     utm_source처럼 모르는 값만 붙어 오면 마지막 값 기억을 그대로 되살린다. */
+  const params = {}; try { new URLSearchParams(location.search).forEach((v, k) => (params[k] = v)); } catch (e) {}
+  function applyParams() {
+    let n = 0;
+    D.querySelectorAll('[data-fx-param]').forEach((el) => {
+      const k = el.getAttribute('data-fx-param'); if (!(k in params)) return; const v = params[k]; n++;
+      if (el.matches('input[type=checkbox]')) { if ((v === '1' || v === 'true') !== el.checked) el.click(); }
+      else if (el.matches('input,select,textarea')) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+      else if (el.hasAttribute('data-fx-value')) { if (el.getAttribute('data-fx-value') === v && !pressed(el)) el.click(); }
+    });
+    return n;
+  }
+
+  /* 마지막 값 기억 — 결과 링크 범위(data-fx-share)의 칸을 이 기기에 저장, 다시 열면 이어서. 끄기: 버튼에 data-fx-noremember */
+  const LKEY = 'fx-last:' + location.pathname;
+  function shareScope() { const b = D.querySelector('[data-fx-share]'); if (!b || b.hasAttribute('data-fx-noremember')) return null; return D.querySelector(b.getAttribute('data-fx-share')) || D; }
+  let remT = 0;
+  function remember(e) { if (e && e.isTrusted === false) return; clearTimeout(remT); remT = setTimeout(() => { const sc = shareScope(); if (!sc) return; try { localStorage.setItem(LKEY, JSON.stringify(stateOf(sc))); } catch (x) {} }, 500); }
+  ['input', 'change', 'click'].forEach((t) => D.addEventListener(t, remember));
+  function restoreLast() { const sc = shareScope(); if (!sc) return; let o; try { o = JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch (e) { return; } if (!o) return; applyState(sc, o); setTimeout(() => applyState(sc, o), 250); }
+
   /* ---------- 시작 ---------- */
   function init(root) {
     root = root || D;
@@ -449,7 +475,7 @@ button:not(:disabled):active,[role=button]:active{translate:0 2px;scale:.97}
   new MutationObserver((ms) => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('[data-fx-empty],input[data-fx-iv],[data-fx-roll]') || n.querySelector('[data-fx-empty],input[data-fx-iv],[data-fx-roll]'))) { init(n.parentElement || D); return; } })
     .observe(D.documentElement, { subtree: true, childList: true });
 
-  window.FX = { buzz, burst, stars, pop, ring, fly, toast, recent, stop, tip, init, ver: '2026-11-27' };
-  const go = () => { init(); restoreShare(); };
+  window.FX = { params, buzz, burst, stars, pop, ring, fly, toast, recent, stop, tip, init, ver: '2026-11-27' };
+  const go = () => { init(); if (/^#s=/.test(location.hash)) restoreShare(); else if (applyParams() || Object.keys(params).some((k) => !/^(utm_|fbclid|gclid|ref$|source$)/.test(k))) setTimeout(applyParams, 250); else restoreLast(); };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', go); else go();
 })();

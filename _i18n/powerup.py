@@ -127,6 +127,16 @@ TABLE = {
     'data-fx-step="목표"': ('data-fx-step="Goal"', 'data-fx-step="目標"'),
     '>이 결과 링크 복사<': ('>Copy link to this result<', '>この結果のリンクをコピー<'),
     '<a href="../">도구함</a>': ('<a href="/en/">Tools</a>', '<a href="/ja/">ツール</a>'),
+    # 2026-11-28 활용성(자주 묻는 질문)
+    '>자주 묻는 질문<': ('>FAQ<', '>よくある質問<'),
+    '<summary>포켓몬고 강화 비용은 무엇으로 정해지나요?</summary>': ('<summary>What decides the Power Up cost in Pokémon GO?</summary>', '<summary>ポケモンGOの強化コストは何で決まりますか？</summary>'),
+    '<div>CP가 아니라 레벨로 정해집니다. 같은 CP 1500이어도 종에 따라 비용이 달라요. 강화 한 번에 레벨이 0.5씩 오르고, 같은 비용이 네 번(두 레벨) 이어지다가 다음 칸으로 넘어갑니다.</div>': ('<div>It depends on level, not CP. Two Pokémon at CP 1500 can cost differently depending on the species. Each power-up adds 0.5 levels, and the same cost repeats four times (two levels) before moving to the next step.</div>', '<div>CPではなくレベルで決まります。同じCP 1500でも種類によってコストが違います。1回の強化でレベルが0.5上がり、同じコストが4回（2レベル分）続いてから次の段階に移ります。</div>'),
+    '<summary>레벨을 모르는데 이 계산기에 무엇을 넣으면 되나요?</summary>': ("<summary>I don't know my Pokémon's level. What do I enter in this calculator?</summary>", '<summary>レベルがわからないとき、この計算機には何を入れればいいですか？</summary>'),
+    '<div>강화 버튼에 적힌 별의모래 숫자를 고르면 됩니다. 버튼 숫자만 봐도 레벨을 두 레벨 안쪽으로 좁힐 수 있고, 정확한 레벨을 모르면 결과를 범위로 보여 줍니다. 목표 레벨이나 강화 횟수를 정하면 필요한 별의모래·사탕·사탕XL이 나옵니다.</div>': ('<div>Pick the Stardust number shown on the Power Up button. That number alone narrows the level to within two levels, and without the exact level the result is shown as a range. Set a target level or a number of power-ups to see the Stardust, Candy and Candy XL needed.</div>', '<div>強化ボタンに書かれたほしのすなの数字を選ぶだけです。ボタンの数字だけでレベルを2レベル以内にしぼれ、正確なレベルがわからなければ結果を範囲で表示します。目標レベルか強化回数を決めると、必要なほしのすな・アメ・アメXLが出ます。</div>'),
+    '<summary>레벨 40에서 50까지 강화하려면 별의모래가 얼마나 드나요?</summary>': ('<summary>How much Stardust does it take to power up from level 40 to 50?</summary>', '<summary>レベル40から50まで強化するにはほしのすながどれだけ必要ですか？</summary>'),
+    '<div>레벨 1에서 40까지가 별의모래 약 27만, 40에서 50까지가 25만입니다. 마지막 열 레벨이 그 앞 전체와 맞먹어요. 40부터는 사탕 대신 사탕XL 296개가 들어갑니다.</div>': ('<div>Level 1 to 40 takes about 270,000 Stardust; 40 to 50 takes 250,000. The last ten levels cost about as much as everything before them. From 40, it takes 296 Candy XL instead of Candy.</div>', '<div>レベル1から40までがほしのすな約27万、40から50までが25万です。最後の10レベルがそれまで全部とほぼ同じです。40からはアメの代わりにアメXLが296個必要です。</div>'),
+    '<summary>반짝반짝·그림자·정화 포켓몬은 강화 비용이 얼마나 다른가요?</summary>': ('<summary>How do Lucky, Shadow and Purified Pokémon change the Power Up cost?</summary>', '<summary>キラ・シャドウ・ライトポケモンは強化コストがどれだけ違いますか？</summary>'),
+    '<div>반짝반짝 포켓몬은 별의모래가 절반이고 사탕은 그대로입니다. 그림자는 별의모래·사탕 모두 1.2배, 정화하면 0.9배예요. 정화 포켓몬이 반짝반짝까지 되면 0.45배로 가장 쌉니다.</div>': ('<div>Lucky Pokémon cost half the Stardust, and Candy stays the same. Shadow Pokémon cost 1.2× Stardust and Candy; Purified cost 0.9×. A Purified Pokémon that is also Lucky is the cheapest at 0.45×.</div>', '<div>キラポケモンはほしのすなが半分で、アメはそのままです。シャドウはほしのすな・アメとも1.2倍、ライトにすると0.9倍。ライトポケモンがキラにもなると0.45倍で一番安くなります。</div>'),
 }
 DESC = ('Pokémon GO power-up cost calculator: Stardust, Candy and Candy XL to reach any level, from just the number on the Power Up button. Shadow, Purified and Lucky included.',
         'ポケモンGOの強化コスト計算機。強化ボタンの数字だけで、目標レベルまでのほしのすな・アメ・アメXLがわかります。シャドウ・ライト・キラにも対応。')

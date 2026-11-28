@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pokémon Trade List Maker · Shiny Collector Tools", "description": "Make a Pokémon GO trade list image: pick \"Looking for\" and \"Can give\" shinies and costumes, add location backgrounds and legacy moves, then save it as one picture.", "url": "https://shinypokemongo.github.io/en/trade/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a Pokémon GO trade list image?", "acceptedAnswer": {"@type": "Answer", "text": "Tap Pokémon in the list below to add them to \"Looking for\" or \"Can give\" on the card. Pick shinies and costumes, add backgrounds to the ones that have them, write legacy moves under the slots, then tap \"Save as image\" to get one picture. A card holds up to 96 slots."}}, {"@type": "Question", "name": "Where is my trade list saved?", "acceptedAnswer": {"@type": "Answer", "text": "Your list is saved only in this browser and never sent to a server. On another device you'll need to make it again."}}, {"@type": "Question", "name": "Has every shiny in the list been released in the game?", "acceptedAnswer": {"@type": "Answer", "text": "No. The shinies here are every shiny that has a picture in the game files. Pictures sometimes arrive weeks before an event, and some are in the files but not released yet."}}, {"@type": "Question", "name": "What does the green tag on a background mean?", "acceptedAnswer": {"@type": "Answer", "text": "It means there is a record of that Pokémon appearing with that background. Records only list the species number, so costumes share the tag, but other forms like Galarian, Alolan, Armored or Apex don't get it."}}]}</script>
 <title>Pokémon Trade List Maker · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +142,16 @@
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--shiny); }
   footer a { padding-block: 10.5px; }
+  .via { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--want-deep); border: 1px solid var(--want); }
+  .via[hidden] { display: none; }
+  .via p { margin: 0; font-size: 14px; font-weight: 600; }
+  a.ghost { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--sky); }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--shiny); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--shiny); color: var(--on-accent); font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; z-index: 5; }
   .toast.on { opacity: 1; }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 60px 1fr; } }
@@ -152,6 +169,7 @@
 
   <section class="tool" aria-labelledby="tool-h">
     <h2 id="tool-h" class="vh">Trade list</h2>
+    <div class="via" id="via" hidden><p>You are viewing a list from a link. Your saved list is untouched, and changes made here are not saved.</p><div class="bar"><button type="button" class="ghost" id="viaback">Back to my list</button><button type="button" class="ghost" id="viakeep">Use this as my list</button></div></div>
     <div class="cvwrap"><canvas id="cv" width="1080" height="600" role="img" aria-label="Trade list card with Looking for and Can give lists. Tap a slot to edit it."></canvas><div id="cvmark" aria-hidden="true"></div></div>
     <p class="hint" id="empty" data-fx-empty="down" hidden>Tap Pokémon in the list below to add them to the card</p>
 
@@ -173,6 +191,7 @@
         <button type="button" class="ghost" id="eleft" aria-label="Move earlier">←</button>
         <button type="button" class="ghost" id="eright" aria-label="Move later">→</button>
         <button type="button" class="ghost" id="eswap"></button>
+        <a class="ghost" id="ebglink" href="/en/bg/">See in Background Preview</a>
       </div>
     </div>
 
@@ -189,7 +208,7 @@
         <div class="seg" id="pshiny" role="group" aria-label="Pictures in the list"><button type="button" data-v="1" data-fx-shiny="#g-mon .cell:nth-child(-n+6) img" data-fx-shiny-on>Shiny</button><button type="button" data-v="0">Normal</button></div>
       </div>
       <div class="recent" id="mrecent" hidden></div>
-      <input class="search" id="q" type="search" autocomplete="off" placeholder="Search by name (e.g. Palkia, Hanbok, Halloween)" aria-label="Search Pokémon by name">
+      <input class="search" id="q" type="search" data-fx-param="q" autocomplete="off" placeholder="Search by name (e.g. Palkia, Hanbok, Halloween)" aria-label="Search Pokémon by name">
       <div class="chips" id="mchips"></div>
       <p class="count" id="mcount"></p>
       <div class="grid" id="g-mon" data-fx-pick></div>
@@ -221,6 +240,10 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h"><em>Looking for · Can give</em> on one card</h2>
     <p class="lede">Instead of writing a long post when you look for trades, show it in one picture. Pick shinies and costumes, add backgrounds to the ones that have them, and write legacy moves under the slots. Korean backgrounds like Seoul, Incheon and Jeju are included too.</p>
+    <details class="faq"><summary>How do I make a Pokémon GO trade list image?</summary><div>Tap Pokémon in the list below to add them to "Looking for" or "Can give" on the card. Pick shinies and costumes, add backgrounds to the ones that have them, write legacy moves under the slots, then tap "Save as image" to get one picture. A card holds up to 96 slots.</div></details>
+    <details class="faq"><summary>Where is my trade list saved?</summary><div>Your list is saved only in this browser and never sent to a server. On another device you'll need to make it again.</div></details>
+    <details class="faq"><summary>Has every shiny in the list been released in the game?</summary><div>No. The shinies here are every shiny that has a picture in the game files. Pictures sometimes arrive weeks before an event, and some are in the files but not released yet.</div></details>
+    <details class="faq"><summary>What does the green tag on a background mean?</summary><div>It means there is a record of that Pokémon appearing with that background. Records only list the species number, so costumes share the tag, but other forms like Galarian, Alolan, Armored or Apex don't get it.</div></details>
   </section>
 
   <footer>
@@ -245,7 +268,42 @@
   const S = { target: "want", shiny: 1, sel: null, tab: "mon", mgroup: "c", bgroup: "real", q: "", limit: 120 };
   const KEY = "trade-list-v1";
   try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { for (const k of ["want", "give"]) L[k] = (o[k] || []).filter((t) => MON.has(t.id)).map((t) => ({ id: t.id, s: t.s ? 1 : 0, bg: BGM.has(t.bg) ? t.bg : "", cap: String(t.cap || "").slice(0, 16) })); if ([4, 6, 8].includes(o.cols)) L.cols = o.cols; L.memo = String(o.memo || "").slice(0, 40); } } catch (e) {}
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
+  let VIA = null;
+  const UP = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(""); } })();
+  const IDL = new Map(MONS.map((r) => [r[0].toLowerCase(), r[0]]));
+  function findMon(tok) {
+    const low = tok.toLowerCase();
+    if (IDL.has(low)) return IDL.get(low);
+    if (/^\d+$/.test(low)) { const n = +low, r = MONS.find((x) => x[1] === n && !x[4]) || MONS.find((x) => x[1] === n); return r ? r[0] : null; }
+    const r = MONS.find((x) => !x[4] && x[2].toLowerCase() === low) || MONS.find((x) => x[2].toLowerCase() === low);
+    return r ? r[0] : null;
+  }
+  function urlTiles(k, room) {
+    const def = UP.get("shiny") === "0" ? 0 : 1, out = [];
+    for (let tok of (UP.get(k) || "").split(",")) {
+      tok = tok.trim(); if (!tok || out.length >= room) continue;
+      let s = def; const m = /^(.+)\.([sn])$/i.exec(tok); if (m && !findMon(tok)) { tok = m[1].trim(); s = m[2].toLowerCase() === "s" ? 1 : 0; }
+      const id = findMon(tok); if (id) out.push({ id, s, bg: "", cap: "" });
+    }
+    return out;
+  }
+  const dropParams = () => { try { for (const k of ["want", "give", "shiny", "memo", "cols"]) UP.delete(k); const q = UP.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) {} };
+  const sameIds = (a, b) => a.length === b.length && a.every((t, i) => t.id === b[i].id);
+  try {
+    const uw = urlTiles("want", 96), ug = urlTiles("give", 96 - uw.length);
+    if (uw.length + ug.length) {
+      const had = L.want.length + L.give.length > 0;
+      if (had && sameIds(L.want, uw) && sameIds(L.give, ug)) dropParams();
+      else {
+        if (had) VIA = JSON.stringify(L);
+        L.want = uw; L.give = ug;
+        if (UP.has("memo")) L.memo = UP.get("memo").trim().slice(0, 40);
+        if ([4, 6, 8].includes(+UP.get("cols"))) L.cols = +UP.get("cols");
+        if (!had) dropParams();
+      }
+    }
+  } catch (e) {}
+  const store = () => { if (VIA) return; try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
   const selTile = () => (S.sel ? L[S.sel.list][S.sel.i] : null);
 
   const shinyOf = (t) => t.s || !MON.get(t.id)[6];
@@ -352,8 +410,11 @@
     if (document.activeElement !== $("ecap")) $("ecap").value = t.cap;
     $("ebg").textContent = t.bg ? `Background: ${BGM.get(t.bg)[1]}` : "Pick a background";
     $("eswap").textContent = S.sel.list === "want" ? "Move to Can give" : "Move to Looking for";
+    $("ebglink").href = `${BGTOOL}?mon=${encodeURIComponent(t.id)}${t.bg ? `&bg=${t.bg}` : ""}`;
   }
+  const BGTOOL = { en: "/en/bg/", ja: "/ja/bg/" }[(document.documentElement.lang || "").slice(0, 2)] || "../bg/";
   function render() {
+    $("via").hidden = !VIA;
     document.querySelectorAll("#cols button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === L.cols)));
     document.querySelectorAll("#pshiny button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === S.shiny)));
     document.querySelectorAll("#target button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === S.target)));
@@ -418,6 +479,15 @@
   $("clear").addEventListener("fx-hold", () => {
     if (!L.want.length && !L.give.length) return;
     L.want = []; L.give = []; S.sel = null; render(); toast("Cleared");
+  });
+
+  const loadL = (json) => { const o = JSON.parse(json); L.want = o.want; L.give = o.give; L.cols = o.cols; L.memo = o.memo; $("memo").value = L.memo; S.sel = null; };
+  $("viaback").addEventListener("click", () => { if (!VIA) return; loadL(VIA); VIA = null; dropParams(); render(); });
+  $("viakeep").addEventListener("click", () => {
+    if (!VIA) return;
+    if (!window.FX) return toast("Please tap again in a moment");
+    const mine = VIA; VIA = null; dropParams(); render();
+    FX.toast("This is now your list", { ms: 10000, undo: () => { loadL(mine); render(); } });
   });
 
   $("save").addEventListener("click", async () => {

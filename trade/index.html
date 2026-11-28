@@ -19,6 +19,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "이로치수집가 포켓몬 교환 리스트", "description": "포켓몬고 교환 리스트 만들기 — 구해요·드려요를 그림 한 장으로. 이로치·코스튬 1,500여 종, 배경 240장, 레거시 기술은 칸 아래에 적어서 이미지로 저장합니다.", "url": "https://shinypokemongo.github.io/trade/", "inLanguage": "ko", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "이로치수집가 도구함", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "포켓몬고 교환 리스트 이미지는 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "아래 목록에서 포켓몬을 누르면 카드의 「구해요」나 「드려요」에 들어가요. 이로치·코스튬을 고르고, 배경이 붙은 개체는 배경까지 입히고, 레거시 기술은 칸 아래에 적은 다음 「이미지로 저장」을 누르면 그림 한 장이 됩니다. 한 장에 96칸까지 넣을 수 있어요."}}, {"@type": "Question", "name": "만든 교환 리스트는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "만든 목록은 이 브라우저에만 저장돼요. 서버로 보내지 않습니다. 다른 기기에서는 처음부터 다시 만들어야 해요."}}, {"@type": "Question", "name": "목록에 있는 이로치는 전부 게임에 나온 포켓몬인가요?", "acceptedAnswer": {"@type": "Answer", "text": "그렇지 않아요. 여기 있는 이로치는 게임 파일에 그림이 들어 있는 것 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다."}}, {"@type": "Question", "name": "배경에 붙는 초록 표시는 무슨 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "그 포켓몬이 그 배경으로 나온 기록이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습이나 아머드·APEX 같은 폼에는 표시하지 않아요."}}]}</script>
 <title>이로치수집가 포켓몬 교환 리스트</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -137,6 +144,18 @@
   footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
   footer .who b { color: var(--shiny); }
   footer a { padding-block: 10.5px; }
+  /* 주소로 받은 목록을 보는 중 */
+  .via { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--want-deep); border: 1px solid var(--want); }
+  .via[hidden] { display: none; }
+  .via p { margin: 0; font-size: 14px; font-weight: 600; }
+  a.ghost { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--sky); }
+  /* 자주 묻는 질문 */
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font-family: var(--display); font-weight: 800; font-size: 18px; color: var(--shiny); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; }
   .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); padding: 10px 18px; border-radius: 999px; background: var(--shiny); color: var(--on-accent); font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; z-index: 5; }
   .toast.on { opacity: 1; }
   @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 60px 1fr; } }
@@ -154,6 +173,7 @@
 
   <section class="tool" aria-labelledby="tool-h">
     <h2 id="tool-h" class="vh">교환 리스트</h2>
+    <div class="via" id="via" hidden><p>주소로 받은 목록을 보고 있어요. 저장해 둔 내 목록은 그대로 있고, 여기서 고친 것은 저장되지 않아요.</p><div class="bar"><button type="button" class="ghost" id="viaback">내 목록으로 돌아가기</button><button type="button" class="ghost" id="viakeep">이 목록을 내 목록으로</button></div></div>
     <div class="cvwrap"><canvas id="cv" width="1080" height="600" role="img" aria-label="구해요와 드려요 목록을 담은 교환 리스트 카드. 칸을 누르면 고칠 수 있습니다."></canvas><div id="cvmark" aria-hidden="true"></div></div>
     <p class="hint" id="empty" data-fx-empty="down" hidden>아래 목록에서 포켓몬을 누르면 카드에 들어가요</p>
 
@@ -175,6 +195,7 @@
         <button type="button" class="ghost" id="eleft" aria-label="앞으로 옮기기">←</button>
         <button type="button" class="ghost" id="eright" aria-label="뒤로 옮기기">→</button>
         <button type="button" class="ghost" id="eswap"></button>
+        <a class="ghost" id="ebglink" href="../bg/">배경 입혀보기에서 보기</a>
       </div>
     </div>
 
@@ -191,7 +212,7 @@
         <div class="seg" id="pshiny" role="group" aria-label="목록에 보일 그림"><button type="button" data-v="1" data-fx-shiny="#g-mon .cell:nth-child(-n+6) img" data-fx-shiny-on>이로치</button><button type="button" data-v="0">일반</button></div>
       </div>
       <div class="recent" id="mrecent" hidden></div>
-      <input class="search" id="q" type="search" autocomplete="off" placeholder="이름으로 찾기 (예: 펄기아, 한복, 할로윈)" aria-label="포켓몬 이름으로 찾기">
+      <input class="search" id="q" type="search" data-fx-param="q" autocomplete="off" placeholder="이름으로 찾기 (예: 펄기아, 한복, 할로윈)" aria-label="포켓몬 이름으로 찾기">
       <div class="chips" id="mchips"></div>
       <p class="count" id="mcount"></p>
       <div class="grid" id="g-mon" data-fx-pick></div>
@@ -223,6 +244,10 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h"><em>구해요·드려요</em>를 한 장으로</h2>
     <p class="lede">교환 구할 때 글로 길게 쓰는 대신 그림 한 장으로 보여 주세요. 이로치·코스튬을 고르고, 배경이 붙은 개체는 배경까지 입히고, 레거시 기술은 칸 아래에 적으면 됩니다. 서울·인천·제주 같은 한국 배경도 있어요.</p>
+    <details class="faq"><summary>포켓몬고 교환 리스트 이미지는 어떻게 만드나요?</summary><div>아래 목록에서 포켓몬을 누르면 카드의 「구해요」나 「드려요」에 들어가요. 이로치·코스튬을 고르고, 배경이 붙은 개체는 배경까지 입히고, 레거시 기술은 칸 아래에 적은 다음 「이미지로 저장」을 누르면 그림 한 장이 됩니다. 한 장에 96칸까지 넣을 수 있어요.</div></details>
+    <details class="faq"><summary>만든 교환 리스트는 어디에 저장되나요?</summary><div>만든 목록은 이 브라우저에만 저장돼요. 서버로 보내지 않습니다. 다른 기기에서는 처음부터 다시 만들어야 해요.</div></details>
+    <details class="faq"><summary>목록에 있는 이로치는 전부 게임에 나온 포켓몬인가요?</summary><div>그렇지 않아요. 여기 있는 이로치는 게임 파일에 그림이 들어 있는 것 전부예요. 그림은 이벤트 몇 주 전에 먼저 들어오기도 하고, 들어만 있고 아직 안 풀린 것도 있습니다.</div></details>
+    <details class="faq"><summary>배경에 붙는 초록 표시는 무슨 뜻인가요?</summary><div>그 포켓몬이 그 배경으로 나온 기록이 있다는 뜻이에요. 기록이 종 번호로만 남아 있어서 코스튬까지 같이 표시하고, 가라르·알로라 같은 다른 모습이나 아머드·APEX 같은 폼에는 표시하지 않아요.</div></details>
   </section>
 
   <footer>
@@ -249,7 +274,44 @@
   const S = { target: "want", shiny: 1, sel: null, tab: "mon", mgroup: "c", bgroup: "real", q: "", limit: 120 };
   const KEY = "trade-list-v1";
   try { const o = JSON.parse(localStorage.getItem(KEY) || "null"); if (o) { for (const k of ["want", "give"]) L[k] = (o[k] || []).filter((t) => MON.has(t.id)).map((t) => ({ id: t.id, s: t.s ? 1 : 0, bg: BGM.has(t.bg) ? t.bg : "", cap: String(t.cap || "").slice(0, 16) })); if ([4, 6, 8].includes(o.cols)) L.cols = o.cols; L.memo = String(o.memo || "").slice(0, 40); } } catch (e) {}
-  const store = () => { try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
+  // 주소로 목록 채우기: ?want=25,150-fA&give=6 (칸 id · 도감번호 · 이름, 뒤에 .n 일반 / .s 이로치) + shiny=0 · memo= · cols=4|6|8
+  // 저장해 둔 내 목록이 있으면 덮어쓰지 않는다 — VIA에 따로 들고 주소 목록만 보여 준다(그동안 store는 쉰다)
+  let VIA = null;
+  const UP = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(""); } })();
+  const IDL = new Map(MONS.map((r) => [r[0].toLowerCase(), r[0]]));
+  function findMon(tok) {
+    const low = tok.toLowerCase();
+    if (IDL.has(low)) return IDL.get(low);
+    if (/^\d+$/.test(low)) { const n = +low, r = MONS.find((x) => x[1] === n && !x[4]) || MONS.find((x) => x[1] === n); return r ? r[0] : null; }
+    const r = MONS.find((x) => !x[4] && x[2].toLowerCase() === low) || MONS.find((x) => x[2].toLowerCase() === low);
+    return r ? r[0] : null;
+  }
+  function urlTiles(k, room) {
+    const def = UP.get("shiny") === "0" ? 0 : 1, out = [];
+    for (let tok of (UP.get(k) || "").split(",")) {
+      tok = tok.trim(); if (!tok || out.length >= room) continue;
+      let s = def; const m = /^(.+)\.([sn])$/i.exec(tok); if (m && !findMon(tok)) { tok = m[1].trim(); s = m[2].toLowerCase() === "s" ? 1 : 0; }
+      const id = findMon(tok); if (id) out.push({ id, s, bg: "", cap: "" });
+    }
+    return out;
+  }
+  const dropParams = () => { try { for (const k of ["want", "give", "shiny", "memo", "cols"]) UP.delete(k); const q = UP.toString(); history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash); } catch (e) {} };
+  const sameIds = (a, b) => a.length === b.length && a.every((t, i) => t.id === b[i].id);
+  try {
+    const uw = urlTiles("want", 96), ug = urlTiles("give", 96 - uw.length);
+    if (uw.length + ug.length) {
+      const had = L.want.length + L.give.length > 0;
+      if (had && sameIds(L.want, uw) && sameIds(L.give, ug)) dropParams();
+      else {
+        if (had) VIA = JSON.stringify(L);
+        L.want = uw; L.give = ug;
+        if (UP.has("memo")) L.memo = UP.get("memo").trim().slice(0, 40);
+        if ([4, 6, 8].includes(+UP.get("cols"))) L.cols = +UP.get("cols");
+        if (!had) dropParams();
+      }
+    }
+  } catch (e) {}
+  const store = () => { if (VIA) return; try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} };
   const selTile = () => (S.sel ? L[S.sel.list][S.sel.i] : null);
 
   const shinyOf = (t) => t.s || !MON.get(t.id)[6];
@@ -361,8 +423,12 @@
     if (document.activeElement !== $("ecap")) $("ecap").value = t.cap;
     $("ebg").textContent = t.bg ? `배경: ${BGM.get(t.bg)[1]}` : "배경 고르기";
     $("eswap").textContent = S.sel.list === "want" ? "「드려요」로" : "「구해요」로";
+    $("ebglink").href = `${BGTOOL}?mon=${encodeURIComponent(t.id)}${t.bg ? `&bg=${t.bg}` : ""}`;
   }
+  // 배경 입혀보기로 고른 칸 넘기기 — 번역판은 그 언어판으로
+  const BGTOOL = { en: "/en/bg/", ja: "/ja/bg/" }[(document.documentElement.lang || "").slice(0, 2)] || "../bg/";
   function render() {
+    $("via").hidden = !VIA;
     document.querySelectorAll("#cols button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === L.cols)));
     document.querySelectorAll("#pshiny button").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.v === S.shiny)));
     document.querySelectorAll("#target button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === S.target)));
@@ -432,6 +498,16 @@
   $("clear").addEventListener("fx-hold", () => {
     if (!L.want.length && !L.give.length) return;
     L.want = []; L.give = []; S.sel = null; render(); toast("전부 지웠어요");
+  });
+
+  // 주소 목록 보기 끝내기: 내 목록으로 돌아가거나, 이 목록을 내 목록으로(되돌리기 쪽지와 함께)
+  const loadL = (json) => { const o = JSON.parse(json); L.want = o.want; L.give = o.give; L.cols = o.cols; L.memo = o.memo; $("memo").value = L.memo; S.sel = null; };
+  $("viaback").addEventListener("click", () => { if (!VIA) return; loadL(VIA); VIA = null; dropParams(); render(); });
+  $("viakeep").addEventListener("click", () => {
+    if (!VIA) return;
+    if (!window.FX) return toast("잠시 뒤에 다시 눌러 주세요");
+    const mine = VIA; VIA = null; dropParams(); render();
+    FX.toast("이 목록을 내 목록으로 바꿨어요", { ms: 10000, undo: () => { loadL(mine); render(); } });
   });
 
   $("save").addEventListener("click", async () => {

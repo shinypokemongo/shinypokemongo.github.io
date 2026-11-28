@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "サークル固定スロー練習 · 色違いコレクター", "description": "ポケモンGOのサークル固定スローをブラウザで練習。サークルを止めて、暴れるのを待ち、Nice・Great・Excellentを連続で決めましょう。", "url": "https://shinypokemongo.github.io/ja/circle/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "サークル固定とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "サークルを好きな大きさで止めておき、ポケモンが暴れているすきに投げて、毎回同じ大きさに当てる方法です。ボールを押しているだけでサークルが縮み、好きな大きさで指を離すと、サークルは見えなくてもその大きさのまま残ります。"}}, {"@type": "Question", "name": "サークル固定ではいつボールを投げますか？", "acceptedAnswer": {"@type": "Answer", "text": "暴れる動きが終わる1秒前に投げます。ボールが飛ぶのに1秒ほどかかるので、動きが終わったのを見てから投げると遅れます。投げる瞬間ではなく、届く瞬間にポケモンがじっとしている必要があります。"}}, {"@type": "Question", "name": "この練習ツールはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のボールを長押ししてサークルを縮めて指を離し、ポケモンが暴れ始めたらボールをつかんで、終わる1秒前に投げます。Niceから始めて3回連続で成功すると次の段階に上がります。通常・シャドウ、短い動き0.8秒・長い動き1.8秒を選んで練習でき、連続記録は暴れている間に投げたものだけ数えます。"}}, {"@type": "Question", "name": "実際のゲームと違うところはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンごとに暴れる動きの長さと形が違います。シャドウポケモンはずっとよく暴れます。ここでは通常・シャドウ、短い動き・長い動きだけで練習するので、ゲームでは捕まえたいポケモンの動きがどう終わるかを先に1〜2回見てください。カーブボールは入れていません。"}}]}</script>
 <title>サークル固定スロー練習 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +80,13 @@
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--ball); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqh { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 13px; font-size: 14px; color: var(--dim); }
   h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
   .sub { margin: 4px 0 14px; color: var(--dim); font-size: 14px; }
 
@@ -220,6 +234,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">サークル固定を<em>手が覚えるまで</em></h2>
     <p class="lede">動画を見ても手がついてこない技なので、ここですぐ練習できるようにしました。Niceから始めて3回連続で成功すると次の段階に上がります。ボールがもったいないこともありません。</p>
+    <h3 class="faqh">よくある質問</h3>
+    <details class="faq"><summary>サークル固定とは何ですか？</summary><div>サークルを好きな大きさで止めておき、ポケモンが暴れているすきに投げて、毎回同じ大きさに当てる方法です。ボールを押しているだけでサークルが縮み、好きな大きさで指を離すと、サークルは見えなくてもその大きさのまま残ります。</div></details>
+    <details class="faq"><summary>サークル固定ではいつボールを投げますか？</summary><div>暴れる動きが終わる1秒前に投げます。ボールが飛ぶのに1秒ほどかかるので、動きが終わったのを見てから投げると遅れます。投げる瞬間ではなく、届く瞬間にポケモンがじっとしている必要があります。</div></details>
+    <details class="faq"><summary>この練習ツールはどう使いますか？</summary><div>下のボールを長押ししてサークルを縮めて指を離し、ポケモンが暴れ始めたらボールをつかんで、終わる1秒前に投げます。Niceから始めて3回連続で成功すると次の段階に上がります。通常・シャドウ、短い動き0.8秒・長い動き1.8秒を選んで練習でき、連続記録は暴れている間に投げたものだけ数えます。</div></details>
+    <details class="faq"><summary>実際のゲームと違うところはありますか？</summary><div>ポケモンごとに暴れる動きの長さと形が違います。シャドウポケモンはずっとよく暴れます。ここでは通常・シャドウ、短い動き・長い動きだけで練習するので、ゲームでは捕まえたいポケモンの動きがどう終わるかを先に1〜2回見てください。カーブボールは入れていません。</div></details>
   </section>
 
   <footer>
@@ -244,8 +263,15 @@
   const gradeOf = (rho) => (rho <= 0.3 ? 2 : rho <= 0.7 ? 1 : 0);
 
   const S = { stage: 0, long: false, shadow: false, aid: true, streak: 0, best: 0, n: 0, ok: 0 };
-  try { const o = JSON.parse(localStorage.getItem("circlelock-ja") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; } catch (e) {}
-  const save = () => { try { localStorage.setItem("circlelock-ja", JSON.stringify({ best: S.best, stage: S.stage })); } catch (e) {} };
+  try { const o = JSON.parse(localStorage.getItem("circlelock-ja") || "{}"); if (o.best > 0) S.best = o.best; if (o.stage >= 0 && o.stage <= 2) S.stage = o.stage; if (o.shadow === true) S.shadow = true; if (o.long === true) S.long = true; if (o.aid === false) S.aid = false; } catch (e) {}
+  try {
+    const P = new URLSearchParams(location.search), low = (k) => (P.get(k) || "").trim().toLowerCase();
+    const lv = ["nice", "great", "excellent"].indexOf(low("level")); if (lv >= 0) S.stage = lv;
+    if (low("mon") === "shadow") S.shadow = true; else if (low("mon") === "normal") S.shadow = false;
+    if (low("len") === "long") S.long = true; else if (low("len") === "short") S.long = false;
+    if (low("hint") === "0") S.aid = false; else if (low("hint") === "1") S.aid = true;
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem("circlelock-ja", JSON.stringify({ best: S.best, stage: S.stage, shadow: S.shadow, long: S.long, aid: S.aid })); } catch (e) {} };
 
   let W = 0, H = 0;
   const geo = () => ({ tx: W / 2, ty: H * 0.36, R0: Math.min(W * 0.17, H * 0.14, 80), hx: W / 2, hy: H * 0.85, br: Math.min(34, W * 0.085) });
@@ -458,14 +484,19 @@
     $("streak").firstElementChild.textContent = S.stage < 2 || S.streak <= 3 ? "連続" : `連続 ${S.streak}`;
   }
   $("grade").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.stage = +b.dataset.g; S.streak = 0; save(); paintStage(); say("", GRADES[S.stage].ko, S.stage === 0 ? "サークルは少し縮めるだけで指を離してもOK。暴れている間に投げて、終わったあとに届くタイミングから覚えましょう。" : `点線の内側までサークルが縮んだら指を離してください。3回連続で${S.stage === 1 ? "Excellentに上がります。" : "完成です。"}`); });
-  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "長い動き" : "短い動き", S.long ? "ボールが飛ぶ時間より動きが長いです。始まってすぐ投げるとはじかれます。つかんで待ってから、終わる1秒前に投げてください。" : "動きが短いので、暴れ始めたのを見てすぐ投げれば当たります。"); });
-  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "シャドウポケモン" : "通常のポケモン", S.shadow ? "休みなく暴れます。1回逃してもすぐまた暴れるので、サークルを縮めておけばチャンスは多いです。ただし、じっとしているときに投げるとほぼはじかれます。" : "ときどきしか暴れません。サークルを縮めて、のんびり待ちましょう。"); });
-  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; });
+  $("motion").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.long = b.dataset.v === "long"; save(); $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); say("", S.long ? "長い動き" : "短い動き", S.long ? "ボールが飛ぶ時間より動きが長いです。始まってすぐ投げるとはじかれます。つかんで待ってから、終わる1秒前に投げてください。" : "動きが短いので、暴れ始めたのを見てすぐ投げれば当たります。"); });
+  $("kind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; S.shadow = b.dataset.v === "shadow"; save(); $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); G.nextAtk = G.t + gap(); say("", S.shadow ? "シャドウポケモン" : "通常のポケモン", S.shadow ? "休みなく暴れます。1回逃してもすぐまた暴れるので、サークルを縮めておけばチャンスは多いです。ただし、じっとしているときに投げるとほぼはじかれます。" : "ときどきしか暴れません。サークルを縮めて、のんびり待ちましょう。"); });
+  $("aid").addEventListener("change", (e) => { S.aid = e.target.checked; save(); });
+  function paintOpts() {
+    $("kind").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "shadow") === S.shadow)));
+    $("motion").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String((x.dataset.v === "long") === S.long)));
+    $("aid").checked = S.aid;
+  }
 
   let last = 0;
   function frame(ts) { const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts; update(dt); draw(); requestAnimationFrame(frame); }
   addEventListener("resize", resize);
-  resize(); paintStage(); requestAnimationFrame(frame);
+  resize(); paintStage(); paintOpts(); requestAnimationFrame(frame);
 </script>
 <script src="/fx/fx.js" defer></script>
 

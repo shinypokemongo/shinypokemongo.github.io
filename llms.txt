@@ -1,0 +1,77 @@
+# 이로치수집가 도구함 (Shiny Collector Tools)
+
+> Free Pokémon GO calculators and helpers by a Korean shiny collector. No login, no ads, runs in the browser. Built from Pokémon GO game data and in-game checks on the Korean client. Fan-made; not affiliated with Nintendo or Niantic.
+
+Site: https://shinypokemongo.github.io/
+Languages: Korean (`/<tool>/`), English (`/en/<tool>/`), Japanese (`/ja/<tool>/`). Every tool below exists in all three.
+
+## Linking with values filled in
+
+Every tool accepts URL query parameters, so you can link straight to a finished result. Parameter names are the same in every language version. Unknown or out-of-range values are ignored. Pokémon can be given by National Pokédex number (works everywhere); names are also accepted as noted. URL-encode values that contain `&`, `,`, `#` or spaces.
+
+## Tools
+
+- [Showcase Score Calculator](https://shinypokemongo.github.io/en/showcase/) (`/showcase/`): Enter height, weight and IVs to get the PokéStop Showcase score, with the split between height, weight, IV and XXL bonus.
+  - `mon` Pokémon — Korean, English or Japanese name, or Pokédex number. Regional forms by name (`Alolan Exeggutor`).
+  - `h` height in m · `w` weight in kg · `atk` `def` `hp` IVs 0–15 · `xxl` 1 if the size is XXL (omit to judge from height)
+  - Example: `https://shinypokemongo.github.io/en/showcase/?mon=Pikachu&h=0.42&w=6.1&atk=15&def=15&hp=15`
+
+- [Which One to Power Up — IV comparison](https://shinypokemongo.github.io/en/pick/) (`/pick/`): Compare several of the same Pokémon by IVs for raids or GO Battle League, judged on the evolved form.
+  - `mon` Pokédex number, English or Japanese species name, or the page-language name
+  - `mode` `raid` | `league` · `league` `1500` | `2500` | `master` · `group` `many` | `few` (raid party size) · `target` `40` | `50` (raid level) · `cap` `50` | `51`
+  - `iv` rows as `atk-def-hp` separated by commas, optional 4th number = current CP (`15-15-15,12-15-13-2900`), up to 6 rows
+  - `level` current level per row · `kind` `normal` | `shadow` | `purified` per row · `lucky` `1` | `0` per row
+  - Raid comparison needs at least 2 rows; league rank works with 1.
+  - Example: `https://shinypokemongo.github.io/en/pick/?mon=Azumarill&mode=league&league=great&iv=0-15-15,15-15-15`
+
+- [Power Up Cost Calculator](https://shinypokemongo.github.io/en/powerup/) (`/powerup/`): Stardust, Candy and Candy XL needed between two levels, for normal, Shadow, Purified and Lucky Pokémon.
+  - `kind` `normal` | `shadow` | `purified` · `lucky` `1`
+  - `level` current level 1–49.5 (step 0.5) or `dust` = the Stardust number shown on the Power Up button
+  - `target` goal level 1.5–50 or `count` = number of power-ups · `have` Stardust owned · `perday` Stardust earned per day
+  - Example: `https://shinypokemongo.github.io/en/powerup/?kind=shadow&level=20&target=40`
+
+- [Mega GO Battle League CP Calculator](https://shinypokemongo.github.io/en/mega/) (`/mega/`): CP and level a Mega-Evolved Pokémon is adjusted to in the Great, Ultra and Master League, plus IV rank for the Mega form.
+  - `mon` Pokédex number, Korean or English name of the regular form (Japanese also on `/en/` and `/ja/`)
+  - `atk` `def` `hp` IVs 0–15 · `cp` current CP · `level` 1–51 · `mode` `cp` (regular-form CP) | `mega` (Mega-form CP) | `level`
+  - Example: `https://shinypokemongo.github.io/en/mega/?mon=Malamar&atk=1&def=15&hp=14&cp=1496`
+
+- [Damage Multiplier Stacker](https://shinypokemongo.github.io/en/damage/) (`/damage/`): How raid damage multipliers stack — type effectiveness, STAB, weather, Shadow, Mega boost, friendship.
+  - `type` `2.56` | `1.6` | `1` | `0.625` | `0.39` | `0.244` · `stab` `weather` `shadow` `1` | `0`
+  - `mega` `1.1` | `1.3` | `0` · `friend` `good` | `great` | `ultra` | `best` | `forever` | `0` · `zacian` `party` `1` | `0` · `preset` `solo` | `video` | `shadow` | `none`
+  - Example: `https://shinypokemongo.github.io/en/damage/?type=2.56&stab=1&weather=1&mega=1.3&friend=best`
+
+- [Shop Box Calculator](https://shinypokemongo.github.io/en/shop/) (`/shop/`): Enter a shop box price and contents to see the real discount and the cost of one raid.
+  - `price` box price in PokéCoins · item counts by key: `pass` (Premium Battle Pass) `remote` (Remote Raid Pass) `incubator` `super` (Super Incubator) `luckyegg` `starpiece` `incense` `lure` `lure_glacial` `mushroom` (Max Mushroom) `mppack` `maxrevive` `maxpotion` `pokeball` `ultraball` `poffin` `radar` `bagup` `boxup` `tm_fast` `tm_charged` `elite_fast` `elite_charged`
+  - `extra` `1` to also count the bundled items as value · `won` + `coin` money paid and coins received (both needed)
+  - Example: `https://shinypokemongo.github.io/en/shop/?price=1480&pass=3&remote=2`
+
+- [Search String Checker](https://shinypokemongo.github.io/en/search/) (`/search/`): Paste a Pokémon GO storage search string to see how the game reads it, catch common traps (`!` with commas, `distance` without a dash) and copy a fixed version. Shows which Pokémon in a sample box would remain.
+  - `q` the search string, in that language's in-game keywords (ko `색이 다른`, en `shiny`, ja `色違い`)
+  - Example: `https://shinypokemongo.github.io/en/search/?q=0*%2C1*%26!shiny%26!legendary`
+
+- [Legacy Move List](https://shinypokemongo.github.io/en/legacy/) (`/legacy/`): Moves that can only be learned with an Elite TM, by evolution line, with the last date each was available.
+  - `q` Pokémon or move name in the page language · `type` English lowercase type (`rock`, `dragon`…) · `sort` `dex` | `old` · `tab` `raid` | `pvp` · `mon` Pokédex number
+  - Example: `https://shinypokemongo.github.io/en/legacy/?type=dragon&sort=old`
+
+- [Trade List Maker](https://shinypokemongo.github.io/en/trade/) (`/trade/`): Build a "looking for / can give" trade list image with shinies, costumes and backgrounds.
+  - `want` and `give` comma lists of Pokédex numbers, slot ids (`150-fA`) or page-language names; add `.n` for non-shiny (`150.n`) · `shiny` `0` · `memo` text on the card · `cols` `4` | `6` | `8`
+  - A visitor's own saved list is never overwritten by a link.
+  - Example: `https://shinypokemongo.github.io/en/trade/?want=25,150&give=6`
+
+- [Pokémon Background Preview](https://shinypokemongo.github.io/en/bg/) (`/bg/`): Preview Special and Location Backgrounds on any Pokémon, including Dynamax and Gigantamax, and save the card. Cards are previews, not real in-game screens.
+  - `mon` slot id, Pokédex number or page-language name · `bg` background id `b000`–`b239` · `shiny` `1` | `0`
+  - Example: `https://shinypokemongo.github.io/en/bg/?mon=25&bg=b005&shiny=1`
+
+- [Field Research Now](https://shinypokemongo.github.io/en/research/) (`/research/`): Current Field Research tasks and reward encounters, loaded live from Leek Duck via ScrapedDuck each time the page opens.
+  - `group` `all` | `event` | `catch` | `throw` | `battle` | `explore` | `training` | `buddy` | `rocket` · `q` reward Pokémon name (page language or English) or Pokédex number
+  - Example: `https://shinypokemongo.github.io/en/research/?q=snorlax`
+
+- [Circle-Lock Throw Trainer](https://shinypokemongo.github.io/en/circle/) (`/circle/`): Practice the timing of the circle-lock throw for Nice, Great and Excellent throws.
+  - `level` `nice` | `great` | `excellent` · `mon` `normal` | `shadow` · `len` `short` | `long` · `hint` `1` | `0`
+  - Example: `https://shinypokemongo.github.io/en/circle/?level=excellent&mon=shadow`
+
+## Notes
+
+- Results are calculated in the browser from game data; nothing is sent to a server. Lists and last-used values are stored only on the visitor's device.
+- Scores and CP can differ from the game by a point or two because the game rounds what it displays; each tool states this where it applies.
+- Contact and requests: see the bottom of https://shinypokemongo.github.io/

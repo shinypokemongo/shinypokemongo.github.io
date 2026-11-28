@@ -20,6 +20,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Legacy Moves List · Shiny Collector Tools", "description": "Pokémon GO legacy moves list: every move learnable only with an Elite TM, grouped by evolution line, with when each was last available.", "url": "https://shinypokemongo.github.io/en/legacy/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you get a legacy move in Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "Most legacy moves are added the moment you evolve. Even if you have a Rhyhorn, Rock Wrecker (Rock-type) only appears once it becomes Rhyperior. Evolve after the event ends and you won't get it; after that it can only be learned with an Elite TM: Elite Fast TM for Fast Attacks, Elite Charged TM for Charged Attacks."}}, {"@type": "Question", "name": "Does trading remove a legacy move?", "acceptedAnswer": {"@type": "Answer", "text": "No. When you trade, only the IVs are rerolled — the moves stay. So for a shiny with disappointing IVs, it pays to evolve it during the event and lock in the legacy move."}}, {"@type": "Question", "name": "What does the date on each move mean?", "acceptedAnswer": {"@type": "Answer", "text": "For moves handed out through events like Community Day and the year-end recap Community Days, it is the last date the move was available. The older it is, the longer the wait for a return. Moves that were already legacy before June 2021 are left over from an old move rebalance, not an event, so they have no date."}}, {"@type": "Question", "name": "Where can you check legacy moves in the game?", "acceptedAnswer": {"@type": "Answer", "text": "Pokédex → the Pokémon → at the bottom of the BATTLE tab there's an “ELITE TM ATTACKS” section, with power listed too."}}]}</script>
 <title>Legacy Moves List · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +73,13 @@
   .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
   .about h2 em { font-style: normal; color: var(--key); }
   .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqh { margin: 14px 0 0; font-family: var(--display); font-weight: 800; font-size: 17px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; line-height: 1.4; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; font-family: var(--mono); color: var(--faint); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 13px; font-size: 14px; color: var(--dim); }
 
   .tool { display: grid; gap: 12px; }
   .qbox { display: grid; }
@@ -110,6 +124,8 @@
   .m .when .ago { color: var(--warn); font-weight: 700; }
   .m .when.old { color: var(--faint); }
   .m .chk { font-size: 12.5px; font-weight: 700; color: var(--warn); background: var(--warn-deep); padding: 2px 7px; border-radius: 6px; }
+  .topick { justify-self: end; display: inline-flex; align-items: center; min-height: 40px; margin-block: -8px -10px; padding-inline: 2px; font-size: 12.5px; font-weight: 700; color: var(--dim); text-decoration: none; }
+  .topick:hover { color: var(--key); text-decoration: underline; }
   .none { padding: 22px 14px; border-radius: 16px; background: var(--surface); border: 1px dashed var(--line); color: var(--dim); text-align: center; }
   .more { padding: 11px; border-radius: 12px; border: 1px dashed var(--line); background: none; font-weight: 700; color: var(--dim); }
 
@@ -176,6 +192,11 @@
   <section class="about" aria-labelledby="ab-h">
     <h2 id="ab-h">What does it learn <em>when it evolves</em>?</h2>
     <p class="lede">Moves that can only be learned with Elite TMs, grouped by evolution line. Search for Rhyhorn and you'll also see that Rhyperior learns Rock Wrecker. Power and energy are exactly as written in the game data.</p>
+    <h3 class="faqh">Frequently asked questions</h3>
+    <details class="faq"><summary>How do you get a legacy move in Pokémon GO?</summary><div>Most legacy moves are added the moment you evolve. Even if you have a Rhyhorn, Rock Wrecker (Rock-type) only appears once it becomes Rhyperior. Evolve after the event ends and you won't get it; after that it can only be learned with an Elite TM: Elite Fast TM for Fast Attacks, Elite Charged TM for Charged Attacks.</div></details>
+    <details class="faq"><summary>Does trading remove a legacy move?</summary><div>No. When you trade, only the IVs are rerolled — the moves stay. So for a shiny with disappointing IVs, it pays to evolve it during the event and lock in the legacy move.</div></details>
+    <details class="faq"><summary>What does the date on each move mean?</summary><div>For moves handed out through events like Community Day and the year-end recap Community Days, it is the last date the move was available. The older it is, the longer the wait for a return. Moves that were already legacy before June 2021 are left over from an old move rebalance, not an event, so they have no date.</div></details>
+    <details class="faq"><summary>Where can you check legacy moves in the game?</summary><div>Pokédex → the Pokémon → at the bottom of the BATTLE tab there's an “ELITE TM ATTACKS” section, with power listed too.</div></details>
   </section>
 
   <footer>
@@ -219,6 +240,7 @@
     if (w[0] === "win") return `<span class="when">Became legacy between <b>${w[1]}</b> and <b>${w[2]}</b></span>`;
     return `<span class="when old">Legacy since before ${OLDEST.slice(0, 7)} · left over from an old move rebalance, not an event</span>`;
   }
+  const PICK = ({ en: "/en/pick/", ja: "/ja/pick/" })[document.documentElement.lang] || "../pick/";
   const has = (L) => L.s.some((s) => s[4].length);
   const namesOf = (L) => L.s.map((s) => s[0]).join(" ");
   const movesOf = (L) => [...new Set(L.s.flatMap((s) => s[4]))];
@@ -245,7 +267,8 @@
   }
   function lineHTML(L) {
     const chain = L.s.map((s) => `<div class="st${s[4].length ? " has" : ""}"><img src="../trade/mon/t/${s[3]}.webp" onerror="this.onerror=null;this.src='../trade/mon/t/${s[3]}.s.webp'" alt="" loading="lazy" width="52" height="52"><b>${s[0]}</b>${s[1] ? `<small>${s[1]}</small>` : ""}</div>`).join('<span class="arw">›</span>');
-    return `<div class="line" data-fx-key="${LINES.indexOf(L)}"><div class="chain">${chain}</div><div class="mv">${movesOf(L).map((i) => moveHTML(L, i)).join("")}</div></div>`;
+    const pk = [...L.s].reverse().find((s) => s[4].length) || L.s[L.s.length - 1];
+    return `<div class="line" data-fx-key="${LINES.indexOf(L)}"><div class="chain">${chain}</div><div class="mv">${movesOf(L).map((i) => moveHTML(L, i)).join("")}</div><a class="topick" href="${PICK}?mon=${pk[2]}">${pk[0]} · Open in “Which to Power Up?” ›</a></div>`;
   }
   function render() {
     $("tchips").innerHTML = [["", "All"], ...TYPES.map((t) => [t, t])]
@@ -264,10 +287,34 @@
     $("more").textContent = `Show more (${r.length - S.limit} lines left)`;
   }
   document.querySelector(".qph").textContent = $("q").placeholder;
-  $("q").addEventListener("input", (e) => { S.q = e.target.value; S.limit = 40; render(); });
-  $("tchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.type = b.dataset.t; S.limit = 40; render(); } });
-  $("sort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.sort = b.dataset.v; S.limit = 40; render(); } });
-  $("mode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.v; render(); } });
+  const TYPE_EN = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+  const SORTS = ["dex", "old"], MODES = ["raid", "pvp"], VIEW = "legacy-view";
+  const keep = () => { try { localStorage.setItem(VIEW, JSON.stringify({ sort: S.sort, mode: S.mode })); } catch (e) {} };
+  let syncT = 0;
+  const sync = () => { clearTimeout(syncT); syncT = setTimeout(() => { try {
+    const u = new URLSearchParams(), ti = TYPES.indexOf(S.type);
+    if (S.q.trim()) u.set("q", S.q.trim());
+    if (ti >= 0) u.set("type", TYPE_EN[ti]);
+    if (S.sort !== "dex") u.set("sort", S.sort);
+    if (S.mode !== "raid") u.set("tab", S.mode);
+    const qs = u.toString(); history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+  } catch (e) {} }, 400); };
+  try { const o = JSON.parse(localStorage.getItem(VIEW) || "{}"); if (SORTS.includes(o.sort)) S.sort = o.sort; if (MODES.includes(o.mode)) S.mode = o.mode; } catch (e) {}
+  try {
+    const P = new URLSearchParams(location.search), low = (k) => (P.get(k) || "").trim().toLowerCase();
+    if (SORTS.includes(low("sort"))) S.sort = low("sort");
+    if (MODES.includes(low("tab"))) S.mode = low("tab");
+    const t = low("type"), ti = TYPE_EN.includes(t) ? TYPE_EN.indexOf(t) : TYPES.findIndex((x) => x.toLowerCase() === t);
+    if (t && ti >= 0 && LINES.some((L) => L.t.includes(TYPES[ti]))) S.type = TYPES[ti];
+    let q = (P.get("q") || "").trim();
+    const mon = (P.get("mon") || "").trim();
+    if (!q && mon) { const hit = /^\d+$/.test(mon) ? LINES.flatMap((L) => L.s).find((s) => s[2] === +mon) : null; q = hit ? hit[0] : /^\d+$/.test(mon) ? "" : mon; }
+    if (q) { S.q = q.slice(0, 40); $("q").value = S.q; }
+  } catch (e) {}
+  $("q").addEventListener("input", (e) => { S.q = e.target.value; S.limit = 40; render(); sync(); });
+  $("tchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.type = b.dataset.t; S.limit = 40; render(); sync(); } });
+  $("sort").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.sort = b.dataset.v; S.limit = 40; render(); keep(); sync(); } });
+  $("mode").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.v; render(); keep(); sync(); } });
   $("more").addEventListener("click", () => { S.limit += 80; render(); });
   const all = LINES.reduce((a, L) => a + L.s.reduce((b, s) => b + s[4].length, 0), 0);
   $("src").textContent = `Based on every eliteQuickMove / eliteCinematicMove entry in the Pokémon GO game data: ${LINES.length} lines · ${all} moves. Power, energy and duration are exactly as written in the data.`;

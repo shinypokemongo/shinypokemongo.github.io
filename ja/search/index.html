@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/search/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/search/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/search/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/search/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/search/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/search/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/search/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/search/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/search/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "検索ワードチェッカー · 色違いコレクター", "description": "ポケモンGOの検索ワードチェッカー。検索ワードを貼り付けると意味を説明し、間違いを直します。ボックス整理・交換・バトルリーグ用の検索ワードも作れます。", "url": "https://shinypokemongo.github.io/ja/search/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "このチェッカーには何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンGOのボックス検索欄に入れる検索ワードをそのまま貼り付けてください。意味を言葉で説明し、間違いを指摘して、直した検索ワードをコピーできます。ルールは韓国語版のゲームで実際に入力して確かめ、日本語のキーワードはゲーム内テキストから取りました。"}}, {"@type": "Question", "name": "ポケモンGOの検索ワードで & , ! - の記号はどういう意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "& は「かつ」、 , は「または」、 ! はすぐ後ろの1語を除く、数字の後ろの - は「以上」です。カンマは&より先にまとまり、かっこは使えません。"}}, {"@type": "Question", "name": "!色違い,伝説のポケモン と書くと、なぜ色違いの伝説が除かれないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "びっくりマークはすぐ後ろの1語にしか付きません。 !色違い,伝説のポケモン は「色違い以外 または 伝説のポケモン」と読まれるので、除きたいものが戻ってきます。除くものは !色違い&!伝説のポケモン のように1つずつ &! でつないでください。"}}, {"@type": "Question", "name": "きょり100 と きょり100- はどう違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ダッシュがないと「以内」です。 きょり100 は100km以内、 きょり100- は100km以上です。リモートレイドで捕まえたポケモンはレイドしたジムの場所で距離を測るので、遠くで捕まえたものを探すとリモートレイドの伝説が混ざります。交換用なら &!伝説のポケモン を付けてください。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>検索ワードチェッカー · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,7 +250,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">ボックス検索</span><nav class="lang" aria-label="Language"><a href="/search/" hreflang="ko" lang="ko">한국어</a><a href="/en/search/" hreflang="en" lang="en">English</a><a href="/ja/search/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">ボックス検索</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/search/" hreflang="ko" lang="ko">한국어</a><a href="/en/search/" hreflang="en" lang="en">English</a><a href="/ja/search/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/search/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/search/" hreflang="es" lang="es">Español</a><a href="/pt/search/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/search/" hreflang="fr" lang="fr">Français</a><a href="/de/search/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>検索ワードチェッカー</h1>
   </header>
 

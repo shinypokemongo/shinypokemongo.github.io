@@ -1,5 +1,6 @@
-# 상점 박스 계산기 /shop/ 번역표 — _언어판.py가 읽는다. 표의 값은 (영어, 일본어)
+# 상점 박스 계산기 /shop/ 번역표 — _언어판.py가 읽는다. TABLE 값은 (영어, 일본어), MORE 값은 (중국어 번체, 스페인어, 포르투갈어, 프랑스어, 독일어)
 import re
+from _i18n._이름 import game, CODES
 
 ITEMS = {  # 한국어: (영어, 일본어) — 게임 문구 키는 공용/명칭/고정명칭.tsv 근거 칸
     '프리미엄 배틀패스': ('Premium Battle Pass', 'プレミアムバトルパス'),
@@ -26,6 +27,26 @@ ITEMS = {  # 한국어: (영어, 일본어) — 게임 문구 키는 공용/명�
     '대단한 기술머신노말': ('Elite Fast TM', 'すごいわざマシン ノーマル'),
     '대단한 기술머신스페셜': ('Elite Charged TM', 'すごいわざマシン スペシャル'),
 }
+# 새 언어 5개(li 2~6)는 아이템 이름을 게임 문구 키로 읽는다. 스페셜 루어모듈은 묶음 이름(게임 문구 아님)이라 직접 적음
+IKEY = {
+    '프리미엄 배틀패스': 'item_paid_raid_ticket_name', '리모트 레이드패스': 'item_remote_raid_ticket_name', '부화장치': 'item_incubator_basic_name',
+    '슈퍼 부화장치': 'item_incubator_super_name', '행복의알': 'item_lucky_egg_name', '별의조각': 'item_star_piece_name', '향로': 'item_incense_ordinary_name',
+    '루어모듈': 'item_troy_disk_name', '다이버섯': 'item_max_boost_name', '맥스 파티클 팩': 'item_mp_replenish_name', '기력의덩어리': 'item_max_revive_name',
+    '풀회복약': 'item_max_potion_name', '몬스터볼': 'item_poke_ball_name', '하이퍼볼': 'item_ultra_ball_name', '포핀': 'item_poffin_name',
+    '로켓레이더': 'item_leader_map_name', '가방 업그레이드': 'item_item_storage_upgrade_name', '포켓몬 박스 업그레이드': 'item_pokemon_storage_upgrade_name',
+    '기술머신노말': 'item_move_reroll_fast_attack_name', '기술머신스페셜': 'item_move_reroll_special_attack_name',
+    '대단한 기술머신노말': 'item_move_reroll_elite_fast_attack_name', '대단한 기술머신스페셜': 'item_move_reroll_elite_special_attack_name',
+}
+SPECIAL_LURE = ('特殊誘餌模組', 'Módulo Cebo especial', 'Módulo Atrair especial', 'Module Leurre spécial', 'Spezial-Lockmodul')
+
+def item(ko, li):
+    if li < 2:
+        return ITEMS[ko][li]
+    if ko not in IKEY:
+        return SPECIAL_LURE[li - 2]
+    # 좁은 아이템 칸에서 긴 한 낱말이 보기 좋게 끊기도록 소프트 하이픈(안 보이는 글자)만 넣는다 — 이름 자체는 게임 문구 그대로
+    return ' '.join(game(li)[IKEY[ko]].replace('-\n', '').split()).replace('Superincubadora', 'Super­incubadora').replace('Almacenamiento', 'Almacena­miento')
+
 TABLE = {  # 한국어: (영어, 일본어). 긴 것부터 치환하므로 순서는 상관없다
     '<title>이로치수집가 상점 박스 계산기</title>': ('<title>Shop Box Calculator · Shiny Collector Tools</title>', '<title>ショップボックス計算機 · 色違いコレクター</title>'),
     '포켓몬고 <b>이로치 수집가</b> 도구함': ('Pokémon GO <b>Shiny Collector</b> Tools', 'ポケモンGO <b>色違いコレクター</b> ツール'),
@@ -142,17 +163,224 @@ TABLE = {  # 한국어: (영어, 일본어). 긴 것부터 치환하므로 순�
     '<div>정가는 2026년 10월 10일 한국 게임 상점·Web Store 화면 기준으로, 상점 단품·묶음 중 가장 싼 값입니다. 역대 최저는 2023년 4월(리모트 레이드패스 가격 인상) 이후 상점 박스 중 박스 가격 ÷ 그 아이템 개수가 가장 낮았던 값이고, 날짜가 남아 있는 실제 화면 캡처와 이벤트 기록만 씁니다. 상점 박스는 계정·날짜마다 다르게 뜰 수 있어요.</div>': ("<div>Regular prices are from the in-game shop and Web Store in Korea on October 10, 2026, using the cheapest of the single and bundle prices. The all-time low is the lowest box price ÷ that item's count among shop boxes since April 2023 (when Remote Raid Pass prices went up), using only dated screenshots and event records. Shop boxes can differ by account, date and region.</div>", '<div>通常価格は2026年10月10日の韓国のゲーム内ショップ・Web Storeの画面が基準で、単品・まとめ買いのうち最も安い値です。過去最安は2023年4月（リモートレイドパス値上げ）以降のショップボックスで、ボックス価格 ÷ そのアイテムの個数が最も低かった値で、日付の残っている実際の画面キャプチャとイベント記録だけを使います。ショップのボックスはアカウント・日付・地域によって異なる場合があります。</div>'),
 }
 DESC = ('Pokémon GO shop box calculator: the real discount against bundles, the cost of one raid, and all-time lows for each item.',
-             'ポケモンGOのショップボックス計算機。まとめ買いと比べた本当の割引率、レイド1回あたりの値段、アイテムごとの過去最安がわかります。')
+             'ポケモンGOのショップボックス計算機。まとめ買いと比べた本当の割引率、レイド1回あたりの値段、アイテムごとの過去最安がわかります。',
+        '寶可夢GO商店禮盒計算機：和組合價相比的真正折扣、一場團體戰的價格，以及每種道具的歷史最低價。',
+        'Calculadora de packs de la Tienda de Pokémon GO: el descuento real frente a los lotes, lo que cuesta una incursión y el mínimo histórico de cada objeto.',
+        'Calculadora de combos da Loja de Pokémon GO: o desconto real frente aos pacotes, o custo de uma Reide e o mínimo histórico de cada item.',
+        'Calculateur de boîtes de la Boutique Pokémon GO : la vraie réduction par rapport aux lots, le coût d’un Raid et le plus bas historique de chaque objet.',
+        'Shop-Box-Rechner für Pokémon GO: der echte Rabatt gegenüber Paketen, der Preis pro Raid und das Allzeittief jedes Items.')
 
 def extra(src, li):
-    for ko, tr in ITEMS.items():
-        src = src.replace(f'ko: "{ko}"', f'ko: "{tr[li]}"')
+    for ko in ITEMS:
+        src = src.replace(f'ko: "{ko}"', f'ko: "{item(ko, li)}"')
     # 코인 산 곳 목록(한국 원화) — 번역판에선 숨기지만 문구는 옮겨 둔다
-    src = re.sub(r'(\d[\d,]*)원 → ([\d,]+)코인', (lambda m: f'₩{m[1]} → {m[2]} coins') if li == 0 else (lambda m: f'{m[1]}ウォン → {m[2]}コイン'), src)
+    src = re.sub(r'(\d[\d,]*)원 → ([\d,]+)코인', (lambda m: f'₩{m[1]} → {m[2]} coins') if li == 0 else (lambda m: f'{m[1]}ウォン → {m[2]}コイン') if li == 1 else (lambda m: f'₩{m[1]} → {m[2]}'), src)
     # 원화 목록은 한국 가격이라 빼고, 처음부터 「낸 돈 직접 입력」으로
     src = src.replace('let startMode = "list"; try { if (localStorage.getItem("shopcalc-mode") === "custom") startMode = "custom"; } catch (e) {}', 'let startMode = "custom";')
     src = src.replace('</style>', '  .opt[data-mode="list"] { display: none; }\n</style>', 1)
-    lang = ('en', 'ja')[li]
+    if li >= 2:
+        # 새 언어만: 단위 글자(monedas·Münzen·寶可幣)가 길어 받은 코인 칸이 0~17px로 눌린다 → 두 칸을 위아래로. 긴 한 낱말 아이템 이름(Superincubadora)은 칸 안에서 줄바꿈
+        src = src.replace('</style>', '  .custom { grid-template-columns: 1fr; }\n  .pick { overflow-wrap: anywhere; }\n</style>', 1)
+    lang = CODES[li]
     src = src.replace('"shopcalc-', f'"shopcalc-{lang}-')  # 한국어판에 넣은 원화 값이 섞이지 않게
     return src
 
+
+def _more(rows):
+    # (한국어 키, 중국어 번체, 스페인어, 포르투갈어, 프랑스어, 독일어). 키가 …로 끝나면 TABLE에서 그 앞머리로 시작하는 문구 하나를 찾는다(긴 문구를 두 번 적지 않으려고)
+    out = {}
+    for r in rows:
+        k = r[0]
+        if k.endswith('…'):
+            c = [t for t in TABLE if t.startswith(k[:-1])]
+            assert len(c) == 1, (k, len(c))
+            k = c[0]
+        assert k in TABLE and k not in out and len(r) == 6, k
+        out[k] = tuple(r[1:])
+    return out
+
+# 새 언어 5개 — 아이템 이름은 extra()가 게임 문구 키(IKEY)로 읽는다. 박스 이름: explorer_box_title · ultra_raid_box_title · remote_raid_pass_box · bundle.general4.small.1_title
+# 레이드패스 item_free_raid_ticket_name · 숍 shop_screen_title · Web Store web_store_name_text_key · 코인은 포켓코인(shop_category_pokecoins)을 줄여 씀(zh만 寶可幣 그대로)
+# 묶음(3장 묶음)은 박스와 헷갈리지 않게 es lote · pt pacote · fr lot · de Paket · zh 組合 로 풀어 씀(게임 용어 아님)
+MORE = _more([
+    ('<title>이로치수집가 상점 박스 계산기</title>', '<title>商店禮盒計算機 · 異色收藏家</title>', '<title>Calculadora de packs de la Tienda · Shiny Collector Tools</title>', '<title>Calculadora de combos da Loja · Shiny Collector Tools</title>', '<title>Calculateur de boîtes de la Boutique · Shiny Collector Tools</title>', '<title>Shop-Box-Rechner · Shiny Collector Tools</title>'),
+    ('포켓몬고 <b>이로치 수집가</b> 도구함', '寶可夢GO <b>異色收藏家</b> 工具箱', '<b>Shiny Collector</b> · Herramientas', '<b>Shiny Collector</b> · Ferramentas', '<b>Shiny Collector</b> · Outils', 'Pokémon GO <b>Shiny Collector</b> Tools'),
+    ('포켓몬고 <b>이로치 수집가</b>', '寶可夢GO <b>異色收藏家</b>', 'Pokémon GO <b>Shiny Collector</b>', 'Pokémon GO <b>Shiny Collector</b>', 'Pokémon GO <b>Shiny Collector</b>', 'Pokémon GO <b>Shiny Collector</b>'),
+    ('<span class="here">상점</span>', '<span class="here">商店</span>', '<span class="here">Tienda</span>', '<span class="here">Loja</span>', '<span class="here">Boutique</span>', '<span class="here">Shop</span>'),
+    ('<h1>상점 박스 계산기</h1>', '<h1>商店禮盒計算機</h1>', '<h1>Calculadora de packs de la Tienda</h1>', '<h1>Calculadora de combos da Loja</h1>', '<h1>Calculateur de boîtes de la Boutique</h1>', '<h1>Shop-Box-Rechner</h1>'),
+    ('>박스 입력<', '>輸入禮盒<', '>Datos del pack<', '>Dados do combo<', '>Contenu de la boîte<', '>Box eingeben<'),
+    ('"예시 불러오기"', '"載入範例"', '"Cargar un ejemplo"', '"Carregar um exemplo"', '"Charger un exemple"', '"Beispiel laden"'),
+    ('>예시<', '>範例<', '>Ejemplos<', '>Exemplos<', '>Exemples<', '>Beispiele<'),
+    ('나들이 박스 2,825', '探險家禮盒 2,825', 'Pack Exploración 2825', 'Combo de explorador 2.825', 'Boîte Exploration 2 825', 'Erkundungsbox 2.825'),
+    ('하이퍼 레이드박스 5,425', '高級團體戰禮盒 5,425', 'Pack Incursión Ultraespecial 5425', 'Combo Ultraespecial de Reide 5.425', 'Boîte Raid Ultra 5 425', 'Hyper-Raidbox 5.425'),
+    ('리모트 레이드 박스 500', '遠距團體戰禮盒 500', 'Pack Incursión Remota 500', 'Combo Reide a Distância 500', 'Boîte Raid à distance 500', 'Fern-Raid-Box 500'),
+    ('커뮤니티 데이 박스 1,350', '社群日禮盒 1,350', 'Pack Día de la Comunidad 1350', 'Combo Dia Comunitário 1.350', 'Boîte Journée Communauté 1 350', 'Community Day-Box 1.350'),
+    ('>비우기<', '>清空<', '>Vaciar<', '>Limpar<', '>Vider<', '>Leeren<'),
+    ('박스 가격(코인)', '禮盒價格（寶可幣）', 'Precio del pack (monedas)', 'Preço do combo (moedas)', 'Prix de la boîte (pièces)', 'Preis der Box (Münzen)'),
+    ('<i>1</i>박스 가격', '<i>1</i>禮盒價格', '<i>1</i>Precio del pack', '<i>1</i>Preço do combo', '<i>1</i>Prix de la boîte', '<i>1</i>Preis der Box'),
+    ('placeholder="코인"', 'placeholder="寶可幣"', 'placeholder="monedas"', 'placeholder="moedas"', 'placeholder="pièces"', 'placeholder="Münzen"'),
+    ('<i>2</i>들어 있는 것 <span class="hint">눌러서 넣고 개수 입력</span>', '<i>2</i>內容物 <span class="hint">點一下加入，再輸入數量</span>', '<i>2</i>Qué incluye <span class="hint">toca para añadir y pon la cantidad</span>', '<i>2</i>O que vem <span class="hint">toque para adicionar e informe a quantidade</span>', '<i>2</i>Contenu <span class="hint">touche pour ajouter, puis indique la quantité</span>', '<i>2</i>Inhalt <span class="hint">antippen zum Hinzufügen, dann Anzahl eingeben</span>'),
+    ('같이 든 아이템도 값으로 치기', '其他道具也算進價值', 'Contar también el valor de los demás objetos', 'Contar também o valor dos outros itens', 'Compter aussi la valeur des autres objets', 'Wert der anderen Items mitzählen'),
+    ('기본은 레이드패스만 계산하고…',
+     '預設只計算團體戰入場券，孵化器、星星碎片等其他道具當作0寶可幣（贈品）。如果其他道具也一定會用到，請勾選。',
+     'Por defecto solo se cuentan los pases de incursión; el resto (Incubadoras, Trozos Estrella, etc.) vale 0 monedas, como regalo. Márcalo si de verdad vas a usar también lo demás.',
+     'Por padrão só os Passes de Reide são contados; o resto (Incubadoras de Ovo, Pedaços de Estrela etc.) vale 0 moedas, como brinde. Marque se você realmente vai usar o resto também.',
+     'Par défaut, seuls les Passes de Raid sont comptés ; le reste (Incubateurs, Morceaux d’Étoile, etc.) vaut 0 pièce, en cadeau. Coche la case si tu vas vraiment utiliser le reste aussi.',
+     'Standardmäßig zählen nur Raid-Pässe; der Rest (Ei-Brutmaschinen, Sternenstücke usw.) zählt als 0 Münzen, also als Zugabe. Setze den Haken, wenn du den Rest wirklich auch nutzt.'),
+    ('<i>3</i>코인은 어디서 샀나요 <span class="hint">원화 환산용</span>', '<i>3</i>寶可幣花了多少錢 <span class="hint">換算成實際金額用</span>', '<i>3</i>¿Cuánto pagaste por las monedas? <span class="hint">para pasarlo a dinero real</span>', '<i>3</i>Quanto você pagou pelas moedas? <span class="hint">para converter em dinheiro real</span>', '<i>3</i>Combien as-tu payé tes pièces ? <span class="hint">pour convertir en argent réel</span>', '<i>3</i>Was hast du für die Münzen bezahlt? <span class="hint">zum Umrechnen in echtes Geld</span>'),
+    ('"원화 계산 방법"', '"換算方式"', '"Cómo convertir"', '"Como converter"', '"Mode de conversion"', '"Umrechnungsart"'),
+    ('목록에서 고르기', '從清單選擇（韓國）', 'Elegir de la lista (Corea)', 'Escolher da lista (Coreia)', 'Choisir dans la liste (Corée)', 'Aus Liste wählen (Korea)'),
+    ('Web Store·게임 숍 코인 묶음', 'Web Store・遊戲內商店的寶可幣組合（韓元）', 'Lotes de monedas de la Tienda en línea y la tienda del juego (KRW)', 'Pacotes de moedas da Loja Online e da loja do jogo (KRW)', 'Lots de pièces du Magasin en ligne et de la boutique du jeu (KRW)', 'Münzpakete aus Webstore und Spiel-Shop (KRW)'),
+    ('"코인 산 곳"', '"購買寶可幣的地方"', '"Dónde compraste las monedas"', '"Onde você comprou as moedas"', '"Où tu as acheté tes pièces"', '"Wo du die Münzen gekauft hast"'),
+    ('>직접 입력<', '>輸入實付金額<', '>Escribe lo que pagaste<', '>Informe o que você pagou<', '>Indique ce que tu as payé<', '>Bezahlten Betrag eingeben<'),
+    ('세일·보너스 등 실제로 낸 돈과 받은 코인', '實際付的金額和拿到的寶可幣（含特價・加贈）', 'El dinero que pagaste de verdad y las monedas que recibiste (ofertas y extras incluidos)', 'O dinheiro que você realmente pagou e as moedas que recebeu (promoções e bônus incluídos)', 'L’argent réellement payé et les pièces reçues (promos et bonus compris)', 'Das tatsächlich gezahlte Geld und die erhaltenen Münzen (Angebote und Boni inklusive)'),
+    ('placeholder="낸 돈" aria-label="낸 돈(원)"', 'placeholder="金額" aria-label="付的金額"', 'placeholder="pagado" aria-label="Importe pagado"', 'placeholder="pago" aria-label="Valor pago"', 'placeholder="payé" aria-label="Montant payé"', 'placeholder="bezahlt" aria-label="Bezahlter Betrag"'),
+    ('<span class="unit">원에</span>', '<span class="unit">換</span>', '<span class="unit">por</span>', '<span class="unit">por</span>', '<span class="unit">pour</span>', '<span class="unit">für</span>'),
+    ('placeholder="받은 코인" aria-label="받은 코인"', 'placeholder="寶可幣" aria-label="拿到的寶可幣"', 'placeholder="monedas" aria-label="Monedas recibidas"', 'placeholder="moedas" aria-label="Moedas recebidas"', 'placeholder="pièces" aria-label="Pièces reçues"', 'placeholder="Münzen" aria-label="Erhaltene Münzen"'),
+    ('<span class="unit">코인</span>', '<span class="unit">寶可幣</span>', '<span class="unit">monedas</span>', '<span class="unit">moedas</span>', '<span class="unit">pièces</span>', '<span class="unit">Münzen</span>'),
+    ('>결과<', '>結果<', '>Resultados<', '>Resultados<', '>Résultats<', '>Ergebnis<'),
+    ('상점이 보여주는 할인', '商店顯示的折扣', 'Descuento que muestra la Tienda', 'Desconto que a Loja mostra', 'Réduction affichée en Boutique', 'Rabatt laut Shop'),
+    ('묶음으로 따진 진짜 할인', '和組合價相比的真正折扣', 'Descuento real frente a los lotes', 'Desconto real frente aos pacotes', 'Vraie réduction par rapport aux lots', 'Echter Rabatt gegenüber Paketen'),
+    ('아끼는 코인', '省下的寶可幣', 'Monedas ahorradas', 'Moedas economizadas', 'Pièces économisées', 'Gesparte Münzen'),
+    ('박스를 원으로', '禮盒換算成金額', 'El pack en dinero real', 'O combo em dinheiro real', 'La boîte en argent réel', 'Die Box in echtem Geld'),
+    ('<th>아이템</th><th>이 박스에선 1개당</th><th>정가 1개당</th><th>역대 최저</th>',
+     '<th>道具</th><th>這個禮盒每個</th><th>原價每個</th><th>歷史最低</th>',
+     '<th>Objeto</th><th>Por unidad en este pack</th><th>Precio normal por unidad</th><th>Mínimo histórico</th>',
+     '<th>Item</th><th>Por unidade neste combo</th><th>Preço normal por unidade</th><th>Mínimo histórico</th>',
+     '<th>Objet</th><th>À l’unité dans cette boîte</th><th>Prix normal à l’unité</th><th>Plus bas historique</th>',
+     '<th>Item</th><th>Pro Stück in dieser Box</th><th>Normalpreis pro Stück</th><th>Allzeittief</th>'),
+    ('이 박스에선 1개당 = 박스 할인을…',
+     '這個禮盒每個 = 把禮盒的折扣依道具價值比例分攤後的數值。原價每個 = 商店單買・組合中最便宜的價格。歷史最低 = 2023年4月（遠距團體戰入場券漲價）之後的商店禮盒中，禮盒價格 ÷ 該道具數量最低的數值（其他道具當作贈品），以及實際畫面截圖的日期。疑似地區限定的禮盒不列入。',
+     'Por unidad en este pack = el descuento del pack repartido según el valor de cada objeto. Precio normal por unidad = el más barato entre el precio suelto y los lotes de la Tienda. Mínimo histórico = el valor más bajo de precio del pack ÷ cantidad de ese objeto entre los packs de la Tienda desde abril de 2023 (cuando subió el Pase de incursión remota), con los demás objetos como regalo, y la fecha de una captura de pantalla real. Se excluyen los packs que parecían exclusivos de una región.',
+     'Por unidade neste combo = o desconto do combo dividido conforme o valor de cada item. Preço normal por unidade = o mais barato entre o preço avulso e os pacotes da Loja. Mínimo histórico = o menor valor de preço do combo ÷ quantidade daquele item entre os combos da Loja desde abril de 2023 (quando o Passe de Reide a Distância ficou mais caro), com os outros itens como brinde, e a data de uma captura de tela real. Combos que pareciam exclusivos de uma região ficaram de fora.',
+     'À l’unité dans cette boîte = la réduction de la boîte répartie selon la valeur de chaque objet. Prix normal à l’unité = le moins cher entre le prix à l’unité et les lots de la Boutique. Plus bas historique = la plus faible valeur de prix de la boîte ÷ quantité de cet objet parmi les boîtes de la Boutique depuis avril 2023 (hausse du Passe de Raid à distance), les autres objets étant comptés comme cadeaux, avec la date d’une vraie capture d’écran. Les boîtes qui semblaient réservées à une région sont exclues.',
+     'Pro Stück in dieser Box = der Box-Rabatt, nach dem Wert der Items aufgeteilt. Normalpreis pro Stück = der günstigste Einzel- oder Paketpreis im Shop. Allzeittief = der niedrigste Wert von Box-Preis ÷ Anzahl dieses Items unter den Shop-Boxen seit April 2023 (Preiserhöhung des Fern-Raid-Passes), andere Items als Zugabe gerechnet, mit dem Datum eines echten Screenshots. Boxen, die nach regionaler Beschränkung aussahen, sind nicht enthalten.'),
+    ('상점의 "46% OFF", <em>진짜</em>일까', '商店的「46% OFF」是<em>真的</em>嗎', 'El «46% OFF» de la Tienda, ¿es <em>real</em>?', 'O "46% OFF" da Loja é <em>real</em>?', 'Le « 46% OFF » de la Boutique est-il <em>réel</em> ?', 'Sind die „46% OFF“ im Shop <em>echt</em>?'),
+    ('상점이 줄 그어 보여주는 원래 가격은…',
+     '商店劃線顯示的原價，是把裡面的道具<b>一個一個</b>買的價格。但特級對戰入場券買3張組合的話1張是83寶可幣，所以和組合價相比，真正的折扣比較小。只要輸入禮盒價格和內容，就能看到真正的折扣率、一場團體戰的價格，以及和歷史最低價的比較。',
+     'El precio original tachado que muestra la Tienda es lo que costarían los objetos comprados <b>uno a uno</b>. Pero el lote de 3 Pases de combate prémium sale a 83 monedas cada uno, así que frente a los lotes el descuento real es menor. Indica el precio y el contenido del pack para ver el descuento real, lo que cuesta una incursión y la comparación con el precio más bajo que ha tenido.',
+     'O preço original riscado que a Loja mostra é quanto os itens custariam comprados <b>um a um</b>. Mas o pacote de 3 Passes de Batalha Premium sai a 83 moedas cada, então, frente aos pacotes, o desconto real é menor. Informe o preço e o conteúdo do combo para ver o desconto real, o custo de uma Reide e a comparação com o menor preço que já teve.',
+     'Le prix d’origine barré affiché en Boutique correspond aux objets achetés <b>un par un</b>. Mais le lot de 3 Passes de combat premium revient à 83 pièces l’unité : comparée aux lots, la vraie réduction est donc plus faible. Indique le prix et le contenu de la boîte pour voir la vraie réduction, le coût d’un Raid et la comparaison avec le prix le plus bas jamais vu.',
+     'Der durchgestrichene Originalpreis im Shop ist der Preis, wenn du die Items <b>einzeln</b> kaufst. Das 3er-Paket Premium-Kampf-Pässe kostet aber nur 83 Münzen pro Stück – gegenüber Paketen ist der echte Rabatt also kleiner. Gib Preis und Inhalt der Box ein und sieh den echten Rabatt, den Preis pro Raid und den Vergleich mit dem bisher günstigsten Preis.'),
+    ('정가는 2026년 10월 10일 게임 상점·Web Store 화면에서 직접 확인했어요.…',
+     '原價是2026年10月10日在韓國的遊戲內商店・Web Store畫面上直接確認的。歷史最低價只收錄留有日期的實際畫面截圖和活動紀錄。',
+     'Los precios normales se comprobaron directamente en la tienda del juego y la Tienda en línea (Corea) el 10 de octubre de 2026. Los mínimos históricos solo usan capturas de pantalla con fecha y registros de eventos.',
+     'Os preços normais foram conferidos diretamente na loja do jogo e na Loja Online (Coreia) em 10 de outubro de 2026. Os mínimos históricos usam apenas capturas de tela com data e registros de eventos.',
+     'Les prix normaux ont été vérifiés directement dans la boutique du jeu et le Magasin en ligne (Corée) le 10 octobre 2026. Les plus bas historiques ne reposent que sur des captures d’écran datées et des relevés d’évènements.',
+     'Die Normalpreise wurden am 10. Oktober 2026 direkt im Spiel-Shop und im Webstore (Korea) geprüft. Für die Allzeittiefs zählen nur datierte Screenshots und Event-Aufzeichnungen.'),
+    ('유튜브로 가기', 'YouTube（韓文）', 'YouTube (coreano)', 'YouTube (coreano)', 'YouTube (coréen)', 'YouTube (Koreanisch)'),
+    ('블로그로 가기', '部落格（韓文）', 'Blog (coreano)', 'Blog (coreano)', 'Blog (coréen)', 'Blog (Koreanisch)'),
+    ('정가·코인 가격: 게임 상점·Pokémon GO Web Store 화면…',
+     '原價・寶可幣價格：遊戲內商店・Pokémon GO Web Store畫面（韓國，2026.10.10）。商店禮盒可能因帳號・日期・地區而不同。高級球、招式學習器等商店沒有單賣的道具以0寶可幣計算。本工具為粉絲製作，與任天堂、Niantic無關。',
+     'Precios normales y de las monedas: tienda del juego y Tienda en línea de Pokémon GO (Corea, 10/10/2026). Los packs de la Tienda pueden variar según la cuenta, la fecha y la región. Los objetos que no se venden sueltos en la Tienda, como las Ultra Balls o las MT, cuentan como 0 monedas. Herramienta hecha por fans, sin relación con Nintendo ni Niantic.',
+     'Preços normais e das moedas: loja do jogo e Loja Online de Pokémon GO (Coreia, 10/10/2026). Os combos da Loja podem variar conforme a conta, a data e a região. Itens que não são vendidos avulsos na Loja, como Ultra Bolas e MTs, contam como 0 moedas. Ferramenta feita por fãs, sem relação com a Nintendo ou a Niantic.',
+     'Prix normaux et prix des pièces : boutique du jeu et Magasin en ligne Pokémon GO (Corée, 10/10/2026). Les boîtes de la Boutique peuvent varier selon le compte, la date et la région. Les objets non vendus à l’unité en Boutique, comme les Hyper Balls et les CT, comptent pour 0 pièce. Outil de fans, sans lien avec Nintendo ni Niantic.',
+     'Normal- und Münzpreise: Spiel-Shop und Pokémon GO Webstore (Korea, 10.10.2026). Shop-Boxen können je nach Konto, Datum und Region abweichen. Items, die es im Shop nicht einzeln gibt, etwa Hyperbälle und TMs, zählen als 0 Münzen. Ein Fan-Tool ohne Verbindung zu Nintendo oder Niantic.'),
+    # 스크립트 안 문구
+    ('sub: "아이스·허브·마그네틱·레이니"', 'sub: "冰寒・藥草・磁鐵・雨露"', 'sub: "Glaciar · Musgoso · Magnético · Lluvioso"', 'sub: "Glacial · Musgoso · Magnético · Chuvoso"', 'sub: "Glacial · Moussu · Magnétique · Pluvieux"', 'sub: "Gletscher · Moos · Magnet · Regen"'),
+    ('sub: "6개 180"', 'sub: "6個 180"', 'sub: "6 por 180"', 'sub: "6 por 180"', 'sub: "6 pour 180"', 'sub: "6 für 180"'),
+    ('sub: "10개 200"', 'sub: "10個 200"', 'sub: "10 por 200"', 'sub: "10 por 200"', 'sub: "10 pour 200"', 'sub: "10 für 200"'),
+    ('sub: "20개 100"', 'sub: "20個 100"', 'sub: "20 por 100"', 'sub: "20 por 100"', 'sub: "20 pour 100"', 'sub: "20 für 100"'),
+    ('"게임 숍 ', '"遊戲內商店 ', '"Tienda del juego ', '"Loja do jogo ', '"Boutique du jeu ', '"Spiel-Shop '),
+    ('위에서 박스에 든 아이템을 눌러 주세요', '請在上面點選禮盒裡的道具', 'Toca arriba los objetos que trae el pack', 'Toque acima nos itens que vêm no combo', 'Touche ci-dessus les objets contenus dans la boîte', 'Tippe oben die Items an, die in der Box sind'),
+    ('"정가 1개당 " + fmt(unit(it), 1).replace(/\\.0$/, "") + "코인" : "상점 단품 없음 · 0으로 계산"',
+     '"原價每個 " + fmt(unit(it), 1).replace(/[.,]0$/, "") + "寶可幣" : "商店沒有單賣 · 以0計算"',
+     '"Normal: " + fmt(unit(it), 1).replace(/[.,]0$/, "") + " monedas/ud." : "No se vende suelto · cuenta como 0"',
+     '"Normal: " + fmt(unit(it), 1).replace(/[.,]0$/, "") + " moedas/un." : "Não é vendido avulso · conta como 0"',
+     '"Normal : " + fmt(unit(it), 1).replace(/[.,]0$/, "") + " pièces l’unité" : "Pas vendu à l’unité · compté 0"',
+     '"Normal: " + fmt(unit(it), 1).replace(/[.,]0$/, "") + " Münzen/Stück" : "Nicht einzeln erhältlich · zählt als 0"'),
+    ('aria-label="하나 빼기"', 'aria-label="減一個"', 'aria-label="Uno menos"', 'aria-label="Um a menos"', 'aria-label="Un de moins"', 'aria-label="Eins weniger"'),
+    ('aria-label="하나 더"', 'aria-label="加一個"', 'aria-label="Uno más"', 'aria-label="Um a mais"', 'aria-label="Un de plus"', 'aria-label="Eins mehr"'),
+    ('aria-label="${it.ko} 개수"', 'aria-label="${it.ko}的數量"', 'aria-label="Cantidad de ${it.ko}"', 'aria-label="Quantidade de ${it.ko}"', 'aria-label="Quantité : ${it.ko}"', 'aria-label="Anzahl ${it.ko}"'),
+    ('aria-label="${it.ko} 빼기"', 'aria-label="移除${it.ko}"', 'aria-label="Quitar ${it.ko}"', 'aria-label="Remover ${it.ko}"', 'aria-label="Retirer ${it.ko}"', 'aria-label="${it.ko} entfernen"'),
+    ('`낱개 합계 ${fmt(list)}코인`', '`單買合計 ${fmt(list)}寶可幣`', '`Suma por separado: ${fmt(list)} monedas`', '`Soma avulsa: ${fmt(list)} moedas`', '`Total à l’unité : ${fmt(list)} pièces`', '`Summe einzeln: ${fmt(list)} Münzen`'),
+    ('`${only ? "레이드패스만 " : ""}묶음 합계 ${fmt(bund)}코인`',
+     '`${only ? "只算團體戰入場券 · " : ""}組合價合計 ${fmt(bund)}寶可幣`',
+     '`${only ? "Solo pases de incursión · " : ""}Total en lotes: ${fmt(bund)} monedas`',
+     '`${only ? "Só Passes de Reide · " : ""}Total em pacotes: ${fmt(bund)} moedas`',
+     '`${only ? "Passes de Raid seuls · " : ""}Total en lots : ${fmt(bund)} pièces`',
+     '`${only ? "Nur Raid-Pässe · " : ""}Summe in Paketen: ${fmt(bund)} Münzen`'),
+    ('fmt(Math.abs(save)) + "코인"', 'fmt(Math.abs(save)) + "寶可幣"', 'fmt(Math.abs(save)) + " monedas"', 'fmt(Math.abs(save)) + " moedas"', 'fmt(Math.abs(save)) + " pièces"', 'fmt(Math.abs(save)) + " Münzen"'),
+    ('"묶음으로 따로 사는 것보다"', '"和分開買組合相比"', '"frente a comprar los lotes por separado"', '"frente a comprar os pacotes separados"', '"par rapport à l’achat des lots séparément"', '"gegenüber dem Einzelkauf in Paketen"'),
+    ('"묶음으로 따로 사는 게 더 쌈"', '"分開買組合比較便宜"', '"Sale más barato comprar los lotes por separado"', '"Sai mais barato comprar os pacotes separados"', '"Acheter les lots séparément revient moins cher"', '"Pakete einzeln zu kaufen ist günstiger"'),
+    ('"약 " + fmt(Math.round(price * wpc / 10) * 10) + "원"', '"約 " + fmt(price * wpc, wpc < 1 ? 2 : 0)', '"≈ " + fmt(price * wpc, wpc < 1 ? 2 : 0)', '"≈ " + fmt(price * wpc, wpc < 1 ? 2 : 0)', '"≈ " + fmt(price * wpc, wpc < 1 ? 2 : 0)', '"≈ " + fmt(price * wpc, wpc < 1 ? 2 : 0)'),
+    ('`1코인 ${fmt(wpc, 2)}원 기준`', '`以1寶可幣 ${fmt(wpc, wpc < 1 ? 4 : 2)} 計算`', '`a ${fmt(wpc, wpc < 1 ? 4 : 2)} por moneda`', '`a ${fmt(wpc, wpc < 1 ? 4 : 2)} por moeda`', '`à ${fmt(wpc, wpc < 1 ? 4 : 2)} la pièce`', '`bei ${fmt(wpc, wpc < 1 ? 4 : 2)} pro Münze`'),
+    ('"낸 돈과 받은 코인을 넣어 주세요"', '"請輸入付的金額和拿到的寶可幣"', '"Indica lo que pagaste y las monedas que recibiste"', '"Informe o que você pagou e as moedas que recebeu"', '"Indique ce que tu as payé et les pièces reçues"', '"Gib ein, was du bezahlt und wie viele Münzen du bekommen hast"'),
+    ('["레이드 한 판", "프리미엄 배틀패스 1장"]', '["一場團體戰", "特級對戰入場券1張"]', '["Una incursión", "1 Pase de combate prémium"]', '["Uma Reide", "1 Passe de Batalha Premium"]', '["Un Raid", "1 Passe de combat premium"]', '["Ein Raid", "1 Premium-Kampf-Pass"]'),
+    ('["리모트 레이드 한 판", "리모트 레이드패스 1장"]', '["一場遠距團體戰", "遠距團體戰入場券1張"]', '["Una incursión remota", "1 Pase de incursión remota"]', '["Uma Reide a Distância", "1 Passe de Reide a Distância"]', '["Un Raid à distance", "1 Passe de Raid à distance"]', '["Ein Fern-Raid", "1 Fern-Raid-Pass"]'),
+    ('`${fmt(per, 1)}코인 · 약 ${fmt(Math.round(per * wpc))}원`',
+     '`${fmt(per, 1)}寶可幣 · 約 ${fmt(per * wpc, wpc < 1 ? 2 : 0)}`',
+     '`${fmt(per, 1)} monedas · ≈ ${fmt(per * wpc, wpc < 1 ? 2 : 0)}`',
+     '`${fmt(per, 1)} moedas · ≈ ${fmt(per * wpc, wpc < 1 ? 2 : 0)}`',
+     '`${fmt(per, 1)} pièces · ≈ ${fmt(per * wpc, wpc < 1 ? 2 : 0)}`',
+     '`${fmt(per, 1)} Münzen · ≈ ${fmt(per * wpc, wpc < 1 ? 2 : 0)}`'),
+    ('${RAID[k][0]}(${RAID[k][1]})', '${RAID[k][0]}（${RAID[k][1]}）', '${RAID[k][0]} (${RAID[k][1]})', '${RAID[k][0]} (${RAID[k][1]})', '${RAID[k][0]} (${RAID[k][1]})', '${RAID[k][0]} (${RAID[k][1]})'),
+    ('`${fmt(per, 1)}코인`', '`${fmt(per, 1)}寶可幣`', '`${fmt(per, 1)} monedas`', '`${fmt(per, 1)} moedas`', '`${fmt(per, 1)} pièces`', '`${fmt(per, 1)} Münzen`'),
+    ('`3장 묶음(1장 ${fmt(base, 1)}코인)보다 싸요 → 이득`',
+     '`比3張組合（1張 ${fmt(base, 1)}寶可幣）便宜 → 划算`',
+     '`Más barato que el lote de 3 (${fmt(base, 1)} monedas cada uno) → sale a cuenta`',
+     '`Mais barato que o pacote de 3 (${fmt(base, 1)} moedas cada) → vale a pena`',
+     '`Moins cher que le lot de 3 (${fmt(base, 1)} pièces l’unité) → bonne affaire`',
+     '`Günstiger als das 3er-Paket (${fmt(base, 1)} Münzen pro Stück) → lohnt sich`'),
+    ('`3장 묶음(1장 ${fmt(base, 1)}코인)보다 비싸요 → 묶음이 나아요`',
+     '`比3張組合（1張 ${fmt(base, 1)}寶可幣）貴 → 買組合比較好`',
+     '`Más caro que el lote de 3 (${fmt(base, 1)} monedas cada uno) → mejor el lote`',
+     '`Mais caro que o pacote de 3 (${fmt(base, 1)} moedas cada) → melhor o pacote`',
+     '`Plus cher que le lot de 3 (${fmt(base, 1)} pièces l’unité) → mieux vaut le lot`',
+     '`Teurer als das 3er-Paket (${fmt(base, 1)} Münzen pro Stück) → besser das Paket`'),
+    ('"같이 든 아이템은 0코인(덤)으로 치고…',
+     '"其他道具當作0寶可幣（贈品），只計算了團體戰入場券。如果其他道具也會用到，請勾選上面的「其他道具也算進價值」。"',
+     '"Los demás objetos cuentan como 0 monedas (regalo), así que solo se han contado los pases de incursión. Si vas a usar también el resto, marca arriba «Contar también el valor de los demás objetos»."',
+     '"Os outros itens contam como 0 moedas (brinde), então só os Passes de Reide foram contados. Se você também vai usar o resto, marque acima “Contar também o valor dos outros itens”."',
+     '"Les autres objets comptent pour 0 pièce (cadeau) : seuls les Passes de Raid ont été comptés. Si tu utilises aussi le reste, coche « Compter aussi la valeur des autres objets » ci-dessus."',
+     '"Die anderen Items zählen als 0 Münzen (Zugabe), gerechnet wurde nur mit den Raid-Pässen. Wenn du den Rest auch nutzt, setze oben den Haken bei „Wert der anderen Items mitzählen“."'),
+    ('`같이 든 아이템 값(${fmt(rest)}코인, 묶음 기준)을 빼고 계산했어요.…',
+     '`已扣掉其他道具的價值（${fmt(rest)}寶可幣，以組合價計）。取消勾選就只用團體戰入場券計算。`',
+     '`Se ha restado el valor de los demás objetos (${fmt(rest)} monedas, a precio de lote). Desmárcalo para contar solo los pases de incursión.`',
+     '`O valor dos outros itens foi descontado (${fmt(rest)} moedas, a preço de pacote). Desmarque para contar só os Passes de Reide.`',
+     '`La valeur des autres objets a été déduite (${fmt(rest)} pièces, au prix des lots). Décoche pour ne compter que les Passes de Raid.`',
+     '`Der Wert der anderen Items wurde abgezogen (${fmt(rest)} Münzen zu Paketpreisen). Entferne den Haken, um nur mit Raid-Pässen zu rechnen.`'),
+    ('here == null ? "덤"', 'here == null ? "贈品"', 'here == null ? "Regalo"', 'here == null ? "Brinde"', 'here == null ? "Cadeau"', 'here == null ? "Zugabe"'),
+    ('"<span class=lo>역대 최저보다 쌈!</span>"', '"<span class=lo>比歷史最低還便宜！</span>"', '"<span class=lo>¡Por debajo del mínimo histórico!</span>"', '"<span class=lo>Abaixo do mínimo histórico!</span>"', '"<span class=lo>Sous le plus bas historique !</span>"', '"<span class=lo>Unter dem Allzeittief!</span>"'),
+    ('"<span class=lo>역대 최저와 같음</span>"', '"<span class=lo>和歷史最低相同</span>"', '"<span class=lo>Iguala el mínimo histórico</span>"', '"<span class=lo>Iguala o mínimo histórico</span>"', '"<span class=lo>Égale le plus bas historique</span>"', '"<span class=lo>Gleichauf mit dem Allzeittief</span>"'),
+    ('" · 정가가 더 쌈"', '" · 原價比較便宜"', '" · el precio normal es más barato"', '" · o preço normal é mais barato"', '" · le prix normal est moins cher"', '" · Normalpreis ist günstiger"'),
+    ('`${zeros.join(" · ")}: 상점에서 단품으로 안 팔아서 0코인으로 계산했어요(덤).`',
+     '`${zeros.join(" · ")}：商店沒有單賣，所以以0寶可幣計算（贈品）。`',
+     '`${zeros.join(" · ")}: no se vende suelto en la Tienda, así que cuenta como 0 monedas (regalo).`',
+     '`${zeros.join(" · ")}: não é vendido avulso na Loja, então conta como 0 moedas (brinde).`',
+     '`${zeros.join(" · ")} : pas vendu à l’unité en Boutique, donc compté 0 pièce (cadeau).`',
+     '`${zeros.join(" · ")}: im Shop nicht einzeln erhältlich, zählt daher als 0 Münzen (Zugabe).`'),
+    ('data-fx-step="박스 가격"', 'data-fx-step="價格"', 'data-fx-step="Precio"', 'data-fx-step="Preço"', 'data-fx-step="Prix"', 'data-fx-step="Preis"'),
+    ('data-fx-step="구성"', 'data-fx-step="內容"', 'data-fx-step="Contenido"', 'data-fx-step="Conteúdo"', 'data-fx-step="Contenu"', 'data-fx-step="Inhalt"'),
+    ('>이 결과 링크 복사<', '>複製這個結果的連結<', '>Copiar enlace del resultado<', '>Copiar link do resultado<', '>Copier le lien du résultat<', '>Ergebnis-Link kopieren<'),
+    ('<a href="../">도구함</a>', '<a href="/zh/">工具箱</a>', '<a href="/es/">Herramientas</a>', '<a href="/pt/">Ferramentas</a>', '<a href="/fr/">Outils</a>', '<a href="/de/">Tools</a>'),
+    ('>자주 묻는 질문<', '>常見問題<', '>Preguntas frecuentes<', '>Perguntas frequentes<', '>Questions fréquentes<', '>Häufige Fragen<'),
+    ('<summary>포켓몬고 상점 박스의 할인율은 그대로 믿어도 되나요?</summary>', '<summary>寶可夢GO商店禮盒的折扣率可以直接相信嗎？</summary>', '<summary>¿Te puedes fiar del descuento que muestra un pack de la Tienda de Pokémon GO?</summary>', '<summary>Dá para confiar no desconto mostrado em um combo da Loja de Pokémon GO?</summary>', '<summary>Peut-on se fier à la réduction affichée sur une boîte de la Boutique Pokémon GO ?</summary>', '<summary>Kann man dem angezeigten Rabatt einer Shop-Box in Pokémon GO trauen?</summary>'),
+    ('<div>상점이 줄 그어 보여주는 원래 가격은…',
+     '<div>商店劃線顯示的原價，是把裡面的道具一個一個買的價格。但特級對戰入場券買3張組合的話1張是83寶可幣，所以和組合價相比，真正的折扣比較小。</div>',
+     '<div>El precio original tachado que muestra la Tienda es lo que costarían los objetos comprados uno a uno. Pero el lote de 3 Pases de combate prémium sale a 83 monedas cada uno, así que frente a los lotes el descuento real es menor.</div>',
+     '<div>O preço original riscado que a Loja mostra é quanto os itens custariam comprados um a um. Mas o pacote de 3 Passes de Batalha Premium sai a 83 moedas cada, então, frente aos pacotes, o desconto real é menor.</div>',
+     '<div>Le prix d’origine barré affiché en Boutique correspond aux objets achetés un par un. Mais le lot de 3 Passes de combat premium revient à 83 pièces l’unité : comparée aux lots, la vraie réduction est donc plus faible.</div>',
+     '<div>Der durchgestrichene Originalpreis im Shop ist der Preis, wenn du die Items einzeln kaufst. Das 3er-Paket Premium-Kampf-Pässe kostet aber nur 83 Münzen pro Stück – gegenüber Paketen ist der echte Rabatt also kleiner.</div>'),
+    ('<summary>이 계산기에는 무엇을 넣으면 되나요?</summary>', '<summary>這個計算機要輸入什麼？</summary>', '<summary>¿Qué hay que introducir en esta calculadora?</summary>', '<summary>O que eu informo nesta calculadora?</summary>', '<summary>Que faut-il saisir dans ce calculateur ?</summary>', '<summary>Was gebe ich in diesen Rechner ein?</summary>'),
+    ('<div>박스 가격(코인)과 들어 있는 아이템·개수만 넣으면 됩니다.…',
+     '<div>只要輸入禮盒價格（寶可幣）和裡面的道具・數量就可以了。會顯示真正的折扣率、一場團體戰的價格，以及和歷史最低價的比較。輸入付的金額和拿到的寶可幣，還會把禮盒價格換算成實際金額。</div>',
+     '<div>Solo el precio del pack en monedas y los objetos que trae con sus cantidades. Verás el descuento real, lo que cuesta una incursión y la comparación con el precio más bajo que ha tenido. Si indicas lo que pagaste y las monedas que recibiste, también verás el pack en dinero real.</div>',
+     '<div>Só o preço do combo em moedas e os itens que vêm nele com as quantidades. Você vê o desconto real, o custo de uma Reide e a comparação com o menor preço que já teve. Informando o que você pagou e as moedas que recebeu, o combo também aparece em dinheiro real.</div>',
+     '<div>Seulement le prix de la boîte en pièces, et les objets qu’elle contient avec leur quantité. Tu obtiens la vraie réduction, le coût d’un Raid et la comparaison avec le prix le plus bas jamais vu. En indiquant ce que tu as payé et les pièces reçues, tu vois aussi la boîte en argent réel.</div>',
+     '<div>Nur den Preis der Box in Münzen sowie die enthaltenen Items und ihre Anzahl. Du siehst den echten Rabatt, den Preis pro Raid und den Vergleich mit dem bisher günstigsten Preis. Gibst du ein, was du bezahlt und wie viele Münzen du bekommen hast, siehst du die Box auch in echtem Geld.</div>'),
+    ('<summary>레이드패스와 같이 든 다른 아이템은 어떻게 계산하나요?</summary>', '<summary>和團體戰入場券一起的其他道具怎麼計算？</summary>', '<summary>¿Cómo se cuentan los otros objetos que vienen con los pases de incursión?</summary>', '<summary>Como são contados os outros itens que vêm com os Passes de Reide?</summary>', '<summary>Comment sont comptés les autres objets fournis avec les Passes de Raid ?</summary>', '<summary>Wie werden die anderen Items gezählt, die bei den Raid-Pässen dabei sind?</summary>'),
+    ('<div>기본은 레이드패스만 계산하고…',
+     '<div>預設只計算團體戰入場券，孵化器、星星碎片等其他道具當作0寶可幣（贈品）。勾選「其他道具也算進價值」後，其他道具也會算進價值。高級球、招式學習器等商店沒有單賣的道具以0寶可幣計算。</div>',
+     '<div>Por defecto solo se cuentan los pases de incursión; el resto (Incubadoras, Trozos Estrella, etc.) vale 0 monedas, como regalo. Marca «Contar también el valor de los demás objetos» para incluirlos. Los objetos que no se venden sueltos en la Tienda, como las Ultra Balls o las MT, cuentan como 0 monedas.</div>',
+     '<div>Por padrão só os Passes de Reide são contados; o resto (Incubadoras de Ovo, Pedaços de Estrela etc.) vale 0 moedas, como brinde. Marque “Contar também o valor dos outros itens” para incluí-los. Itens que não são vendidos avulsos na Loja, como Ultra Bolas e MTs, contam como 0 moedas.</div>',
+     '<div>Par défaut, seuls les Passes de Raid sont comptés ; le reste (Incubateurs, Morceaux d’Étoile, etc.) vaut 0 pièce, en cadeau. Coche « Compter aussi la valeur des autres objets » pour les inclure. Les objets non vendus à l’unité en Boutique, comme les Hyper Balls et les CT, comptent pour 0 pièce.</div>',
+     '<div>Standardmäßig zählen nur Raid-Pässe; der Rest (Ei-Brutmaschinen, Sternenstücke usw.) zählt als 0 Münzen, also als Zugabe. Mit dem Haken bei „Wert der anderen Items mitzählen“ wird auch der Rest mitgerechnet. Items, die es im Shop nicht einzeln gibt, etwa Hyperbälle und TMs, zählen als 0 Münzen.</div>'),
+    ('<summary>정가와 역대 최저가는 어떤 기준인가요?</summary>', '<summary>原價和歷史最低價的基準是什麼？</summary>', '<summary>¿De dónde salen los precios normales y los mínimos históricos?</summary>', '<summary>De onde vêm os preços normais e os mínimos históricos?</summary>', '<summary>D’où viennent les prix normaux et les plus bas historiques ?</summary>', '<summary>Woher stammen die Normalpreise und die Allzeittiefs?</summary>'),
+    ('<div>정가는 2026년 10월 10일 한국 게임 상점·Web Store 화면 기준으로,…',
+     '<div>原價以2026年10月10日韓國的遊戲內商店・Web Store畫面為準，取商店單買・組合中最便宜的價格。歷史最低是2023年4月（遠距團體戰入場券漲價）之後的商店禮盒中，禮盒價格 ÷ 該道具數量最低的數值，只採用留有日期的實際畫面截圖和活動紀錄。商店禮盒可能因帳號・日期・地區而不同。</div>',
+     '<div>Los precios normales son los de la tienda del juego y la Tienda en línea de Corea a 10 de octubre de 2026, tomando el más barato entre el precio suelto y los lotes. El mínimo histórico es el valor más bajo de precio del pack ÷ cantidad de ese objeto entre los packs de la Tienda desde abril de 2023 (cuando subió el Pase de incursión remota), y solo usa capturas de pantalla con fecha y registros de eventos. Los packs de la Tienda pueden variar según la cuenta, la fecha y la región.</div>',
+     '<div>Os preços normais são os da loja do jogo e da Loja Online da Coreia em 10 de outubro de 2026, usando o mais barato entre o preço avulso e os pacotes. O mínimo histórico é o menor valor de preço do combo ÷ quantidade daquele item entre os combos da Loja desde abril de 2023 (quando o Passe de Reide a Distância ficou mais caro), e usa apenas capturas de tela com data e registros de eventos. Os combos da Loja podem variar conforme a conta, a data e a região.</div>',
+     '<div>Les prix normaux sont ceux de la boutique du jeu et du Magasin en ligne en Corée au 10 octobre 2026, en prenant le moins cher entre le prix à l’unité et les lots. Le plus bas historique est la plus faible valeur de prix de la boîte ÷ quantité de cet objet parmi les boîtes de la Boutique depuis avril 2023 (hausse du Passe de Raid à distance) ; il ne repose que sur des captures d’écran datées et des relevés d’évènements. Les boîtes de la Boutique peuvent varier selon le compte, la date et la région.</div>',
+     '<div>Die Normalpreise stammen aus dem Spiel-Shop und dem Webstore in Korea vom 10. Oktober 2026; verwendet wird der günstigste Einzel- oder Paketpreis. Das Allzeittief ist der niedrigste Wert von Box-Preis ÷ Anzahl dieses Items unter den Shop-Boxen seit April 2023 (Preiserhöhung des Fern-Raid-Passes); dafür zählen nur datierte Screenshots und Event-Aufzeichnungen. Shop-Boxen können je nach Konto, Datum und Region abweichen.</div>'),
+])

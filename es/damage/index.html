@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/damage/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Calculadora de multiplicadores de daño para incursiones de Pokémon GO: tipo, mismo tipo, tiempo atmosférico, Pokémon oscuros, Mega y amistad. Mira qué se multiplica de verdad y qué es una trampa.">
+<link rel="canonical" href="https://shinypokemongo.github.io/es/damage/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/damage/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/damage/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/damage/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/damage/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/damage/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/damage/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/damage/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/damage/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/damage/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiny Collector Tools">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Multiplicadores de daño · Shiny Collector Tools">
+<meta property="og:description" content="Calculadora de multiplicadores de daño para incursiones de Pokémon GO: tipo, mismo tipo, tiempo atmosférico, Pokémon oscuros, Mega y amistad. Mira qué se multiplica de verdad y qué es una trampa.">
+<meta property="og:url" content="https://shinypokemongo.github.io/es/damage/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/damage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Multiplicadores de daño · Shiny Collector Tools", "description": "Calculadora de multiplicadores de daño para incursiones de Pokémon GO: tipo, mismo tipo, tiempo atmosférico, Pokémon oscuros, Mega y amistad. Mira qué se multiplica de verdad y qué es una trampa.", "url": "https://shinypokemongo.github.io/es/damage/", "inLanguage": "es", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto daño extra hace un ataque supereficaz en Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "En Pokémon GO una debilidad es ×1.6, no ×2, y una doble debilidad es ×2.56, no ×4. Tampoco existe el ×0: el caso menos eficaz es ×0.244."}}, {"@type": "Question", "name": "¿Hasta dónde se pueden acumular los multiplicadores de daño en una incursión?", "acceptedAnswer": {"@type": "Answer", "text": "Solo con la debilidad es ×1.6; si sumas mismo tipo, tiempo atmosférico, amistad y Mega, el mismo ataque entra a ×5.3. Activa los interruptores uno a uno para comprobar qué pesa de verdad y qué es una trampa."}}, {"@type": "Question", "name": "¿Que el tiempo potencie un tipo siempre es una ventaja?", "acceptedAnswer": {"@type": "Answer", "text": "Es gratis, pero también potencia los ataques del jefe. Si el tiempo potencia el tipo de ataque del jefe, te debilitas antes. No existe en la Liga Combates GO."}}, {"@type": "Question", "name": "¿Quién recibe el bonus de Megaevolución y la Mejora de equipo, y cuánto?", "acceptedAnswer": {"@type": "Answer", "text": "El +30 % del Mega se lo llevan los otros Entrenadores que combaten contigo, no tú. Con un tipo distinto sigue dando +10 %, y si varios sacan un Mega solo cuenta el más alto. El ×2 de la Mejora de equipo solo se aplica a tu siguiente ataque cargado: llena el indicador con ataques rápidos y toca el círculo azul de abajo a la izquierda."}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+<title>Multiplicadores de daño · Shiny Collector Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0A1020; --surface: #121A30; --surface-2: #1A2442; --line: #2B3A63;
+    --text: #EEF2FB; --dim: #98A6C6; --faint: #8593B8;
+    --hit: #5CC8FF; --hit-deep: #10304A; --warn: #FFC94D; --warn-deep: #3A2F12; --warn-line: #6A5A26;
+    --on-accent: #04202F; --result-top: #123A57; --result-line: #2D6A91; --tip-text: #CFEFFF; --track: rgba(255,255,255,.07);
+    --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F3F7FC; --surface: #FFFFFF; --surface-2: #E9F0F9; --line: #D2DDEC;
+      --text: #111B2E; --dim: #536482; --faint: #586886;
+      --hit: #0A6CA6; --hit-deep: #DDF0FB; --warn: #8F6200; --warn-deep: #FBF0CF; --warn-line: #E6CF8A;
+      --on-accent: #FFFFFF; --result-top: #D3ECFA; --result-line: #A9D3EC; --tip-text: #0B4A70; --track: rgba(20,40,80,.08);
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: normal; overflow-wrap: break-word; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 16px 60px; display: grid; gap: 40px; }
+  a { color: var(--hit); }
+  input, button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--hit); outline-offset: 2px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -26px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .home:hover { border-color: currentColor; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--hit); }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--hit); }
+  .brand a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 14px; color: var(--dim); font-size: 14px; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .about h2 em { font-style: normal; color: var(--hit); }
+  .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+
+  .result { position: sticky; top: 8px; z-index: 3; display: grid; gap: 10px; padding: 16px 18px; border-radius: 18px; background: radial-gradient(120% 120% at 50% 0%, var(--result-top) 0%, var(--surface) 75%); border: 1px solid var(--result-line); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .total .n { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 12vw, 62px); line-height: 1; color: var(--hit); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .total .n small { font-size: .4em; color: var(--dim); margin-left: 4px; letter-spacing: 0; }
+  .total .eg { font-size: 14px; color: var(--dim); text-align: right; }
+  .total .eg b { font-family: var(--mono); color: var(--text); }
+  .chain { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--dim); min-height: 1.6em; }
+  .chain span { padding: 1px 7px; border-radius: 6px; background: var(--track); color: var(--text); white-space: nowrap; }
+  .chain span small { font-family: var(--body); font-weight: 600; font-size: 12.5px; color: var(--dim); margin-right: 4px; }
+  .bars { display: grid; gap: 5px; }
+  .bar { display: grid; grid-template-columns: 44px 1fr; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 700; color: var(--dim); }
+  .bar div { height: 12px; border-radius: 6px; background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 6px; background: var(--faint); }
+  .bar.now i { background: var(--hit); }
+  .maybe { font-size: 13px; padding: 8px 10px; border-radius: 10px; background: var(--warn-deep); border: 1px solid var(--warn-line); color: var(--text); }
+  .maybe b { font-family: var(--mono); color: var(--warn); }
+
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .presets button:hover { border-color: var(--hit); color: var(--hit); }
+
+  .stack { display: grid; gap: 10px; }
+  .item { display: grid; gap: 8px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .item.on { border-color: var(--hit); }
+  .item.extra.on { border-color: var(--warn); }
+  .item .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .item .name { font-family: var(--display); font-weight: 800; font-size: 16px; }
+  .item .name small { font-family: var(--body); font-weight: 600; font-size: 12.5px; color: var(--warn); margin-left: 6px; }
+  .item .mul { font-family: var(--mono); font-weight: 700; font-size: 15px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .item.on .mul { color: var(--hit); } .item.extra.on .mul { color: var(--warn); }
+  .item p { margin: 0; font-size: 13px; color: var(--dim); }
+  .item p b { color: var(--text); }
+  .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opts button { padding: 7px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .opts button b { font-family: var(--mono); margin-left: 4px; color: var(--faint); }
+  .opts button[aria-pressed="true"] { background: var(--hit); border-color: var(--hit); color: var(--on-accent); }
+  .opts button[aria-pressed="true"] b { color: var(--on-accent); }
+  .extra .opts button[aria-pressed="true"] { background: var(--warn); border-color: var(--warn); }
+  .divider { display: grid; gap: 2px; margin-top: 8px; }
+  .divider b { font-family: var(--display); font-weight: 800; color: var(--warn); }
+  .divider span { font-size: 13px; color: var(--dim); }
+
+  nav.go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  .go a.yt b::before { content: "▶ "; color: #FF5A5A; }
+  .go a.bl b::before { content: "▤ "; color: #4CD37A; }
+
+  .rules { display: grid; gap: 10px; }
+  .rule { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+  .rule b.big { font-family: var(--mono); font-size: 20px; line-height: 1.2; color: var(--hit); }
+  .rule b.big small { display: block; font-family: var(--body); font-size: 12.5px; color: var(--dim); font-weight: 600; }
+
+  details { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  summary { padding: 14px 16px; font-family: var(--display); font-weight: 800; cursor: pointer; }
+  .tablewrap { overflow-x: auto; padding: 0 12px 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; color: var(--dim); font-weight: 700; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
+  footer .who b { color: var(--hit); }
+  footer a { display: inline-block; padding: 10px 0; }
+  .sharerow { display: flex; justify-content: flex-end; margin-top: -4px; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq summary { min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
+  .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .sharebtn:hover { border-color: var(--hit); }
+  @media (max-width: 440px) { nav.go { grid-template-columns: 1fr; } .rule { grid-template-columns: 60px 1fr; } .total .eg { text-align: left; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/es/">Herramientas <b>Shiny Collector</b></a><span class="here">Daño en incursiones</span><details class="lang langmenu"><summary aria-label="Language">Español</summary><nav><a href="/damage/" hreflang="ko" lang="ko">한국어</a><a href="/en/damage/" hreflang="en" lang="en">English</a><a href="/ja/damage/" hreflang="ja" lang="ja">日本語</a><a href="/zh/damage/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/damage/" hreflang="es" lang="es" aria-current="page">Español</a><a href="/pt/damage/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/damage/" hreflang="fr" lang="fr">Français</a><a href="/de/damage/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>Multiplicadores de daño</h1>
+  </header>
+
+  <section aria-labelledby="calc-h" style="display:grid;gap:14px">
+    <h2 id="calc-h" class="vh">Calculadora de multiplicadores</h2>
+
+    <div class="result" aria-live="polite" aria-label="Multiplicador actual">
+      <div class="total">
+        <div class="n" id="tot" data-fx-roll="fast">×1.00</div>
+        <div class="eg" id="eg"></div>
+      </div>
+      <div class="chain" id="chain"></div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar"><span>Base</span><div><i id="bar0"></i></div></div>
+        <div class="bar now"><span>Ahora</span><div><i id="bar1"></i></div></div>
+      </div>
+      <div class="maybe" id="maybe" hidden></div>
+    </div>
+
+    <div data-fx-hp="#tot"></div>
+
+    <div class="presets" id="presets" aria-label="Ejemplos rápidos">
+      <button type="button" data-p="none">Quitar todo</button>
+      <button type="button" data-p="solo">En solitario, solo debilidad</button>
+      <button type="button" data-p="video">El combo ×5.3 del vídeo</button>
+      <button type="button" data-p="shadow">Con un Pokémon oscuro</button>
+    </div>
+
+    <div class="stack" id="stack"></div>
+    <div class="sharerow"><button type="button" class="sharebtn" data-fx-share="#stack">Copiar enlace del resultado</button></div>
+  </section>
+
+  <nav class="go" aria-label="Más">
+    <a class="yt" href="https://youtube.com/shorts/oXAEctTHU3A" target="_blank" rel="noopener"><b>6 formas de subir el daño (vídeo en coreano)</b><span>La n.º 1 dura un solo golpe; la n.º 2 se la lleva otro</span></a>
+    <a class="bl" href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><b>Resumen en una página (blog en coreano)</b><span>Guárdalo desde el blog</span></a>
+  </nav>
+
+  <details>
+    <summary>Tipos potenciados en los 7 tiempos atmosféricos</summary>
+    <div class="tablewrap"><table>
+      <tr><th>Tiempo</th><th>Tipos de ataque con +20 % de potencia</th></tr>
+      <tr><td>☀️ Soleado</td><td>Tierra · Fuego · Planta</td></tr>
+      <tr><td>🌤️ Parcialmente nublado</td><td>Normal · Roca</td></tr>
+      <tr><td>☁️ Cielo cubierto</td><td>Lucha · Veneno · Hada</td></tr>
+      <tr><td>🌧️ Lluvioso</td><td>Bicho · Agua · Eléctrico</td></tr>
+      <tr><td>❄️ Nieve</td><td>Acero · Hielo</td></tr>
+      <tr><td>💨 Viento</td><td>Volador · Psíquico · Dragón</td></tr>
+      <tr><td>🌫️ Niebla</td><td>Fantasma · Siniestro</td></tr>
+    </table>
+    <p class="sub" style="margin:10px 4px 0">Parcialmente nublado y Cielo cubierto son los que más se confunden.</p></div>
+  </details>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">Lo que hay que saber antes de acumular</h2>
+    <p class="sub">Cada uno tiene su letra pequeña, más allá del tamaño.</p>
+    <div class="rules">
+      <div class="rule"><b class="big">×2<small>Mejora de equipo</small></b><div>Es el mayor, pero solo se aplica a <b>tu siguiente ataque cargado</b>. No se activa solo: llena el indicador con ataques rápidos y toca el círculo azul de abajo a la izquierda.</div></div>
+      <div class="rule"><b class="big">+30%<small>Mega</small></b><div>Es el mayor bonus permanente, pero se lo llevan <b>los otros Entrenadores que combaten contigo, no tú</b>. Aunque el tipo no coincida con el del Mega, da +10 %. Si varios sacan uno, solo cuenta el más alto.</div></div>
+      <div class="rule"><b class="big">+20%<small>Tiempo</small></b><div>Es gratis, pero <b>también potencia los ataques del jefe.</b> Si el tiempo potencia el tipo de ataque del jefe, te debilitas antes.</div></div>
+      <div class="rule"><b class="big">2.56<small>Doble debilidad</small></b><div>En Pokémon GO una debilidad es ×1.6, no ×2, y una doble debilidad es ×2.56, no ×4. Tampoco existe el ×0: el caso menos eficaz es ×0.244.</div></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">El mismo ataque, <em>×1.6 o ×5.3</em></h2>
+    <p class="lede">Solo con la debilidad es ×1.6; si sumas mismo tipo, tiempo atmosférico, amistad y Mega, el mismo ataque entra a ×5.3. Activa los interruptores uno a uno para ver qué pesa de verdad y qué es una trampa. Solo se incluyen multiplicadores contrastados con fuentes para el vídeo.</p>
+    <h3 class="faqh">Preguntas frecuentes</h3>
+    <details class="faq"><summary>¿Cuánto daño extra hace un ataque supereficaz en Pokémon GO?</summary><div>En Pokémon GO una debilidad es ×1.6, no ×2, y una doble debilidad es ×2.56, no ×4. Tampoco existe el ×0: el caso menos eficaz es ×0.244.</div></details>
+    <details class="faq"><summary>¿Hasta dónde se pueden acumular los multiplicadores de daño en una incursión?</summary><div>Solo con la debilidad es ×1.6; si sumas mismo tipo, tiempo atmosférico, amistad y Mega, el mismo ataque entra a ×5.3. Activa los interruptores uno a uno para comprobar qué pesa de verdad y qué es una trampa.</div></details>
+    <details class="faq"><summary>¿Que el tiempo potencie un tipo siempre es una ventaja?</summary><div>Es gratis, pero también potencia los ataques del jefe. Si el tiempo potencia el tipo de ataque del jefe, te debilitas antes. No existe en la Liga Combates GO.</div></details>
+    <details class="faq"><summary>¿Quién recibe el bonus de Megaevolución y la Mejora de equipo, y cuánto?</summary><div>El +30 % del Mega se lo llevan los otros Entrenadores que combaten contigo, no tú. Con un tipo distinto sigue dando +10 %, y si varios sacan un Mega solo cuenta el más alto. El ×2 de la Mejora de equipo solo se aplica a tu siguiente ataque cargado: llena el indicador con ataques rápidos y toca el círculo azul de abajo a la izquierda.</div></details>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>Shiny Collector</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="/es/">Herramientas</a></div>
+    <div>Multiplicadores de tipo, mismo tipo, tiempo atmosférico y Mega: coinciden tres fuentes (tabla de daño en incursiones de Pokétory, PoGoMate en coreano y Pokémon GO Wiki). Oscuro 1.2: datos del juego. El % del bonus de amistad es una estimación de la comunidad, porque oficialmente solo se indica pequeño/medio/grande. Mejora de equipo ×2: anuncio oficial en coreano. Tajo Supremo: pokemongo.com oficial. Herramienta hecha por fans, sin relación con Nintendo ni Niantic.</div>
+  </footer>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const ITEMS = [
+    { id: "type", name: "Eficacia de tipo", note: "En Pokémon GO no existe el ×0. El caso menos eficaz es ×0.244.",
+      opts: [["Doble debilidad", 2.56], ["Debilidad", 1.6], ["Neutro", 1], ["Resistido", 0.625], ["Doble resistencia", 0.390625], ["Mínimo", 0.244140625]], def: 2 },
+    { id: "stab", name: "Bonus por mismo tipo", note: "Cuando el tipo del ataque coincide con el de tu Pokémon.", opts: [["No", 1], ["Mismo tipo", 1.2]], def: 0 },
+    { id: "weather", name: "Potenciado por el tiempo", note: "<b>También potencia los ataques del jefe.</b> No existe en la Liga Combates GO.", opts: [["No", 1], ["Potenciado", 1.2]], def: 0 },
+    { id: "shadow", name: "Pokémon oscuro", note: "Ataca con ×1.2, pero <b>también recibe ×1.2 de daño</b>.", opts: [["Normal", 1], ["Oscuro", 1.2]], def: 0 },
+    { id: "mega", name: "Megaevolución (de un compañero)", note: "<b>Se lo llevan los otros Entrenadores, no tú.</b> Si varios sacan uno, solo cuenta el más alto.",
+      opts: [["No", 1], ["Otro tipo", 1.1], ["Mismo tipo", 1.3]], def: 0 },
+    { id: "friend", name: "Con un amigo", tag: "estimación", note: "Oficialmente solo se indica pequeño/medio/grande. Forever Friend requiere al menos 180 días.",
+      opts: [["No", 1], ["Buena Amistad", 1.03], ["Gran Amistad", 1.05], ["Ultraamistad", 1.07], ["Amistad sin Igual", 1.1], ["Forever", 1.12]], def: 0 },
+    { id: "zacian", extra: true, name: "Tajo Supremo de Zacian", note: "6 minutos por 5000 Polvos Estelares + 5 Caramelos de Zacian. Solo <b>un Efecto aventura a la vez</b>.", opts: [["No", 1], ["Activo", 1.1]], def: 0 },
+    { id: "party", extra: true, name: "Mejora de equipo", note: "<b>Solo tu siguiente ataque cargado.</b> Llena el indicador y toca el círculo azul de abajo a la izquierda.", opts: [["No", 1], ["Activa", 2]], def: 0 },
+  ];
+  const PRESETS = {
+    none: { type: 2 }, solo: { type: 1, stab: 1 },
+    video: { type: 0, stab: 1, weather: 1, mega: 2, friend: 4 },
+    shadow: { type: 0, stab: 1, weather: 1, mega: 2, friend: 4, shadow: 1 },
+  };
+  const S = Object.fromEntries(ITEMS.map((it) => [it.id, it.def]));
+  const PV = { type: ["2.56", "1.6", "1", "0.625", "0.39", "0.244"], mega: ["0", "1.1", "1.3"], friend: ["0", "good", "great", "ultra", "best", "forever"] };
+  const pval = (it) => PV[it.id] || it.opts.map((o, i) => String(i));
+  const fx = (v) => (v >= 1 ? `×${+v.toFixed(2)}` : `×${+v.toFixed(3)}`);
+  const pct = (v) => (v === 1 ? "—" : v === 2 || v < 1 || v > 1.4 ? fx(v) : `+${Math.round((v - 1) * 100)}%`);
+
+  function build() {
+    let html = "";
+    ITEMS.forEach((it, idx) => {
+      if (it.extra && !ITEMS[idx - 1].extra) html += `<div class="divider"><b>Se muestran aparte</b><span>Nadie ha confirmado que los dos de abajo se multipliquen igual que los de arriba. Por eso no entran en el número grande y se muestran aparte.</span></div>`;
+      html += `<div class="item${it.extra ? " extra" : ""}" id="it-${it.id}"><div class="top"><span class="name">${it.name}${it.tag ? `<small>${it.tag}</small>` : ""}</span><span class="mul"></span></div>
+        <div class="opts" role="group" aria-label="${it.name}">${it.opts.map((o, i) => `<button type="button" id="o-${it.id}-${i}" data-fx-state data-fx-param="${it.id}" data-fx-value="${pval(it)[i]}" data-fx-float="${it.extra ? "#maybe" : "#tot"}" data-id="${it.id}" data-i="${i}">${o[0]}${o[1] !== 1 || it.id === "type" ? `<b>${it.id === "type" ? fx(o[1]) : pct(o[1])}</b>` : ""}</button>`).join("")}</div>
+        <p>${it.note}</p></div>`;
+    });
+    $("stack").innerHTML = html;
+  }
+
+  function render() {
+    let sure = 1, all = 1; const chain = [];
+    ITEMS.forEach((it) => {
+      const [label, v] = it.opts[S[it.id]];
+      const el = $("it-" + it.id), on = v !== 1;
+      el.classList.toggle("on", on);
+      el.querySelector(".mul").textContent = on ? fx(v) : "×1";
+      el.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === S[it.id])));
+      all *= v; if (!it.extra) { sure *= v; if (on) chain.push(`<span><small>${it.id === "type" ? label : ({ stab: "Mismo tipo", weather: "Tiempo", shadow: "Oscuro", mega: "Mega", friend: "Amigo" }[it.id])}</small>${+v.toFixed(3)}</span>`); }
+    });
+    $("tot").innerHTML = `${fx(sure)}`;
+    $("eg").innerHTML = `Un ataque que hacía <b>100</b><br>ahora hace <b>${Math.round(sure * 100).toLocaleString("es-ES")}</b>`;
+    $("chain").innerHTML = chain.length ? chain.join(" × ") : "Activa los de abajo, uno a uno";
+    const scale = Math.max(6, sure);
+    $("bar0").style.width = `${100 / scale}%`; $("bar1").style.width = `${Math.max(1.5, sure / scale * 100)}%`;
+    const extraOn = all !== sure;
+    $("maybe").hidden = !extraOn;
+    if (extraOn) {
+      const names = ITEMS.filter((it) => it.extra && it.opts[S[it.id]][1] !== 1).map((it) => it.name);
+      $("maybe").innerHTML = `Si ${names.join(" y ")} se multiplicaran igual: <b>aprox. ${fx(all)}</b>. ${S.party ? "Mejora de equipo, solo para ese golpe." : "Es un cálculo que nadie ha confirmado."}`;
+    }
+  }
+
+  build();
+  $("stack").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-id]"); if (!b) return;
+    const it = ITEMS.find((x) => x.id === b.dataset.id), i = +b.dataset.i;
+    S[it.id] = it.opts.length === 2 && S[it.id] === i && i === 1 ? 0 : i;
+    render();
+  });
+  $("presets").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    ITEMS.forEach((it) => (S[it.id] = it.def)); Object.assign(S, PRESETS[b.dataset.p]); render();
+  });
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const p = q.get("preset"); if (p && Object.prototype.hasOwnProperty.call(PRESETS, p)) Object.assign(S, PRESETS[p]);
+    ITEMS.forEach((it) => {
+      if (!q.has(it.id)) return;
+      const v = q.get(it.id).trim().toLowerCase(); let i = pval(it).indexOf(v);
+      if (i < 0 && v !== "" && isFinite(+v)) i = it.opts.findIndex((o) => Math.abs(o[1] - +v) < 0.006);
+      if (i >= 0) S[it.id] = i;
+    });
+  })();
+  render();
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

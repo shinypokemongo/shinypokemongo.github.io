@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/mega/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/mega/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/mega/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/mega/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/mega/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/mega/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/mega/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/mega/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/mega/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "メガシンカ GOバトルリーグCP計算機 · 色違いコレクター", "description": "ポケモンGOのメガシンカしたポケモンをGOバトルリーグに出すとCPがいくつに調整されるか。個体値と今のCPから、スーパーリーグ・ハイパーリーグ・マスターリーグのCPとレベル、メガ基準の個体値順位まで。", "url": "https://shinypokemongo.github.io/ja/mega/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "メガシンカしたポケモンのGOバトルリーグでのCPはどう決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "メガの種族値でCPを計算し直します。そのCPがリーグ上限（スーパーリーグ 1,500 · ハイパーリーグ 2,500）を超えると、上限以下になるまでレベルを0.5ずつ下げ、個体値はそのままです。マスターリーグは上限がないので調整しません。公式の説明ではなく、ゲーム内の文（メガレベルの案内）と実機での確認にもとづく方法です。"}}, {"@type": "Question", "name": "この計算機には何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "メガシンカできるポケモンを選び、個体値（こうげき / ぼうぎょ / HP、0〜15）と今のCPを入れてください。CPは通常の姿のCPかメガシンカした姿のCPのどちらかを入れ、レベルがわかるならレベルで入れてもかまいません。スーパーリーグ・ハイパーリーグ・マスターリーグで表示されるCPとレベルが出ます。"}}, {"@type": "Question", "name": "スーパーリーグ用に合わせたポケモンをメガシンカすると、CPは1,500ぴったりになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ぴったりにならないことがあります。レベルが0.5刻みで下がるので、上限の少し下で止まります。通常の姿で1,496だったカラマネロ 1/15/14は、メガでは1,469（レベル24 → 17.5）になります。スーパーリーグ用に合わせた個体でも、メガシンカしたらCPを見直す必要があります。"}}, {"@type": "Question", "name": "メガの姿の個体値1位は、通常の姿の1位と同じですか？", "acceptedAnswer": {"@type": "Answer", "text": "違うことがあります。順位は、同じメガの姿の個体値4,096通りをリーグ上限内でいちばん高いレベルに合わせたときのこうげき×ぼうぎょ×HPの積で付けます。メガは種族値が違うので、通常の姿の1位の個体値とは違うことがあります。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>メガシンカ GOバトルリーグCP計算機 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +191,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">メガのバトルCP</span><nav class="lang" aria-label="Language"><a href="/mega/" hreflang="ko" lang="ko">한국어</a><a href="/en/mega/" hreflang="en" lang="en">English</a><a href="/ja/mega/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">メガのバトルCP</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/mega/" hreflang="ko" lang="ko">한국어</a><a href="/en/mega/" hreflang="en" lang="en">English</a><a href="/ja/mega/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/mega/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/mega/" hreflang="es" lang="es">Español</a><a href="/pt/mega/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/mega/" hreflang="fr" lang="fr">Français</a><a href="/de/mega/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>メガシンカ GOバトルリーグCP計算機</h1>
   </header>
 

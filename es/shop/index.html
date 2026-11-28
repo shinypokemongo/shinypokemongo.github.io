@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<base href="/shop/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Calculadora de packs de la Tienda de Pokémon GO: el descuento real frente a los lotes, lo que cuesta una incursión y el mínimo histórico de cada objeto.">
+<link rel="canonical" href="https://shinypokemongo.github.io/es/shop/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/shop/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/shop/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/shop/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/shop/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/shop/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/shop/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/shop/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/shop/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/shop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiny Collector Tools">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Calculadora de packs de la Tienda · Shiny Collector Tools">
+<meta property="og:description" content="Calculadora de packs de la Tienda de Pokémon GO: el descuento real frente a los lotes, lo que cuesta una incursión y el mínimo histórico de cada objeto.">
+<meta property="og:url" content="https://shinypokemongo.github.io/es/shop/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/shop.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculadora de packs de la Tienda · Shiny Collector Tools", "description": "Calculadora de packs de la Tienda de Pokémon GO: el descuento real frente a los lotes, lo que cuesta una incursión y el mínimo histórico de cada objeto.", "url": "https://shinypokemongo.github.io/es/shop/", "inLanguage": "es", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Te puedes fiar del descuento que muestra un pack de la Tienda de Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "El precio original tachado que muestra la Tienda es lo que costarían los objetos comprados uno a uno. Pero el lote de 3 Pases de combate prémium sale a 83 monedas cada uno, así que frente a los lotes el descuento real es menor."}}, {"@type": "Question", "name": "¿Qué hay que introducir en esta calculadora?", "acceptedAnswer": {"@type": "Answer", "text": "Solo el precio del pack en monedas y los objetos que trae con sus cantidades. Verás el descuento real, lo que cuesta una incursión y la comparación con el precio más bajo que ha tenido. Si indicas lo que pagaste y las monedas que recibiste, también verás el pack en dinero real."}}, {"@type": "Question", "name": "¿Cómo se cuentan los otros objetos que vienen con los pases de incursión?", "acceptedAnswer": {"@type": "Answer", "text": "Por defecto solo se cuentan los pases de incursión; el resto (Incubadoras, Trozos Estrella, etc.) vale 0 monedas, como regalo. Marca «Contar también el valor de los demás objetos» para incluirlos. Los objetos que no se venden sueltos en la Tienda, como las Ultra Balls o las MT, cuentan como 0 monedas."}}, {"@type": "Question", "name": "¿De dónde salen los precios normales y los mínimos históricos?", "acceptedAnswer": {"@type": "Answer", "text": "Los precios normales son los de la tienda del juego y la Tienda en línea de Corea a 10 de octubre de 2026, tomando el más barato entre el precio suelto y los lotes. El mínimo histórico es el valor más bajo de precio del pack ÷ cantidad de ese objeto entre los packs de la Tienda desde abril de 2023 (cuando subió el Pase de incursión remota), y solo usa capturas de pantalla con fecha y registros de eventos. Los packs de la Tienda pueden variar según la cuenta, la fecha y la región."}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+<title>Calculadora de packs de la Tienda · Shiny Collector Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0E1220; --surface: #161C30; --surface-2: #1F2742; --line: #2E3A5E;
+    --text: #F1F4FB; --dim: #A2ABC8; --faint: #8D97B8;
+    --coin: #FFC94D; --coin-deep: #3A2D0C; --mint: #4FE0B0; --mint-deep: #0F3A2E; --rose: #FF6B85; --rose-deep: #3D1520; --sky: #6EB6FF;
+    --on-accent: #1A1200; --track: rgba(255,255,255,.06); --green: var(--mint);
+    --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F5F7FB; --surface: #FFFFFF; --surface-2: #EEF2F9; --line: #D5DCEB;
+      --text: #141A2E; --dim: #55607E; --faint: #5A6482;
+      --coin: #8F6200; --coin-deep: #FFF2D1; --mint: #0A7A59; --mint-deep: #DDF7EE; --rose: #D62F52; --rose-deep: #FFE3E9; --sky: #1A68B5;
+      --on-accent: #FFFFFF; --track: rgba(20,30,60,.06);
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: normal; overflow-wrap: break-word; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 16px; padding-block: 16px 60px; display: grid; gap: 36px; }
+  a { color: var(--sky); }
+  input, button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--coin); outline-offset: 2px; }
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -22px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: inherit; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--coin); }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--coin); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .card { display: grid; gap: 18px; padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .q { display: flex; align-items: baseline; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 16px; }
+  .q i { font-style: normal; font-family: var(--mono); font-size: 13px; color: var(--coin); }
+  .hint { font-size: 13px; color: var(--dim); margin: 0; }
+  .price { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
+  .price img { width: 30px; height: 30px; }
+  .price input { flex: 1; min-width: 0; width: 0; border: 0; background: none; font-family: var(--mono); font-weight: 700; font-size: 24px; padding: 4px 0; }
+  .price input:focus { outline: none; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .chip:hover { border-color: var(--coin); color: var(--text); }
+  .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+  .pick { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--dim); line-height: 1.25; text-align: center; }
+  .pick img { width: 40px; height: 40px; }
+  .pick[aria-pressed="true"] { border-color: var(--coin); background: var(--coin-deep); color: var(--text); }
+  .rows { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+  .row img { width: 40px; height: 40px; }
+  .row .nm { font-weight: 700; font-size: 14px; line-height: 1.3; }
+  .row .nm small { display: block; color: var(--faint); font-weight: 600; font-size: 12.5px; }
+  .step { display: inline-grid; grid-template-columns: 34px 64px 34px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .step button { border: 0; background: var(--surface); font-weight: 800; cursor: pointer; }
+  .step input { width: 64px; border: 0; text-align: center; background: var(--ink); font-family: var(--mono); font-weight: 700; font-size: 16px; }
+  .x { border: 0; background: none; color: var(--faint); font-size: 20px; cursor: pointer; padding: 0 4px; }
+  .only { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; min-height: 40px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface-2); cursor: pointer; }
+  .only:has(input:checked) { border-color: var(--mint); background: var(--mint-deep); }
+  .only input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--mint); cursor: pointer; }
+  .only b { font-family: var(--display); font-weight: 800; font-size: 16px; }
+  .only small { display: block; color: var(--dim); font-size: 12.5px; line-height: 1.45; }
+  .empty { font-size: 13px; color: var(--faint); padding: 10px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+  .mode { display: grid; gap: 10px; }
+  .opt { display: grid; gap: 8px; text-align: left; padding: 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--surface-2); cursor: pointer; transition: opacity .15s, border-color .15s; }
+  .opt .ot { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 16px; }
+  .opt .od { font-size: 12.5px; color: var(--dim); margin-top: -4px; }
+  .opt .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--faint); flex-shrink: 0; }
+  .opt[aria-checked="true"] { border-color: var(--coin); background: var(--coin-deep); }
+  .opt[aria-checked="true"] .dot { border-color: var(--coin); background: var(--coin); box-shadow: inset 0 0 0 3px var(--coin-deep); }
+  .opt[aria-checked="false"] { opacity: .93; }
+  .opt[aria-checked="false"] select, .opt[aria-checked="false"] input { pointer-events: none; }
+  .opt select { cursor: pointer; }
+  .custom { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .custom .price input { font-size: 20px; }
+  .unit { font-size: 14px; font-weight: 700; color: var(--dim); white-space: nowrap; }
+  select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 700; }
+
+  .result { display: grid; gap: 14px; padding: 18px 16px; border-radius: 18px; background: linear-gradient(180deg, var(--coin-deep), var(--surface)); border: 1px solid var(--line); }
+  .big { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .tile { padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 2px; }
+  .tile .k { font-size: 12.5px; color: var(--dim); font-weight: 700; }
+  .tile .v { font-family: var(--mono); font-weight: 700; font-size: 26px; line-height: 1.2; }
+  .tile .s { font-size: 12.5px; color: var(--faint); }
+  .tile.real .v { color: var(--mint); }
+  .tile.game .v { color: var(--dim); text-decoration: line-through; text-decoration-thickness: 2px; }
+  .tile.save .v { color: var(--coin); }
+  .raid { padding: 14px; border-radius: 14px; border: 2px solid var(--mint); background: var(--mint-deep); display: grid; gap: 4px; }
+  .raid.bad { border-color: var(--rose); background: var(--rose-deep); }
+  .raid .v { font-family: var(--mono); font-weight: 700; font-size: 30px; }
+  .raid .k { font-weight: 800; font-size: 14px; }
+  .raid .s { font-size: 13px; color: var(--dim); }
+  .verdict { font-family: var(--display); font-weight: 900; font-size: 18px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: middle; }
+  th { font-size: 12.5px; color: var(--dim); font-weight: 700; }
+  th:first-child, td:first-child { text-align: left; }
+  td { font-family: var(--mono); font-weight: 600; }
+  td .lo { display: block; font-family: var(--body); font-size: 12.5px; color: var(--faint); font-weight: 600; }
+  td.good { color: var(--mint); } td.bad { color: var(--rose); }
+  .note { font-size: 12.5px; color: var(--faint); margin: 0; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(22px, 6vw, 28px); line-height: 1.25; letter-spacing: -.03em; }
+  .about h2 em { font-style: normal; color: var(--coin); }
+  .about p { margin: 0; color: var(--dim); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; font-weight: 700; font-size: 14px; color: var(--text); }
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
+  footer .who b { color: var(--coin); }
+  .card .fx-steps .d { font-size: 12.5px; }
+  .grp { display: grid; gap: 18px; }
+  footer a { display: inline-block; padding: 10px 0; }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .faqh { margin: 8px 0 0; font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--dim); }
+  .faq { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .faq summary { font-family: var(--display); font-weight: 800; cursor: pointer; min-height: 44px; box-sizing: border-box; padding: 11px 14px; font-size: 15px; line-height: 1.45; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; line-height: 1.65; }
+  .sharebtn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .sharebtn:hover { border-color: var(--coin); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (max-width: 420px) { .row { grid-template-columns: 36px 1fr auto; } .row .x { grid-column: 3; grid-row: 1; justify-self: end; } .row .step { grid-column: 1 / -1; justify-self: end; } }
+  .opt[data-mode="list"] { display: none; }
+  .custom { grid-template-columns: 1fr; }
+  .pick { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/es/">Herramientas <b>Shiny Collector</b></a><span class="here">Tienda</span><details class="lang langmenu"><summary aria-label="Language">Español</summary><nav><a href="/shop/" hreflang="ko" lang="ko">한국어</a><a href="/en/shop/" hreflang="en" lang="en">English</a><a href="/ja/shop/" hreflang="ja" lang="ja">日本語</a><a href="/zh/shop/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/shop/" hreflang="es" lang="es" aria-current="page">Español</a><a href="/pt/shop/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/shop/" hreflang="fr" lang="fr">Français</a><a href="/de/shop/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>Calculadora de packs de la Tienda</h1>
+  </header>
+
+  <section aria-labelledby="in-h">
+    <h2 id="in-h" class="vh">Datos del pack</h2>
+    <div class="card" data-fx-steps>
+      <div class="grp" data-fx-step="Precio">
+      <div class="presets" aria-label="Cargar un ejemplo">
+        <span class="hint" style="align-self:center">Ejemplos</span>
+        <button class="chip" data-preset="outing">Pack Exploración 2825</button>
+        <button class="chip" data-preset="hyper">Pack Incursión Ultraespecial 5425</button>
+        <button class="chip" data-preset="remotebox">Pack Incursión Remota 500</button>
+        <button class="chip" data-preset="cday">Pack Día de la Comunidad 1350</button>
+        <button class="chip" data-preset="clear">Vaciar</button>
+      </div>
+      <div class="q"><i>1</i>Precio del pack</div>
+      <label class="price"><img src="ic/coin.webp" alt=""><input id="price" data-fx-state type="number" inputmode="numeric" min="0" placeholder="monedas" aria-label="Precio del pack (monedas)"></label>
+      </div>
+      <div class="grp" data-fx-step="Contenido">
+      <div class="q"><i>2</i>Qué incluye <span class="hint">toca para añadir y pon la cantidad</span></div>
+      <div class="palette" id="palette"></div>
+      <div class="rows" id="rows"></div>
+      <label class="only" id="onlyWrap" hidden><input type="checkbox" id="extra" data-fx-state data-fx-param="extra"><span><b>Contar también el valor de los demás objetos</b><small>Por defecto solo se cuentan los pases de incursión; el resto (Incubadoras, Trozos Estrella, etc.) vale 0 monedas, como regalo. Márcalo si de verdad vas a usar también lo demás.</small></span></label>
+      </div>
+      <input type="hidden" id="modeState" data-fx-state>
+      <div class="q"><i>3</i>¿Cuánto pagaste por las monedas? <span class="hint">para pasarlo a dinero real</span></div>
+      <div class="mode" role="radiogroup" aria-label="Cómo convertir">
+        <div class="opt" data-mode="list" role="radio" tabindex="0">
+          <span class="ot"><span class="dot"></span>Elegir de la lista (Corea)</span>
+          <span class="od">Lotes de monedas de la Tienda en línea y la tienda del juego (KRW)</span>
+          <select id="src" data-fx-state aria-label="Dónde compraste las monedas"></select>
+        </div>
+        <div class="opt" data-mode="custom" role="radio" tabindex="0">
+          <span class="ot"><span class="dot"></span>Escribe lo que pagaste</span>
+          <span class="od">El dinero que pagaste de verdad y las monedas que recibiste (ofertas y extras incluidos)</span>
+          <span class="custom">
+            <label class="price"><input id="cWon" data-fx-state type="number" inputmode="numeric" min="0" placeholder="pagado" aria-label="Importe pagado"><span class="unit">por</span></label>
+            <label class="price"><img src="ic/coin.webp" alt=""><input id="cCoin" data-fx-state type="number" inputmode="numeric" min="0" placeholder="monedas" aria-label="Monedas recibidas"><span class="unit">monedas</span></label>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="out-h" id="out" hidden>
+    <h2 id="out-h" class="vh">Resultados</h2>
+    <div class="result">
+      <div class="big">
+        <div class="tile game"><span class="k">Descuento que muestra la Tienda</span><span class="v" id="gOff" data-fx-roll>–</span><span class="s" id="gSub"></span></div>
+        <div class="tile real"><span class="k">Descuento real frente a los lotes</span><span class="v" id="rOff" data-fx-roll>–</span><span class="s" id="rSub"></span></div>
+        <div class="tile save"><span class="k">Monedas ahorradas</span><span class="v" id="save" data-fx-roll>–</span><span class="s" id="saveSub"></span></div>
+        <div class="tile"><span class="k">El pack en dinero real</span><span class="v" id="won" data-fx-roll>–</span><span class="s" id="wonSub"></span></div>
+      </div>
+      <div id="raids" data-fx-roll style="display:grid;gap:10px"></div>
+      <div style="overflow-x:auto">
+        <table id="tbl"><thead><tr><th>Objeto</th><th>Por unidad en este pack</th><th>Precio normal por unidad</th><th>Mínimo histórico</th></tr></thead><tbody></tbody></table>
+      </div>
+      <p class="note" id="zeroNote" hidden></p>
+      <div class="sharerow"><button type="button" class="sharebtn" data-fx-share=".card">Copiar enlace del resultado</button></div>
+      <p class="note">Por unidad en este pack = el descuento del pack repartido según el valor de cada objeto. Precio normal por unidad = el más barato entre el precio suelto y los lotes de la Tienda. Mínimo histórico = el valor más bajo de precio del pack ÷ cantidad de ese objeto entre los packs de la Tienda desde abril de 2023 (cuando subió el Pase de incursión remota), con los demás objetos como regalo, y la fecha de una captura de pantalla real. Se excluyen los packs que parecían exclusivos de una región.</p>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">El «46% OFF» de la Tienda, ¿es <em>real</em>?</h2>
+    <p>El precio original tachado que muestra la Tienda es lo que costarían los objetos comprados <b>uno a uno</b>. Pero el lote de 3 Pases de combate prémium sale a 83 monedas cada uno, así que frente a los lotes el descuento real es menor. Indica el precio y el contenido del pack para ver el descuento real, lo que cuesta una incursión y la comparación con el precio más bajo que ha tenido.</p>
+    <p>Los precios normales se comprobaron directamente en la tienda del juego y la Tienda en línea (Corea) el 10 de octubre de 2026. Los mínimos históricos solo usan capturas de pantalla con fecha y registros de eventos.</p>
+    <h3 class="faqh">Preguntas frecuentes</h3>
+    <details class="faq"><summary>¿Te puedes fiar del descuento que muestra un pack de la Tienda de Pokémon GO?</summary><div>El precio original tachado que muestra la Tienda es lo que costarían los objetos comprados uno a uno. Pero el lote de 3 Pases de combate prémium sale a 83 monedas cada uno, así que frente a los lotes el descuento real es menor.</div></details>
+    <details class="faq"><summary>¿Qué hay que introducir en esta calculadora?</summary><div>Solo el precio del pack en monedas y los objetos que trae con sus cantidades. Verás el descuento real, lo que cuesta una incursión y la comparación con el precio más bajo que ha tenido. Si indicas lo que pagaste y las monedas que recibiste, también verás el pack en dinero real.</div></details>
+    <details class="faq"><summary>¿Cómo se cuentan los otros objetos que vienen con los pases de incursión?</summary><div>Por defecto solo se cuentan los pases de incursión; el resto (Incubadoras, Trozos Estrella, etc.) vale 0 monedas, como regalo. Marca «Contar también el valor de los demás objetos» para incluirlos. Los objetos que no se venden sueltos en la Tienda, como las Ultra Balls o las MT, cuentan como 0 monedas.</div></details>
+    <details class="faq"><summary>¿De dónde salen los precios normales y los mínimos históricos?</summary><div>Los precios normales son los de la tienda del juego y la Tienda en línea de Corea a 10 de octubre de 2026, tomando el más barato entre el precio suelto y los lotes. El mínimo histórico es el valor más bajo de precio del pack ÷ cantidad de ese objeto entre los packs de la Tienda desde abril de 2023 (cuando subió el Pase de incursión remota), y solo usa capturas de pantalla con fecha y registros de eventos. Los packs de la Tienda pueden variar según la cuenta, la fecha y la región.</div></details>
+    <div class="links">
+      <a href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1" target="_blank" rel="noopener"><svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true"><rect width="26" height="18" rx="5" fill="#FF0033"/><path d="M10.5 5v8l7-4z" fill="#fff"/></svg>YouTube (coreano)</a>
+      <a href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="5" fill="#03C75A"/><path d="M6 5h2.6l3 4.6V5H14v10h-2.6l-3-4.6V15H6z" fill="#fff"/></svg>Blog (coreano)</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>Shiny Collector</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="/es/">Herramientas</a></div>
+    <div>Precios normales y de las monedas: tienda del juego y Tienda en línea de Pokémon GO (Corea, 10/10/2026). Los packs de la Tienda pueden variar según la cuenta, la fecha y la región. Los objetos que no se venden sueltos en la Tienda, como las Ultra Balls o las MT, cuentan como 0 monedas. Herramienta hecha por fans, sin relación con Nintendo ni Niantic.</div>
+  </footer>
+</div>
+
+<script>
+  const ITEMS = [
+    { k: "pass", ko: "Pase de combate prémium", single: 100, b: [[3, 250]] },
+    { k: "remote", ko: "Pase de incursión remota", single: 195, b: [[3, 525]] },
+    { k: "incubator", ko: "Incubadora", single: 150, b: [] },
+    { k: "super", ko: "Super­incubadora", single: 200, b: [] },
+    { k: "luckyegg", ko: "Huevo Suerte", single: 80, b: [[8, 500]] },
+    { k: "starpiece", ko: "Trozo Estrella", single: 100, b: [[8, 640]] },
+    { k: "incense", ko: "Incienso", single: 40, b: [[8, 250]] },
+    { k: "lure", ko: "Módulo Cebo", single: 100, b: [[8, 680]] },
+    { k: "lure_glacial", ko: "Módulo Cebo especial", sub: "Glaciar · Musgoso · Magnético · Lluvioso", single: 180, b: [] },
+    { k: "mushroom", ko: "Maxiseta", single: 400, b: [[3, 1000]] },
+    { k: "mppack", ko: "Pack de Partículas Max", single: 150, b: [[3, 425]] },
+    { k: "maxrevive", ko: "Revivir Máximo", single: 30, b: [], sub: "6 por 180" },
+    { k: "maxpotion", ko: "Poción Máxima", single: 20, b: [], sub: "10 por 200" },
+    { k: "pokeball", ko: "Poké Ball", single: 5, b: [[100, 460], [200, 800]], sub: "20 por 100" },
+    { k: "ultraball", ko: "Ultra Ball", single: 0, b: [] },
+    { k: "poffin", ko: "Pokocho", single: 100, b: [] },
+    { k: "radar", ko: "Radar Rocket", single: 200, b: [] },
+    { k: "bagup", ko: "Aumento de espacio (Bolsa)", single: 200, b: [] },
+    { k: "boxup", ko: "Almacena­miento de Pokémon", single: 200, b: [] },
+    { k: "tm_fast", ko: "MT de ataque rápido", single: 0, b: [] },
+    { k: "tm_charged", ko: "MT de ataque cargado", single: 0, b: [] },
+    { k: "elite_fast", ko: "MT élite de ataque rápido", single: 0, b: [] },
+    { k: "elite_charged", ko: "MT élite de ataque cargado", single: 0, b: [] },
+  ];
+  const LOWEST = {
+    pass: { v: 54.8, when: "2024.4~2026.8" }, remote: { v: 150, when: "2023.5~2026.7" }, incubator: { v: 87.5, when: "2023.11" },
+    super: { v: 79.8, when: "2024.9~12" }, luckyegg: { v: 65, when: "2026.7" }, starpiece: { v: 75, when: "2023.6~2025.11" },
+    incense: { v: 65, when: "2024.3" }, lure: { v: 120, when: "2023.8" }, mushroom: { v: 325, when: "2026.7" },
+    mppack: { v: 275, when: "2026.8" }, maxrevive: { v: 43.3, when: "2023.8" }, maxpotion: { v: 43.3, when: "2023.8" },
+    pokeball: { v: 5, when: "2023.8" }, ultraball: { v: 5.5, when: "2024.4~8" }, poffin: { v: 75, when: "2023.6" },
+    radar: { v: 231.7, when: "2023.5" }, bagup: { v: 399, when: "2024.9~12" }, boxup: { v: 399, when: "2024.9~12" },
+    tm_fast: { v: 220, when: "2023.8~11" }, tm_charged: { v: 220, when: "2023.8~11" },
+    elite_fast: { v: 1075, when: "2024.8~2025.5" }, elite_charged: { v: 1075, when: "2024.8~2025.5" },
+  };
+  const SRC = [
+    ["Web Store ₩111,000 → 15,500", 111000 / 15500], ["Web Store ₩45,000 → 5,600", 45000 / 5600],
+    ["Web Store ₩22,000 → 2,700", 22000 / 2700], ["Web Store ₩11,000 → 1,300", 11000 / 1300],
+    ["Web Store ₩5,500 → 600", 5500 / 600], ["Web Store ₩1,100 → 110", 1100 / 110],
+    ["Tienda del juego ₩111,000 → 14,500", 111000 / 14500], ["Tienda del juego ₩45,000 → 5,200", 45000 / 5200],
+    ["Tienda del juego ₩22,000 → 2,500", 22000 / 2500], ["Tienda del juego ₩11,000 → 1,200", 11000 / 1200],
+    ["Tienda del juego ₩5,500 → 500", 5500 / 500], ["Tienda del juego ₩1,100 → 100", 1100 / 100],
+  ];
+  const PRESETS = {
+    outing: [2825, { pass: 40, starpiece: 5, incubator: 5 }],
+    hyper: [5425, { pass: 99, starpiece: 2, tm_fast: 2, tm_charged: 2 }],
+    remotebox: [500, { remote: 3, luckyegg: 1 }],
+    cday: [1350, { ultraball: 50, super: 5, elite_charged: 1, luckyegg: 5 }],
+  };
+  const BY = Object.fromEntries(ITEMS.map((it) => [it.k, it]));
+  const unit = (it) => it.single === 0 ? 0 : Math.min(it.single, ...it.b.map(([n, c]) => c / n));
+  const fmt = (v, d = 0) => v.toLocaleString("es-ES", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const cnt = {};
+  const $ = (id) => document.getElementById(id);
+
+  const pal = $("palette");
+  ITEMS.forEach((it) => {
+    const b = document.createElement("button");
+    b.className = "pick"; b.dataset.k = it.k; b.id = "pk-" + it.k; b.setAttribute("data-fx-state", ""); b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<img src="ic/${it.k}.webp" alt="">${it.ko}`;
+    b.onclick = () => { if (cnt[it.k]) delete cnt[it.k]; else cnt[it.k] = 1; draw(); if (cnt[it.k]) { const i = document.querySelector(`#rows [data-k="${it.k}"] input`); i && i.select(); } };
+    pal.appendChild(b);
+  });
+  SRC.forEach(([l], i) => { const o = document.createElement("option"); o.value = i; o.textContent = l; $("src").appendChild(o); });
+  let mode = "list";
+  const wpcNow = () => {
+    if (mode === "list") return SRC[+$("src").value][1];
+    const w = parseFloat($("cWon").value), c = parseFloat($("cCoin").value);
+    return w > 0 && c > 0 ? w / c : null;
+  };
+  const setMode = (m, focus) => {
+    mode = m;
+    document.querySelectorAll(".opt").forEach((b) => {
+      const on = b.dataset.mode === m;
+      b.setAttribute("aria-checked", on ? "true" : "false");
+      b.querySelectorAll("select, input").forEach((x) => (x.disabled = !on));
+    });
+    $("modeState").value = m;
+    if (!linkMode) try { localStorage.setItem("shopcalc-es-mode", m); } catch (e) {}
+    if (focus && m === "custom") $("cWon").focus();
+    calc();
+  };
+  document.querySelectorAll(".opt").forEach((b) => {
+    b.addEventListener("click", () => { if (mode !== b.dataset.mode) setMode(b.dataset.mode, true); });
+    b.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === b) { e.preventDefault(); setMode(b.dataset.mode, true); } });
+  });
+  document.querySelectorAll(".opt label, .opt select, .opt input").forEach((x) => x.addEventListener("click", (e) => e.stopPropagation()));
+  ["cWon", "cCoin"].forEach((id) => $(id).oninput = () => { try { localStorage.setItem("shopcalc-es-" + id, $(id).value); } catch (e) {} calc(); });
+  try { ["cWon", "cCoin"].forEach((id) => { const v = localStorage.getItem("shopcalc-es-" + id); if (v) $(id).value = v; }); } catch (e) {}
+  try { const s = localStorage.getItem("shopcalc-es-src"); if (s && SRC[+s]) $("src").value = s; } catch (e) {}
+  $("src").onchange = () => { try { localStorage.setItem("shopcalc-es-src", $("src").value); } catch (e) {} calc(); };
+  let startMode = "custom";
+  $("price").oninput = calc;
+  $("extra").onchange = calc;
+  document.querySelectorAll("[data-preset]").forEach((b) => b.onclick = () => {
+    for (const k in cnt) delete cnt[k];
+    if (b.dataset.preset === "clear") { $("price").value = ""; }
+    else { const [p, c] = PRESETS[b.dataset.preset]; $("price").value = p; Object.assign(cnt, c); }
+    draw();
+  });
+
+  function draw() {
+    pal.querySelectorAll(".pick").forEach((b) => b.setAttribute("aria-pressed", cnt[b.dataset.k] ? "true" : "false"));
+    const rows = $("rows"); rows.innerHTML = "";
+    const keys = ITEMS.map((i) => i.k).filter((k) => cnt[k]);
+    if (!keys.length) rows.innerHTML = '<div class="empty">Toca arriba los objetos que trae el pack</div>';
+    keys.forEach((k) => {
+      const it = BY[k], r = document.createElement("div");
+      r.className = "row"; r.dataset.k = k;
+      r.innerHTML = `<img src="ic/${k}.webp" alt=""><div class="nm">${it.ko}<small>${it.single ? "Normal: " + fmt(unit(it), 1).replace(/[.,]0$/, "") + " monedas/ud." : "No se vende suelto · cuenta como 0"}</small></div>
+        <div class="step"><button aria-label="Uno menos">−</button><input id="n-${k}" data-fx-state type="number" inputmode="numeric" min="1" value="${cnt[k]}" aria-label="Cantidad de ${it.ko}"><button aria-label="Uno más">+</button></div>
+        <button class="x" aria-label="Quitar ${it.ko}">×</button>`;
+      const [m, inp, p] = r.querySelectorAll(".step > *");
+      m.onclick = () => { cnt[k] = Math.max(1, (cnt[k] || 1) - 1); inp.value = cnt[k]; calc(); };
+      p.onclick = () => { cnt[k] = (cnt[k] || 0) + 1; inp.value = cnt[k]; calc(); };
+      inp.oninput = () => { const v = parseInt(inp.value, 10); if (v > 0) { cnt[k] = v; calc(); } };
+      r.querySelector(".x").onclick = () => { delete cnt[k]; draw(); };
+      rows.appendChild(r);
+    });
+    calc();
+  }
+
+  function calc() {
+    const price = parseFloat($("price").value);
+    const keys = ITEMS.map((i) => i.k).filter((k) => cnt[k]);
+    const out = $("out");
+    if (!(price > 0) || !keys.length) { out.hidden = true; return; }
+    out.hidden = false;
+    const wpc = wpcNow();
+    const isRaid = (k) => k === "pass" || k === "remote";
+    $("onlyWrap").hidden = !(keys.some(isRaid) && keys.some((k) => !isRaid(k)));
+    const only = !$("onlyWrap").hidden && !$("extra").checked;
+    const used = (k) => !only || isRaid(k);
+    let list = 0, bund = 0; const zeros = [];
+    keys.forEach((k) => { const it = BY[k]; list += cnt[k] * it.single; if (used(k)) bund += cnt[k] * unit(it); if (!it.single) zeros.push(it.ko); });
+    const gOff = list > 0 ? 1 - price / list : null, rOff = bund > 0 ? 1 - price / bund : null;
+    $("gOff").textContent = gOff == null ? "–" : fmt(gOff * 100) + "%";
+    $("gSub").textContent = list > 0 ? `Suma por separado: ${fmt(list)} monedas` : "";
+    $("rOff").textContent = rOff == null ? "–" : fmt(rOff * 100) + "%";
+    $("rSub").textContent = bund > 0 ? `${only ? "Solo pases de incursión · " : ""}Total en lotes: ${fmt(bund)} monedas` : "";
+    const save = bund - price;
+    $("save").textContent = (save >= 0 ? "" : "−") + fmt(Math.abs(save)) + " monedas";
+    $("save").style.color = save >= 0 ? "" : "var(--rose)";
+    $("saveSub").textContent = save >= 0 ? "frente a comprar los lotes por separado" : "Sale más barato comprar los lotes por separado";
+    $("won").textContent = wpc ? "≈ " + fmt(price * wpc, wpc < 1 ? 2 : 0) : "–";
+    $("wonSub").textContent = wpc ? `a ${fmt(wpc, wpc < 1 ? 4 : 2)} por moneda` : "Indica lo que pagaste y las monedas que recibiste";
+
+    const RAID = { pass: ["Una incursión", "1 Pase de combate prémium"], remote: ["Una incursión remota", "1 Pase de incursión remota"] };
+    const raids = $("raids"); raids.innerHTML = "";
+    ["pass", "remote"].filter((k) => cnt[k]).forEach((k) => {
+      const base = unit(BY[k]), rest = bund - cnt[k] * base, per = (price - rest) / cnt[k];
+      const d = document.createElement("div");
+      d.className = "raid" + (per >= base ? " bad" : "");
+      d.innerHTML = `<span class="k">${RAID[k][0]} (${RAID[k][1]})</span>
+        <span class="v">${wpc ? `${fmt(per, 1)} monedas · ≈ ${fmt(per * wpc, wpc < 1 ? 2 : 0)}` : `${fmt(per, 1)} monedas`}</span>
+        <span class="verdict">${per < base ? `Más barato que el lote de 3 (${fmt(base, 1)} monedas cada uno) → sale a cuenta` : `Más caro que el lote de 3 (${fmt(base, 1)} monedas cada uno) → mejor el lote`}</span>
+        <span class="s">${only ? "Los demás objetos cuentan como 0 monedas (regalo), así que solo se han contado los pases de incursión. Si vas a usar también el resto, marca arriba «Contar también el valor de los demás objetos»." : rest > 0 ? `Se ha restado el valor de los demás objetos (${fmt(rest)} monedas, a precio de lote). Desmárcalo para contar solo los pases de incursión.` : ""}</span>`;
+      raids.appendChild(d);
+    });
+
+    const tb = $("tbl").tBodies[0]; tb.innerHTML = "";
+    keys.forEach((k) => {
+      const it = BY[k], u = unit(it), here = bund > 0 && u > 0 && used(k) ? u * price / bund : null, lo = LOWEST[k];
+      const tr = document.createElement("tr");
+      const cls = here != null ? (here < u ? "good" : "bad") : "";
+      tr.innerHTML = `<td style="font-family:var(--body);font-weight:700">${it.ko} ×${fmt(cnt[k])}</td>
+        <td class="${cls}">${here == null ? "Regalo" : fmt(here, 1)}${lo && price / cnt[k] < lo.v - 0.05 ? "<span class=lo>¡Por debajo del mínimo histórico!</span>" : lo && Math.abs(price / cnt[k] - lo.v) <= 0.05 ? "<span class=lo>Iguala el mínimo histórico</span>" : ""}</td><td>${u > 0 ? fmt(u, 1) : "–"}</td>
+        <td>${lo ? fmt(lo.v, 1) + `<span class="lo">${lo.when}${u > 0 && lo.v >= u ? " · el precio normal es más barato" : ""}</span>` : "–"}</td>`;
+      tb.appendChild(tr);
+    });
+    const zn = $("zeroNote");
+    zn.hidden = !zeros.length;
+    zn.textContent = zeros.length ? `${zeros.join(" · ")}: no se vende suelto en la Tienda, así que cuenta como 0 monedas (regalo).` : "";
+  }
+  let linkMode = false;
+  (() => {
+    let q; try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    const num = (k) => { const v = +(q.get(k) || "").replace(/,/g, ""); return isFinite(v) && v > 0 ? v : 0; };
+    ITEMS.forEach((it) => { const n = Math.floor(num(it.k)); if (n > 0) cnt[it.k] = n; });
+    if (num("price")) $("price").value = num("price");
+    if (num("won") && num("coin")) { $("cWon").value = num("won"); $("cCoin").value = num("coin"); startMode = "custom"; linkMode = true; }
+  })();
+  setMode(startMode);
+  linkMode = false;
+  draw();
+
+  document.querySelectorAll("[data-preset]").forEach((chip) => chip.addEventListener("click", () => {
+    if (!window.FX || chip.dataset.preset === "clear") return;
+    const cr = chip.getBoundingClientRect();
+    const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; };
+    document.querySelectorAll("#rows .row").forEach((row, i) => {
+      const k = row.dataset.k, pick = pal.querySelector(`.pick[data-k="${k}"]`);
+      const to = seen(row) ? row.querySelector("img") : pick && seen(pick) ? pick.querySelector("img") : null;
+      if (!to) { FX.pop(row); return; }
+      to.style.visibility = "hidden";
+      setTimeout(() => {
+        const img = document.createElement("img"); img.src = `ic/${k}.webp`; img.alt = "";
+        Object.assign(img.style, { position: "fixed", left: cr.left + cr.width / 2 - 16 + "px", top: cr.top + cr.height / 2 - 16 + "px", width: "32px", height: "32px", opacity: "0", pointerEvents: "none" });
+        document.body.appendChild(img);
+        FX.fly(img, to, { ms: 560 }).then(() => { to.style.visibility = ""; img.remove(); if (to !== row.querySelector("img")) FX.pop(row); });
+      }, i * 90);
+    });
+  }));
+  const modeState = $("modeState");
+  document.querySelector("[data-fx-share]").addEventListener("click", () => { modeState.value = mode; });
+  modeState.addEventListener("change", () => { const m = modeState.value, o = document.querySelector(`.opt[data-mode="${m}"]`); if (o && m !== mode && getComputedStyle(o).display !== "none") setMode(m); });
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

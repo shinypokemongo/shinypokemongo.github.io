@@ -35,7 +35,12 @@
   const T = {
     ko: { undo: '되돌리기', copied: '링크를 복사했어요', boss: '레이드 보스', hit: '공격!', heal: 'HP 다시 채우기', base: '맨몸 100 기준', loading: '불러오는 중…', share: '이 결과 링크 복사', shareFail: '주소창의 링크를 복사해 주세요', hold: '꾹 누르고 있으세요', lv: 'Lv' },
     en: { undo: 'Undo', copied: 'Link copied', boss: 'Raid boss', hit: 'Attack!', heal: 'Refill HP', base: 'Base hit = 100', loading: 'Loading…', share: 'Copy link to this result', shareFail: 'Copy the link from the address bar', hold: 'Keep holding', lv: 'Lv' },
-    ja: { undo: '元に戻す', copied: 'リンクをコピーしました', boss: 'レイドボス', hit: 'こうげき！', heal: 'HPを戻す', base: '素の100が基準', loading: '読み込み中…', share: 'この結果のリンクをコピー', shareFail: 'アドレスバーのリンクをコピーしてください', hold: '長押ししてください', lv: 'Lv' }
+    ja: { undo: '元に戻す', copied: 'リンクをコピーしました', boss: 'レイドボス', hit: 'こうげき！', heal: 'HPを戻す', base: '素の100が基準', loading: '読み込み中…', share: 'この結果のリンクをコピー', shareFail: 'アドレスバーのリンクをコピーしてください', hold: '長押ししてください', lv: 'Lv' },
+    zh: { undo: '復原', copied: '已複製連結', boss: '團體戰頭目', hit: '攻擊！', heal: '補滿HP', base: '以基本100為準', loading: '載入中…', share: '複製這個結果的連結', shareFail: '請複製網址列的連結', hold: '請繼續按住', lv: 'Lv' },
+    es: { undo: 'Deshacer', copied: 'Enlace copiado', boss: 'Jefe de incursión', hit: '¡Atacar!', heal: 'Recuperar PS', base: 'Golpe base = 100', loading: 'Cargando…', share: 'Copiar enlace del resultado', shareFail: 'Copia el enlace de la barra de direcciones', hold: 'Sigue manteniendo', lv: 'Nv.' },
+    pt: { undo: 'Desfazer', copied: 'Link copiado', boss: 'Chefe de Reide', hit: 'Atacar!', heal: 'Recuperar PS', base: 'Golpe base = 100', loading: 'Carregando…', share: 'Copiar link do resultado', shareFail: 'Copie o link da barra de endereços', hold: 'Continue segurando', lv: 'Nv.' },
+    fr: { undo: 'Annuler', copied: 'Lien copié', boss: 'Boss de raid', hit: 'Attaque !', heal: 'Restaurer les PV', base: 'Coup de base = 100', loading: 'Chargement…', share: 'Copier le lien du résultat', shareFail: 'Copiez le lien dans la barre d’adresse', hold: 'Continuez d’appuyer', lv: 'N.' },
+    de: { undo: 'Rückgängig', copied: 'Link kopiert', boss: 'Raid-Boss', hit: 'Angriff!', heal: 'KP auffüllen', base: 'Basis-Treffer = 100', loading: 'Lädt …', share: 'Ergebnis-Link kopieren', shareFail: 'Kopiere den Link aus der Adresszeile', hold: 'Weiter gedrückt halten', lv: 'Lv.' }
   }[LANG] || null;
   const S = T || { undo: '되돌리기', copied: '링크를 복사했어요', boss: '레이드 보스', hit: '공격!', heal: 'HP 다시 채우기', base: '맨몸 100 기준', loading: '불러오는 중…', share: '이 결과 링크 복사', shareFail: '주소창의 링크를 복사해 주세요', hold: '꾹 누르고 있으세요', lv: 'Lv' };
 
@@ -383,14 +388,14 @@ button:not(:disabled):active,[role=button]:active{translate:0 2px;scale:.97}
   /* 15 HP 막대 */
   function hp(box) {
     if (box._fxhp) return; box._fxhp = true; const src = () => D.querySelector(box.getAttribute('data-fx-hp'));
-    box.classList.add('fx-hp'); box.innerHTML = `<div class="lab"><span>${S.boss} · ${S.base}</span><b>1,000 / 1,000</b></div><div class="bar"><i class="lag"></i><i class="now"></i></div><div class="row"><button type="button" class="fx-go">${S.hit}</button><button type="button">${S.heal}</button></div>`;
+    box.classList.add('fx-hp'); box.innerHTML = `<div class="lab"><span>${S.boss} · ${S.base}</span><b></b></div><div class="bar"><i class="lag"></i><i class="now"></i></div><div class="row"><button type="button" class="fx-go">${S.hit}</button><button type="button">${S.heal}</button></div>`;
     let h = 1000; const nb = box.querySelector('.now'), lg = box.querySelector('.lag'), lb = box.querySelector('.lab b');
-    const draw = () => { nb.style.transform = `scaleX(${h / 1000})`; lg.style.transform = `scaleX(${h / 1000})`; lb.textContent = Math.round(h).toLocaleString() + ' / 1,000'; };
+    const draw = () => { nb.style.transform = `scaleX(${h / 1000})`; lg.style.transform = `scaleX(${h / 1000})`; lb.textContent = Math.round(h).toLocaleString(D.documentElement.lang || undefined) + ' / ' + (1000).toLocaleString(D.documentElement.lang || undefined); };
     const [go, heal] = box.querySelectorAll('.row button');
     go.addEventListener('click', () => {
       const el = src(); const m = el ? parseFloat((el.textContent.match(/[\d.]+/) || ['1'])[0]) : 1; const d = Math.round(100 * (m || 1)); h = Math.max(0, h - d); draw(); buzz(15);
       box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
-      if (!RM) { const r = rect(box.querySelector('.bar')), f = D.createElement('span'); f.className = 'fx-float'; f.textContent = d.toLocaleString(); f.style.fontSize = '26px'; f.style.color = 'var(--fx-gold)'; D.body.appendChild(f); const x = r.left + 30 + Math.random() * Math.max(10, r.width - 60);
+      if (!RM) { const r = rect(box.querySelector('.bar')), f = D.createElement('span'); f.className = 'fx-float'; f.textContent = d.toLocaleString(D.documentElement.lang || undefined); f.style.fontSize = '26px'; f.style.color = 'var(--fx-gold)'; D.body.appendChild(f); const x = r.left + 30 + Math.random() * Math.max(10, r.width - 60);
         f.animate([{ left: x + 'px', top: r.top + 'px', transform: 'translate(-50%,-50%) scale(.6)', opacity: 0 }, { top: (r.top - 26) + 'px', transform: 'translate(-50%,-50%) scale(1.2)', opacity: 1, offset: .3 }, { top: (r.top - 44) + 'px', transform: 'translate(-50%,-50%) scale(1)', opacity: 0 }], { duration: 800, easing: 'ease-out' }).onfinish = () => f.remove(); }
     });
     heal.addEventListener('click', () => { h = 1000; draw(); }); draw();

@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<base href="/search/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pokémon GO搜尋字串檢查器：貼上搜尋字串就會說明意思、找出錯誤，還能組出整理寶可夢盒、交換、GO對戰聯盟用的搜尋字串。">
+<link rel="canonical" href="https://shinypokemongo.github.io/zh/search/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/search/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/search/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/search/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/search/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/search/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/search/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/search/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/search/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="異色收藏家工具箱">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="搜尋字串檢查器 · 異色收藏家">
+<meta property="og:description" content="Pokémon GO搜尋字串檢查器：貼上搜尋字串就會說明意思、找出錯誤，還能組出整理寶可夢盒、交換、GO對戰聯盟用的搜尋字串。">
+<meta property="og:url" content="https://shinypokemongo.github.io/zh/search/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/search.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "搜尋字串檢查器 · 異色收藏家", "description": "Pokémon GO搜尋字串檢查器：貼上搜尋字串就會說明意思、找出錯誤，還能組出整理寶可夢盒、交換、GO對戰聯盟用的搜尋字串。", "url": "https://shinypokemongo.github.io/zh/search/", "inLanguage": "zh", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "異色收藏家工具箱", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "這個檢查器要輸入什麼？", "acceptedAnswer": {"@type": "Answer", "text": "把要用在Pokémon GO寶可夢盒搜尋欄的搜尋字串直接貼上就行。會用白話說明意思、指出錯誤，並可複製修正後的搜尋字串。規則已在韓文版遊戲中實際輸入確認；中文關鍵字取自遊戲內文字。"}}, {"@type": "Question", "name": "Pokémon GO搜尋字串裡的 & , ! - 符號是什麼意思？", "acceptedAnswer": {"@type": "Answer", "text": "& 是「而且」， , 是「或」， ! 是排除緊接在後面的一個詞，數字後面的 - 是「以上」。逗號比&先結合，括號不能用。"}}, {"@type": "Question", "name": "為什麼寫 !異色,傳說的寶可夢 排除不了異色傳說？", "acceptedAnswer": {"@type": "Answer", "text": "驚嘆號只對緊接在後面的一個詞有效。 !異色,傳說的寶可夢 會被讀成「非異色 或 傳說」，想排除的反而跑回來。要排除的請像 !異色&!傳說的寶可夢 這樣一個一個用 &! 連接。"}}, {"@type": "Question", "name": "距離100 和 距離100- 有什麼不同？", "acceptedAnswer": {"@type": "Answer", "text": "沒有連字號就是「以內」。 距離100 是100km以內， 距離100- 是100km以上。在遠距團體戰捕捉的寶可夢，距離以團體戰的道館位置計算，所以搜尋在遠處捕捉的，會混進遠距團體戰的傳說寶可夢。交換用的話請加上 &!傳說的寶可夢 。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+<title>搜尋字串檢查器 · 異色收藏家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0F0D1C; --surface: #1A1830; --surface-2: #221F3D; --line: #34305A;
+    --text: #F1EEFA; --dim: #A29DBE; --faint: #9893B8;
+    --green: #6BF2A6; --green-deep: #0E3B27;
+    --red: #FF7A87; --red-deep: #3A1A26;
+    --gold: #FFD166; --gold-deep: #3A331A;
+    --lilac: #C6A8FF; --lilac-deep: #2A2248;
+    --sky: #86CBFF; --sky-deep: #152D45;
+    --bar: #F5A04A; --bar-full: #F2555A;    --on-green: #07140D; --on-gold: #1E1400; --red-line: #6A2C3A; --gold-line: #6A5A26; --green-line: #1F6A47; --game-line: transparent;
+    --display: "Gothic A1", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --body: "IBM Plex Sans KR", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F6F4FB; --surface: #FFFFFF; --surface-2: #EFECF7; --line: #D9D3EA;
+      --text: #1B1730; --dim: #5C567A; --faint: #686283;
+      --green: #08774A; --green-deep: #E0F5EA; --red: #B42C3E; --red-deep: #FCE4E7;
+      --gold: #7F5800; --gold-deep: #FBF0CF; --lilac: #7446C8; --lilac-deep: #EDE4FB; --sky: #145F9C; --sky-deep: #E0EFFA;
+      --on-green: #FFFFFF; --on-gold: #FFFFFF; --red-line: #F1B5BD; --gold-line: #E6CF8A; --green-line: #A9DFC2; --game-line: #D9D3EA;
+      color-scheme: light;
+    }
+  }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: normal; line-break: strict; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 16px 60px; display: grid; gap: 44px; }
+  a { color: var(--sky); }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-weight: 700; }
+
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -26px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .home:hover { border-color: currentColor; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--gold); }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .about h2 em { font-style: normal; color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .about h2 strong { color: var(--green); }
+  .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.4; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; overflow-wrap: anywhere; }
+  .faq > div code { color: var(--text); }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
+
+  .btn { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; background: var(--green); color: var(--on-green); white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.done { background: var(--gold); color: var(--on-gold); }
+
+  .checker { display: grid; gap: 14px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .checker textarea { width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-weight: 700; font-size: 16px; line-height: 1.45; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--dim); }
+  .samples button { min-height: 40px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--dim); }
+  .verdict { display: grid; gap: 10px; }
+  .issue { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+  .issue.bad { background: var(--red-deep); border: 1px solid var(--red-line); }
+  .issue.warn { background: var(--gold-deep); border: 1px solid var(--gold-line); }
+  .issue.ok { background: var(--green-deep); border: 1px solid var(--green-line); }
+  .issue b { font-family: var(--display); font-weight: 800; }
+  .issue.bad b { color: var(--red); } .issue.warn b { color: var(--gold); } .issue.ok b { color: var(--green); }
+  .reading { display: grid; gap: 8px; }
+  .reading h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .rows { display: grid; gap: 6px; }
+  .row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; }
+  .tag { justify-self: start; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .tag.show { background: var(--green-deep); color: var(--green); }
+  .tag.hide { background: var(--red-deep); color: var(--red); }
+  .tag.unk { background: var(--surface-2); color: var(--faint); }
+  .row .what { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+  .row .what .or { color: var(--dim); font-size: 13px; margin: 0 4px; }
+  .row .what code { font-size: 12.5px; color: var(--faint); margin-left: 6px; }
+  .fixed { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--green-deep); }
+  .fixed code { color: var(--green); font-size: 14px; word-break: break-all; line-height: 1.45; }
+
+
+  .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  .go a.yt b::before { content: "▶ "; color: #FF5A5A; }
+  .go a.bl b::before { content: "▤ "; color: #4CD37A; }
+  @media (max-width: 440px) { .go { grid-template-columns: 1fr; } }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tabs button { min-height: 40px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--dim); }
+  .tabs button[aria-selected="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .recipe { display: grid; gap: 10px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 900; background: var(--surface-2); color: var(--gold); }
+  .step .body { display: grid; gap: 8px; min-width: 0; }
+  .step .t { font-family: var(--display); font-weight: 800; }
+  .step .why { font-size: 14px; color: var(--dim); }
+  .step .q { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--green-deep); }
+  .step .q code { color: var(--green); font-size: 14px; word-break: break-all; }
+  .step .fav { font-size: 12.5px; color: var(--faint); }
+  .step .fav b { color: var(--dim); }
+  .typepick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .typepick select { min-height: 40px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+
+
+  .builder { display: grid; gap: 22px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-family: var(--display); font-weight: 800; font-size: 15px; }
+  legend span { font-family: var(--body); font-weight: 500; color: var(--dim); font-size: 13px; margin-left: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--dim); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .chip label code { font-size: 12.5px; opacity: .8; }
+  .chip input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .show .chip input:checked + label { background: var(--green-deep); border-color: var(--green); color: var(--green); }
+  .hide .chip input:checked + label { background: var(--red-deep); border-color: var(--red); color: var(--red); }
+  .hide .chip input:checked + label::before { content: "!"; font-family: var(--mono); font-weight: 700; }
+  .and .chip input:checked + label { background: var(--gold-deep); border-color: var(--gold); color: var(--gold); }
+  .pick .chip input:checked + label { background: var(--lilac-deep); border-color: var(--lilac); color: var(--lilac); }
+  .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .num { display: grid; gap: 4px; }
+  .num label { font-size: 13px; font-weight: 600; color: var(--dim); }
+  .num input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-weight: 700; font-size: 16px; }
+  .num input::placeholder { color: var(--faint); font-weight: 600; }
+  .hint { margin: 0; font-size: 13px; color: var(--dim); }
+  .reset-row { display: flex; justify-content: flex-end; margin-top: -12px; }
+
+  .appraisal { display: grid; gap: 16px; padding: 18px; border-radius: 18px; background: #F4F1EC; color: #3A3A48; border: 1px solid var(--game-line); }
+  .appraisal .ahead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .appraisal .ahead b { font-family: var(--display); font-weight: 800; font-size: 15px; }
+  .appraisal .ahead span { font-size: 12.5px; color: #66636F; }
+  .stat { display: grid; gap: 6px; }
+  .stat .lab { font-size: 13px; font-weight: 700; color: #5A5868; display: flex; justify-content: space-between; }
+  .stat .lab em { font-style: normal; font-family: var(--mono); color: #276B48; }
+  .segs { display: grid; grid-template-columns: 0.6fr 1fr 1fr 0.8fr 0.6fr; gap: 4px; margin-bottom: 22px; }
+  .seg { height: 40px; border: 0; border-radius: 4px; background: #D9D5CE; position: relative; font-size: 12.5px; font-weight: 700; color: #57545F; padding: 0; }
+  .seg.on { background: var(--bar); color: #3A1D00; }
+  .seg.on.full { background: var(--bar-full); color: #2B0A0C; }
+  .seg small { position: absolute; left: 0; right: 0; bottom: -21px; font-size: 12.5px; color: #66636F; font-weight: 600; white-space: nowrap; }
+  .appraisal .note { font-size: 12.5px; color: #66636F; margin: 10px 0 0; }
+  .appraisal .fixed { background: #E3F5EA; }
+  .appraisal .fixed code { color: #1D6B45; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { min-height: 40px; border: 1px solid #CFCAC2; background: #fff; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 700; color: #4A4858; }
+
+  .event { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .event .when { font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .event .when span { color: var(--gold); }
+  .pending { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--gold-deep); color: var(--gold); }
+
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rule { text-align: center; padding: 10px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .rule b { display: block; font-family: var(--mono); font-size: 26px; color: var(--green); line-height: 1.1; }
+  .rule span { font-size: 13px; font-weight: 600; }
+
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
+  footer .who b { color: var(--gold); }
+  footer a { display: inline-block; padding-block: 10.5px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; z-index: 6; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 14px; transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .boxprev { display: grid; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .boxprev h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .bgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .bcell { position: relative; display: grid; justify-items: center; gap: 0; padding: 4px 2px 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); transition: opacity .25s, transform .3s cubic-bezier(.16,1,.3,1), filter .25s; }
+  .bcell.lucky { background: radial-gradient(circle at 50% 50%, var(--gold-deep) 0 45%, var(--surface-2) 75%); border-color: var(--gold-line); }
+  .bcell img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .bcell.shadow img { filter: drop-shadow(0 0 4px var(--lilac)); }
+  .bcell.pure img { filter: drop-shadow(0 0 4px var(--sky)); }
+  .bcell .cp, .bcell .km { font-family: var(--mono); font-weight: 700; font-size: 12.5px; line-height: 1.3; white-space: nowrap; }
+  .bcell .cp { color: var(--text); }
+  .bcell .km { color: var(--dim); }
+  .bcell .sh { position: absolute; top: 22px; left: 4px; width: 14px; height: 14px; }
+  .bcell .sh path { fill: var(--gold); }
+  .bcell.off { opacity: .25; transform: scale(.9); filter: grayscale(1); }
+  .bsum { margin: 0; font-size: 14px; color: var(--dim); }
+  .bsum b { color: var(--text); font-family: var(--display); font-weight: 800; }
+  .bskip { margin: 0; font-size: 13px; color: var(--dim); }
+  .bskip code { color: var(--text); font-size: 12.5px; }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow .btn { min-height: 40px; }
+  @media (max-width: 520px) { .bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  @media (max-width: 440px) {
+    .rules { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 64px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/zh/">Pokémon GO <b>異色收藏家</b> 工具箱</a><span class="here">寶可夢盒搜尋</span><details class="lang langmenu"><summary aria-label="Language">繁體中文</summary><nav><a href="/search/" hreflang="ko" lang="ko">한국어</a><a href="/en/search/" hreflang="en" lang="en">English</a><a href="/ja/search/" hreflang="ja" lang="ja">日本語</a><a href="/zh/search/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="/es/search/" hreflang="es" lang="es">Español</a><a href="/pt/search/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/search/" hreflang="fr" lang="fr">Français</a><a href="/de/search/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>搜尋字串檢查器</h1>
+  </header>
+
+  
+  <section aria-labelledby="chk-h">
+    <h2 id="chk-h" class="vh">我的搜尋字串寫對了嗎？</h2>
+    <div class="checker">
+      <label for="q" class="sr" style="font-size:13px;color:var(--dim)">搜尋字串</label>
+      <textarea id="q" spellcheck="false" autocomplete="off" data-fx-state></textarea>
+      <div class="samples">範例：<span id="samples"></span></div>
+      <div class="issue warn"><b>關鍵字取自遊戲的繁體中文文字 — 尚未在手機上實測</b><div>符號規則（&amp; , ! -）已在韓文版實測。中文關鍵字取自遊戲內文字，但還沒有在中文版遊戲裡實際輸入過。</div></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="reading">
+        <h3>這樣解讀</h3>
+        <div class="rows" id="rows"></div>
+      </div>
+      <div class="boxprev">
+        <h3>假如你的寶可夢盒長這樣</h3>
+        <div class="bgrid" id="bgrid"></div>
+        <p class="bsum" id="bsum" data-fx-roll="fast" aria-live="polite"></p>
+        <p class="bskip" id="bskip" hidden></p>
+      </div>
+      <div class="sharerow"><button class="btn ghost" type="button" data-fx-share=".checker">複製這個結果的連結</button></div>
+    </div>
+  </section>
+
+  <nav class="go" aria-label="更多">
+    <a class="yt" href="https://youtube.com/shorts/sdcebb5ZICM" target="_blank" rel="noopener"><b>看影片（韓文）</b><span>9,168隻的寶可夢盒如何用一行變成2,003隻</span></a>
+    <a class="bl" href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><b>一張圖看懂搜尋字串（韓文）</b><span>在部落格存起來看</span></a>
+  </nav>
+
+  
+  <section aria-labelledby="rc-h">
+    <div class="eyebrow">情境配方</div>
+    <h2 id="rc-h">現在要做什麼？</h2>
+    <p class="sub">請依序複製使用。用過的字串，長按最近的搜尋存成我的最愛，下次就方便了。</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="recipe" id="recipe" role="tabpanel"></div>
+  </section>
+
+  
+  <section aria-labelledby="bd-h">
+    <div class="eyebrow">自己組</div>
+    <h2 id="bd-h">點選組合</h2>
+    <p class="sub">選了之後，搜尋字串會立刻出現在下方。逗號、驚嘆號、連字號會自動處理。</p>
+    <div class="builder">
+      <fieldset class="show">
+        <legend>要顯示的評價<span>都不選＝全部</span></legend>
+        <div class="chips" id="stars"></div>
+      </fieldset>
+      <fieldset class="hide">
+        <legend>要排除的<span>每個都會加上驚嘆號</span></legend>
+        <div class="chips" id="excl"></div>
+      </fieldset>
+      <fieldset class="and">
+        <legend>進化條件<span>選的要全部符合</span></legend>
+        <div class="chips" id="cond"></div>
+      </fieldset>
+      <fieldset>
+        <legend>CP · 捕捉後天數<span>只填一邊也可以</span></legend>
+        <div class="nums">
+          <div class="num"><label for="cpMin">最低CP</label><input id="cpMin" type="number" inputmode="numeric" min="0" placeholder="例：1000"></div>
+          <div class="num"><label for="cpMax">最高CP</label><input id="cpMax" type="number" inputmode="numeric" min="0" placeholder="例：1500"></div>
+          <div class="num"><label for="dayMin">最少天數</label><input id="dayMin" type="number" inputmode="numeric" min="0" placeholder="例：0"></div>
+          <div class="num"><label for="dayMax">最多天數</label><input id="dayMax" type="number" inputmode="numeric" min="0" placeholder="例：7"></div>
+        </div>
+        <p class="hint">天數 0 = 今天（24小時內）。最高CP 1500 = 超級聯盟，2500 = 高級聯盟。</p>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>捕捉年份<span>只能選一個</span></legend>
+        <div class="chips" id="year"></div>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>捕捉地點的距離<span>數字後的連字號＝以上</span></legend>
+        <div class="chips" id="dist"></div>
+      </fieldset>
+      <div class="fixed"><code id="bq"></code><button class="btn" type="button" id="bcopy" data-fx-copy>複製</button></div>
+      <div class="reset-row"><button class="btn ghost" type="button" id="breset">↺ 重設</button></div>
+      <p class="hint">在遠距團體戰捕捉的寶可夢，距離是以團體戰的道館位置計算。用距離搜尋時，把 <b>傳說的寶可夢</b> 也排除會比較方便。</p>
+    </div>
+  </section>
+
+  
+  <section aria-labelledby="ap-h">
+    <div class="eyebrow">GO對戰聯盟</div>
+    <h2 id="ap-h">用評價長條選</h2>
+    <p class="sub">像遊戲的評價畫面一樣點選長條。會產生只顯示落在所選區間內寶可夢的搜尋字串。</p>
+    <div class="appraisal">
+      <div class="ahead"><b>個體值區間</b><span>0 · 1~5 · 6~10 · 11~14 · 15</span></div>
+      <div class="stat" data-stat="atk"><div class="lab">攻擊 <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="def"><div class="lab">防禦 <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="hp"><div class="lab">HP <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="presets">
+        <button type="button" data-p="0-1,4,4">聯盟嚴格</button>
+        <button type="button" data-p="0-1,3-4,3-4">聯盟放寬</button>
+        <button type="button" data-p="4,4,4">個體值100</button>
+        <button type="button" data-p="0,0,0">個體值0</button>
+      </div>
+      <div class="fixed"><code id="apq"></code><button class="btn" type="button" id="apcopy" data-fx-copy>複製</button></div>
+      <p class="note" style="margin:0">攻擊越低，在CP上限內能升到的等級越高。超級聯盟的話，請在結果前面加上 cp-1500&amp; 。</p>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="ru-h">
+    <h2 id="ru-h">符號只有四個</h2>
+    <p class="sub">逗號比&amp;先結合，括號不能用。</p>
+    <div class="rules">
+      <div class="rule"><b>&amp;</b><span>而且</span></div>
+      <div class="rule"><b>,</b><span>或</span></div>
+      <div class="rule"><b>!</b><span>排除後面一個詞</span></div>
+      <div class="rule"><b>-</b><span>數字後＝以上</span></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">一個符號，<em>異色傳說</em>就進了<strong>傳送清單</strong></h2>
+    <p class="lede">不管哪裡找來的搜尋字串，貼上來試試。會用白話說明意思、指出錯誤，並提供修正版讓你複製。規則已在韓文版遊戲中實際輸入確認；中文關鍵字取自遊戲內文字。</p>
+    <div class="faqs">
+      <details class="faq"><summary>這個檢查器要輸入什麼？</summary><div>把要用在Pokémon GO寶可夢盒搜尋欄的搜尋字串直接貼上就行。會用白話說明意思、指出錯誤，並可複製修正後的搜尋字串。規則已在韓文版遊戲中實際輸入確認；中文關鍵字取自遊戲內文字。</div></details>
+      <details class="faq"><summary>Pokémon GO搜尋字串裡的 &amp; , ! - 符號是什麼意思？</summary><div><code>&amp;</code> 是「而且」，<code>,</code> 是「或」，<code>!</code> 是排除緊接在後面的一個詞，數字後面的 <code>-</code> 是「以上」。逗號比&amp;先結合，括號不能用。</div></details>
+      <details class="faq"><summary>為什麼寫 !異色,傳說的寶可夢 排除不了異色傳說？</summary><div>驚嘆號只對緊接在後面的一個詞有效。<code>!異色,傳說的寶可夢</code> 會被讀成「非異色 或 傳說」，想排除的反而跑回來。要排除的請像 <code>!異色&amp;!傳說的寶可夢</code> 這樣一個一個用 &amp;! 連接。</div></details>
+      <details class="faq"><summary>距離100 和 距離100- 有什麼不同？</summary><div>沒有連字號就是「以內」。<code>距離100</code> 是100km以內，<code>距離100-</code> 是100km以上。在遠距團體戰捕捉的寶可夢，距離以團體戰的道館位置計算，所以搜尋在遠處捕捉的，會混進遠距團體戰的傳說寶可夢。交換用的話請加上 <code>&amp;!傳說的寶可夢</code>。</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>異色收藏家</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="/zh/">工具箱</a></div>
+    <div>規則已在韓文版確認（2026.9.19）；中文關鍵字取自遊戲內文字，尚未在手機上實測。組合規則 Pokémon GO Wiki · 交換糖果 Bulbapedia、Pokétory · 亮晶晶確定 Pokétory、pogoalley。搜尋關鍵字可能隨遊戲更新而改變。</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const T = {"copied": "已複製 · 請貼到遊戲的搜尋欄", "blocked": "自動複製被擋下了 · 請長按文字複製", "copiedBtn": "已複製", "longPress": "長按複製", "copy": "複製", "star": {"0": "0星（評價49%以下）", "1": "1星（51～64%）", "2": "2星（67～80%）", "3": "3星（82～98%）", "4": "4星（100%）"}, "rAB": "{a}～{b}{u}", "rUp": "{a}{u}以上", "rDown": "{b}{u}以下", "not": "非{w}", "or": " 或 ", "tag": "「{t}」標籤", "iv": "{s}個體值 {r}", "cp": "CP {r}", "cpExact": " 剛好", "distIn": "在目前位置{n}km以內捕捉的", "distR": "在距離目前位置{r}的地方捕捉的", "km": "km", "age0": "今天（24小時內）捕捉的", "ageN": "{n}天前捕捉的", "ageR": "捕捉後經過{r}", "days": "天", "yearN": "{n}年捕捉的", "yearTo": "{n}年（含）以前捕捉的", "yearR": "捕捉年份 {r}", "move": "學會{t}屬性的{k}", "moveK": {"1": "一般招式", "2": "特殊招式", "3": "第二個特殊招式"}, "moveAny": "招式", "family": "{t}的整個進化系列", "dex": "圖鑑編號{t}", "type": "{t}屬性", "name": "名稱以「{t}」開頭的寶可夢", "pasteT": "請貼上搜尋字串", "pasteB": "也可以點範例按鈕。", "parenT": "括號沒有作用", "parenB": "遊戲的搜尋欄會忽略括號。請用「逗號比&先結合」的規則安排順序。", "negT": "驚嘆號只對緊接在後面的一個詞有效", "negB": "{code} 會被讀成「{read}」，想排除的反而跑回來。要排除的請一個一個用 &! 連接。（下方修正版已改成全部排除）", "starT": "「{t}」會以圖鑑編號搜尋", "starB": "如果是星數，請加上星號：{code}", "dashT": "沒有連字號就是「以內」", "dashB": "{code} 是{n}km以內。要找在遠處捕捉的，請用 {code2}", "remoteT": "遠距團體戰以道館位置計算", "remoteB": "搜尋在遠處捕捉的，會混進很多遠距團體戰的傳說寶可夢。交換用的話請加上 {code}。", "unkT": "不認得的詞會當成名稱搜尋", "unkB": "{codes} — 如果不是寶可夢的名稱或暱稱，可能是打錯字。", "okT": "寫法正確", "okB": "會這樣解讀：", "fixCopy": "複製修正版", "only": "只留", "excl": "排除", "mixed": "混雜 ⚠", "orSpan": "或", "none": "尚無", "typeLabel": "屬性", "fav": "建議的最愛名稱：", "pickCond": "（請選擇條件）", "cleared": "已清除所有選擇", "pickSeg": "（請點選長條選擇區間）", "statName": {"atk": "攻擊", "def": "防禦", "hp": "HP"}}, K = {"terms": [["異色", "異色"], ["傳說的寶可夢", "傳說"], ["幻", "幻"], ["究極異獸", "究極異獸"], ["亮晶晶", "亮晶晶"], ["暗影", "暗影"], ["特殊", "特殊造型（活動）"], ["背卡", "有背卡"], ["@特別", "學會絕版招式"], ["未登錄", "進化後圖鑑會新增登錄"], ["道具", "用道具進化"], ["有進化條件", "有進化條件"], ["交換進化", "交換後進化所需糖果減少或免糖果"], ["超級進化", "現在可以超級進化"], ["極巨化", "可以極巨化"], ["超極巨化", "可以超極巨化"], ["防禦者", "正在防守道館"], ["交換", "交換得到的"], ["孵化", "從蛋孵化的"], ["淨化", "已淨化"], ["團體戰", "在團體戰捕捉的"], ["調查", "在調查中捕捉的"], ["火箭", "從GO火箭隊得到的"], ["糖果XL", "用糖果XL強化過"], ["只限蛋", "只能從蛋孵化"], ["紀念背卡", "有紀念背卡"], ["xxl", "XXL（特大）"], ["xxs", "XXS（特小）"]], "types": ["一般", "火", "水", "草", "電", "冰", "格鬥", "毒", "地面", "飛行", "超能力", "蟲", "岩石", "幽靈", "龍", "惡", "鋼", "妖精"], "w": {"shiny": "異色", "legend": "傳說的寶可夢", "myth": "幻", "ub": "究極異獸", "lucky": "亮晶晶", "shadow": "暗影", "costume": "特殊", "bg": "背卡", "legacy": "@特別", "evolvenew": "未登錄", "item": "道具", "quest": "有進化條件", "tradeevo": "交換進化", "mega": "超級進化", "dmax": "極巨化", "gmax": "超極巨化", "defender": "防禦者", "traded": "交換", "hatched": "孵化", "purified": "淨化", "raid": "團體戰", "research": "調查", "rocket": "火箭", "candyxl": "糖果XL", "eggsonly": "只限蛋", "locbg": "紀念背卡", "distance": "距離", "age": "日數", "year": "年", "attack": "攻擊", "defense": "防禦"}, "recipes": [{"id": "cd", "label": "社群日結束後", "steps": [["先進化", "進化後圖鑑會新增登錄的寶可夢。整理之前先做。", "未登錄", "新圖鑑"], ["確認限定招式", "學會絕版招式的寶可夢——個體值低也別傳送，留著交換用。", "@特別", "絕版"], ["整理今天捕捉的", "今天捕捉的0～2星，排除異色、亮晶晶、特殊造型和有背卡的。", "日數0&0*,1*,2*&!異色&!亮晶晶&!特殊&!背卡", "今日整理"]]}, {"id": "full", "label": "寶可夢盒滿了", "steps": [["先進化", "傳送之前，先把能填圖鑑的進化。", "未登錄", "新圖鑑"], ["傳送候選", "只顯示0～2星，珍貴的全部排除。傳送前還是再看一眼。", "0*,1*,2*&!異色&!傳說的寶可夢&!幻&!究極異獸&!亮晶晶&!暗影&!特殊&!背卡&!@特別&!#", "傳送候選"], ["確認要留的", "傳送前，一眼看完該留下的。", "4*,異色,亮晶晶,傳說的寶可夢,幻,暗影,特殊,背卡,#", "保留"]]}, {"id": "trade", "label": "去交換之前", "steps": [["亮晶晶確定", "2020年（含）以前捕捉的寶可夢，交換後確定變成亮晶晶（每人45次）。個體值最低12，強化所需的星星沙子減半。", "年-2020", "亮晶晶確定"], ["交換拿3顆糖果", "在相距100km以上的地方捕捉的。遠距團體戰的傳說先排除。", "距離100-&!傳說的寶可夢", "糖果3顆"], ["免糖果進化", "交換後進化所需糖果減少或免糖果的寶可夢。", "交換進化", "交換進化"], ["絕版招式", "交換後招式不變，只有個體值重抽。等於省下1個厲害招式學習器。", "@特別", "絕版"]]}, {"id": "pvp", "label": "GO對戰聯盟賽季", "steps": [["嚴格", "攻擊取最低區間，防禦和HP為15。", "0-1攻擊&4防禦&4hp", "聯盟嚴格"], ["放寬", "防禦和HP放寬到11～15。", "0-1攻擊&3-4防禦&3-4hp", "聯盟放寬"]]}, {"id": "raid", "label": "去團體戰之前", "steps": [["兩個招式同屬性", "一般招式和特殊招式都是該屬性的攻擊手。", "TYPE", "攻擊手"]]}], "excl": [["shiny", "異色", "異色", true], ["legend", "傳說", "傳說的寶可夢", true], ["myth", "幻", "幻", true], ["ub", "究極異獸", "究極異獸", true], ["lucky", "亮晶晶", "亮晶晶", true], ["shadow", "暗影", "暗影", true], ["costume", "特殊造型", "特殊", true], ["bg", "背卡", "背卡", true], ["legacy", "絕版招式", "@特別", true], ["tag", "有標籤", "#", true], ["dmax", "極巨化", "極巨化", false]], "cond": [["newdex", "進化後圖鑑新增登錄", "未登錄"], ["item", "用道具進化", "道具"], ["quest", "有進化條件", "有進化條件"], ["trade", "交換進化", "交換進化"], ["mega", "可以超級進化", "超級進化"]], "stars": [["0*", "0星"], ["1*", "1星"], ["2*", "2星"], ["3*", "3星"], ["4*", "4星（100）"]], "year": [["", "不限"], ["年-2020", "2020年（含）以前（交換確定亮晶晶）"], ["年2016", "2016年（第一年）"]], "dist": [["", "不限"], ["距離100-", "100km以上（交換拿3顆糖果）"], ["距離1000-", "1,000km以上"]], "samples": [["驚嘆號陷阱", "!異色,傳說的寶可夢"], ["沒有連字號", "距離100&!傳說的寶可夢"], ["少了星號", "極巨化&4"], ["一行列出傳送候選", "0*,1*,2*&!異色&!傳說的寶可夢&!幻&!究極異獸&!亮晶晶&!暗影&!特殊&!背卡&!@特別&!#"]], "iceType": "冰", "stat": {"攻擊": "攻擊", "防禦": "防禦", "hp": "HP"}, "statKw": {"atk": "攻擊", "def": "防禦", "hp": "HP"}, "default": "0*,1*,2*&!異色,傳說的寶可夢&距離100"};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  let toastT;
+  async function copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
+    }
+    const t = $("toast"); t.textContent = ok ? T.copied : T.blocked;
+    t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800);
+    if (btn) { const o = btn.textContent; btn.textContent = ok ? T.copiedBtn : T.longPress; btn.classList.add("done"); setTimeout(() => { btn.textContent = o; btn.classList.remove("done"); }, 1500); }
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, b); });
+
+  /* checker */
+  const KW = Object.fromEntries(K.terms.map(([k, d]) => [k.toLowerCase(), d]));
+  const TYPES = K.types, W = K.w;
+  const BUCKET = { "0": "0", "1": "1~5", "2": "6~10", "3": "11~14", "4": "15" };
+  const STAT_RE = new RegExp(`^([0-4])(?:-([0-4]))?(${Object.keys(K.stat).map(reEsc).join("|")})$`);
+  const kwRe = (k) => new RegExp(`^${reEsc(k)}\\s?(\\d*)(-?)(\\d*)$`, "i");
+  function range(a, b, dash, unit) {
+    if (a && b) return fill(T.rAB, { a, b, u: unit });
+    if (a && dash) return fill(T.rUp, { a, u: unit });
+    if (b) return fill(T.rDown, { b, u: unit });
+    return null;
+  }
+  function readTerm(raw) {
+    const t = raw.trim(); if (!t) return null;
+    let neg = false, s = t;
+    if (s.startsWith("!")) { neg = true; s = s.slice(1).trim(); }
+    const low = s.toLowerCase();
+    let m, what = null, known = true, note = null;
+    if (KW[low] !== undefined) what = KW[low];
+    else if (/^#.+/.test(s)) what = fill(T.tag, { t: s.slice(1) });
+    else if ((m = s.match(/^([0-4])\*$/))) what = T.star[m[1]];
+    else if ((m = low.match(STAT_RE))) what = fill(T.iv, { s: K.stat[m[3]], r: m[2] ? `${BUCKET[m[1]].split("~")[0]}~${BUCKET[m[2]].split("~").pop()}` : BUCKET[m[1]] });
+    else if ((m = low.match(/^cp(\d*)(-?)(\d*)$/)) && (m[1] || m[3])) what = fill(T.cp, { r: range(m[1], m[3], m[2], "") || m[1] }) + (m[1] && !m[2] && !m[3] ? T.cpExact : "");
+    else if ((m = s.match(kwRe(W.distance))) && (m[1] || m[3])) {
+      if (m[1] && !m[2]) what = fill(T.distIn, { n: m[1] });
+      else what = fill(T.distR, { r: range(m[1], m[3], m[2], T.km) });
+    }
+    else if ((m = s.match(kwRe(W.age))) && (m[1] || m[3])) {
+      if (m[1] === "0" && !m[2]) what = T.age0;
+      else if (m[1] && !m[2]) what = fill(T.ageN, { n: m[1] });
+      else what = fill(T.ageR, { r: range(m[1], m[3], m[2], T.days) });
+    }
+    else if ((m = s.match(kwRe(W.year))) && (m[1] || m[3])) {
+      if (m[1] && !m[2]) what = fill(T.yearN, { n: m[1] });
+      else if (!m[1] && m[3]) what = fill(T.yearTo, { n: m[3] });
+      else what = fill(T.yearR, { r: range(m[1], m[3], m[2], "") });
+    }
+    else if ((m = low.match(/^@([123])?(.+)$/)) && TYPES.includes(m[2])) what = fill(T.move, { t: m[2], k: T.moveK[m[1]] || T.moveAny });
+    else if (/^\+.+/.test(s)) what = fill(T.family, { t: s.slice(1) });
+    else if (/^\d+$/.test(s)) { what = fill(T.dex, { t: s }); note = "star"; }
+    else if (TYPES.includes(low)) what = fill(T.type, { t: s });
+    else { what = fill(T.name, { t: s }); known = false; }
+    return { raw: t, neg, what, known, core: s, note };
+  }
+
+  function analyze(input) {
+    const issues = [];
+    const text = input.replace(/\s*&\s*/g, "&").trim();
+    if (!text) return { issues: [{ lvl: "warn", title: T.pasteT, body: T.pasteB }], groups: [], fixed: "" };
+    if (/[()]/.test(text)) issues.push({ lvl: "bad", title: T.parenT, body: T.parenB });
+    const groups = text.split("&").map((g) => g.split(/[,;:]/).map(readTerm).filter(Boolean)).filter((g) => g.length);
+    const fixedGroups = [];
+    for (const g of groups) {
+      const negs = g.filter((t) => t.neg);
+      if (g.length > 1 && negs.length) {
+        const plain = g.filter((t) => !t.neg);
+        const read = negs.map((t) => fill(T.not, { w: t.what })).join(T.or) + (plain.length ? T.or + plain.map((t) => t.what).join(T.or) : "");
+        issues.push({ lvl: "bad", title: T.negT, body: fill(T.negB, { code: `<code>${esc(g.map((t) => t.raw).join(","))}</code>`, read: esc(read) }) });
+        for (const t of g) fixedGroups.push(["!" + t.core]);
+        continue;
+      }
+      fixedGroups.push(g.map((t) => (t.neg ? "!" : "") + t.core));
+    }
+    const distOnly = kwRe(W.distance);
+    for (const g of groups) for (const t of g) {
+      if (t.note === "star") issues.push({ lvl: "warn", title: fill(T.starT, { t: t.core }), body: fill(T.starB, { code: `<code>${esc(t.core)}*</code>` }) });
+      const dm = t.core.match(distOnly);
+      if (dm && dm[1] && !dm[2] && !dm[3]) issues.push({ lvl: "warn", title: T.dashT, body: fill(T.dashB, { code: `<code>${esc(t.core)}</code>`, n: dm[1], code2: `<code>${esc(t.core.replace(/\s/g, ""))}-</code>` }) });
+      if (dm && !t.neg) issues.push({ lvl: "warn", title: T.remoteT, body: fill(T.remoteB, { code: `<code>&amp;!${esc(W.legend)}</code>` }) });
+    }
+    const unknown = groups.flat().filter((t) => !t.known);
+    if (unknown.length) issues.push({ lvl: "warn", title: T.unkT, body: fill(T.unkB, { codes: unknown.map((t) => `<code>${esc(t.core)}</code>`).join(" ") }) });
+    const fixed = fixedGroups.map((g) => g.join(",")).join("&");
+    if (!issues.some((i) => i.lvl === "bad")) issues.unshift({ lvl: "ok", title: T.okT, body: T.okB });
+    return { issues, groups, fixed: fixed !== text ? fixed : "" };
+  }
+
+  function renderChecker() {
+    const { issues, groups, fixed } = analyze($("q").value);
+    $("verdict").innerHTML = issues.map((i) => `<div class="issue ${i.lvl}"><b>${esc(i.title)}</b><div>${i.body}</div></div>`).join("")
+      + (fixed ? `<div class="fixed"><code>${esc(fixed)}</code><button class="btn" type="button" data-copy="${esc(fixed)}">${T.fixCopy}</button></div>` : "");
+    $("rows").innerHTML = groups.map((g) => {
+      const allNeg = g.every((t) => t.neg), anyNeg = g.some((t) => t.neg);
+      const cls = !anyNeg ? "show" : (allNeg && g.length === 1 ? "hide" : "unk");
+      const tag = !anyNeg ? T.only : (allNeg && g.length === 1 ? T.excl : T.mixed);
+      const what = g.map((t) => `${esc(t.neg ? fill(T.not, { w: t.what }) : t.what)}<code>${esc(t.raw)}</code>`).join(`<span class="or">${T.orSpan}</span>`);
+      return `<div class="row"><span class="tag ${cls}">${tag}</span><span class="what">${what}</span></div>`;
+    }).join("") || `<div class="row"><span class="tag unk">—</span><span class="what">${T.none}</span></div>`;
+  }
+  $("q").value = K.default;
+  $(`samples`).innerHTML = K.samples.map(([l, s]) => `<button type="button" data-s="${esc(s)}">${esc(l)}</button>`).join("");
+  $("q").addEventListener("input", renderChecker);
+  document.querySelectorAll(".samples button").forEach((b) => b.addEventListener("click", () => { $("q").value = b.dataset.s; renderChecker(); }));
+  renderChecker();
+
+  /* recipes */
+  const RECIPES = K.recipes;
+  let curType = K.iceType;
+  const typeQ = (t) => `@1${t}&@2${t},@3${t}`;
+  function renderRecipe(id) {
+    const r = RECIPES.find((x) => x.id === id);
+    document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+    $("recipe").innerHTML = r.steps.map(([t, why, q, fav], i) => {
+      const qq = q === "TYPE" ? typeQ(curType) : q;
+      const pick = q === "TYPE" ? `<div class="typepick"><label for="tp" style="font-size:13px;color:var(--dim)">${T.typeLabel}</label><select id="tp">${TYPES.map((x) => `<option ${x === curType ? "selected" : ""}>${x}</option>`).join("")}</select></div>` : "";
+      return `<div class="step"><span class="n">${i + 1}</span><div class="body"><div class="t">${esc(t)}</div><div class="why">${esc(why)}</div>${pick}
+        <div class="q"><code>${esc(qq)}</code><button class="btn" type="button" data-copy="${esc(qq)}">${T.copy}</button></div>
+        <div class="fav">${T.fav} <b>${esc(fav)}</b></div></div></div>`;
+    }).join("");
+    const tp = $("tp"); if (tp) tp.addEventListener("change", () => { curType = tp.value; renderRecipe(id); });
+  }
+  $("tabs").innerHTML = RECIPES.map((r) => `<button type="button" role="tab" data-id="${r.id}">${esc(r.label)}</button>`).join("");
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) renderRecipe(b.dataset.id); });
+  renderRecipe("cd");
+
+  /* builder */
+  const B_EXCL = K.excl, B_COND = K.cond, B_STARS = K.stars, B_YEAR = K.year, B_DIST = K.dist;
+  let chipN = 0;
+  function chip(group, type, value, label, code, checked) {
+    const id = `${group}-${chipN++}`;
+    return `<div class="chip"><input type="${type}" id="${id}" name="${group}" value="${esc(value)}" ${checked ? "checked" : ""}><label for="${id}">${esc(label)}${code ? ` <code>${esc(code)}</code>` : ""}</label></div>`;
+  }
+  $("stars").innerHTML = B_STARS.map(([v, l]) => chip("stars", "checkbox", v, l, "", ["0*", "1*", "2*"].includes(v))).join("");
+  $("excl").innerHTML = B_EXCL.map(([k, l, term, on]) => chip("excl", "checkbox", k, l, term === "#" ? "#" : "", on)).join("");
+  $("cond").innerHTML = B_COND.map(([k, l, term]) => chip("cond", "checkbox", k, l, term, false)).join("");
+  $("year").innerHTML = B_YEAR.map(([v, l], i) => chip("year", "radio", v, l, v, i === 0)).join("");
+  $("dist").innerHTML = B_DIST.map(([v, l], i) => chip("dist", "radio", v, l, v, i === 0)).join("");
+  function bRange(prefix, a, b) {
+    const lo = $(a).value.trim(), hi = $(b).value.trim();
+    if (lo === "" && hi === "") return "";
+    if (lo !== "" && hi !== "") return lo === hi ? `${prefix}${lo}` : `${prefix}${lo}-${hi}`;
+    return lo !== "" ? `${prefix}${lo}-` : `${prefix}-${hi}`;
+  }
+  function build() {
+    const parts = [];
+    const onC = new Set([...document.querySelectorAll('input[name="cond"]:checked')].map((i) => i.value));
+    for (const [k, , term] of B_COND) if (onC.has(k)) parts.push(term);
+    const cp = bRange("cp", "cpMin", "cpMax"), days = bRange(W.age, "dayMin", "dayMax");
+    if (cp) parts.push(cp);
+    if (days) parts.push(days);
+    for (const g of ["year", "dist"]) { const v = document.querySelector(`input[name="${g}"]:checked`)?.value; if (v) parts.push(v); }
+    const stars = [...document.querySelectorAll('input[name="stars"]:checked')].map((i) => i.value);
+    if (stars.length && stars.length < B_STARS.length) parts.push(stars.join(","));
+    const onE = new Set([...document.querySelectorAll('input[name="excl"]:checked')].map((i) => i.value));
+    for (const [k, , term] of B_EXCL) if (onE.has(k)) parts.push("!" + term);
+    const q = parts.join("&") || T.pickCond;
+    $("bq").textContent = q; $("bcopy").dataset.copy = q;
+  }
+  document.querySelector(".builder").addEventListener("change", build);
+  $("breset").addEventListener("click", () => {
+    document.querySelectorAll('input[name="stars"], input[name="excl"], input[name="cond"]').forEach((i) => { i.checked = false; });
+    document.querySelectorAll('input[name="year"], input[name="dist"]').forEach((i) => { i.checked = i.value === ""; });
+    for (const id of ["cpMin", "cpMax", "dayMin", "dayMax"]) $(id).value = "";
+    build();
+    const t = $("toast"); t.textContent = T.cleared; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1400);
+  });
+  document.querySelector(".builder").addEventListener("input", (e) => { if (e.target.matches(".num input")) build(); });
+  build();
+
+  /* appraisal */
+  const SEG = [["0", "0"], ["1", "1~5"], ["2", "6~10"], ["3", "11~14"], ["4", "15"]];
+  const sel = { atk: [0, 1], def: [4, 4], hp: [4, 4] };
+  function renderAppraisal() {
+    document.querySelectorAll(".stat").forEach((st) => {
+      const k = st.dataset.stat, [a, b] = sel[k];
+      st.querySelector(".segs").innerHTML = SEG.map(([n, r], i) =>
+        `<button type="button" class="seg ${i >= a && i <= b ? "on" : ""} ${i === 4 && i >= a && i <= b ? "full" : ""}" data-i="${i}" aria-pressed="${i >= a && i <= b}" aria-label="${T.statName[k]} ${r}">${n}<small>${r}</small></button>`).join("");
+      st.querySelector(".lab em").textContent = a === b ? SEG[a][1] : `${SEG[a][1].split("~")[0]}~${SEG[b][1].split("~").pop()}`;
+    });
+    const part = (k) => { const [a, b] = sel[k]; return a === 0 && b === 4 ? "" : `${a === b ? a : `${a}-${b}`}${K.statKw[k]}`; };
+    const q = ["atk", "def", "hp"].map(part).filter(Boolean).join("&") || T.pickSeg;
+    $("apq").textContent = q; $("apcopy").dataset.copy = q;
+  }
+  document.querySelector(".appraisal").addEventListener("click", (e) => {
+    const s = e.target.closest(".seg"); const p = e.target.closest("button[data-p]");
+    if (s) {
+      const k = s.closest(".stat").dataset.stat, i = +s.dataset.i, [a, b] = sel[k];
+      sel[k] = a === b && i !== a ? [Math.min(a, i), Math.max(a, i)] : [i, i];
+      renderAppraisal();
+    }
+    if (p) { const v = p.dataset.p.split(","); ["atk", "def", "hp"].forEach((k, j) => { const [a, b = a] = v[j].split("-").map(Number); sel[k] = [a, b]; }); renderAppraisal(); }
+  });
+  renderAppraisal();
+</script>
+
+<script>
+  (function () {
+    const PK = {"shiny": "異色", "legend": "傳說的寶可夢", "myth": "幻", "shadow": "暗影", "purified": "淨化", "lucky": "亮晶晶", "distance": "距離", "year": "年"};
+    const MSG = { left: "{all}隻中剩下 <b>{n}隻</b>", skip: "這個預覽先略過：{w}" };
+    const BOX = [
+      {n:150,k:"超夢",t:[10],leg:1,st:3,cp:4178,km:3400,y:2023},
+      {n:144,k:"急凍鳥",t:[5,9],leg:1,s:1,st:2,cp:1990,km:60,y:2019},
+      {n:25,k:"皮卡丘",t:[4],s:1,lu:1,st:4,cp:980,km:12,y:2017},
+      {n:6,k:"噴火龍",t:[1,9],sh:1,st:1,cp:2210,km:900,y:2021},
+      {n:133,k:"伊布",t:[0],st:0,cp:610,km:4,y:2024},
+      {n:1,k:"妙蛙種子",t:[3,7],s:1,st:3,cp:640,km:5200,y:2016},
+      {n:151,k:"夢幻",t:[10],myth:1,st:2,cp:1820,km:0,y:2018},
+      {n:94,k:"耿鬼",t:[13,7],pur:1,st:3,cp:2650,km:30,y:2020},
+      {n:448,k:"路卡利歐",t:[6,16],st:2,cp:2400,km:150,y:2022},
+      {n:249,k:"洛奇亞",t:[10,9],leg:1,sh:1,st:1,cp:2900,km:8,y:2025},
+      {n:7,k:"傑尼龜",t:[2],lu:1,st:2,cp:520,km:300,y:2019},
+      {n:197,k:"月亮伊布",t:[15],s:1,st:4,cp:2140,km:2,y:2026},
+    ];
+    const el = (id) => document.getElementById(id);
+    const grid = el("bgrid"); if (!grid || typeof analyze !== "function") return;
+    const h = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const low = (x) => String(x).toLowerCase();
+    const fillM = (m, o) => m.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+    const TY = (typeof TYPES !== "undefined" ? TYPES : []).map(low);
+    const kre = (k) => new RegExp("^" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s?(\\d*)(-?)(\\d*)$", "i");
+    const RD = kre(PK.distance), RY = kre(PK.year), RC = /^cp(\d*)(-?)(\d*)$/i;
+    const SPARK = '<svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>';
+    function inR(v, a, dash, b) {
+      if (a && b) return v >= +a && v <= +b;
+      if (a && dash) return v >= +a;
+      if (b) return v <= +b;
+      return null;
+    }
+    function judge(c, s) {
+      const w = low(s); let m;
+      if (w === low(PK.shiny)) return !!c.s;
+      if (w === low(PK.legend)) return !!c.leg;
+      if (w === low(PK.myth)) return !!c.myth;
+      if (w === low(PK.shadow)) return !!c.sh;
+      if (w === low(PK.purified)) return !!c.pur;
+      if (w === low(PK.lucky)) return !!c.lu;
+      if ((m = w.match(/^([0-4])\*$/))) return c.st === +m[1];
+      if ((m = w.match(RC)) && (m[1] || m[3])) return m[1] && !m[2] && !m[3] ? c.cp === +m[1] : inR(c.cp, m[1], m[2], m[3]);
+      if ((m = s.match(RD)) && (m[1] || m[3])) return m[1] && !m[2] ? c.km <= +m[1] : inR(c.km, m[1], m[2], m[3]);
+      if ((m = s.match(RY)) && (m[1] || m[3])) return m[1] && !m[2] ? c.y === +m[1] : inR(c.y, m[1], m[2], m[3]);
+      if (/^\d+$/.test(w)) return c.n === +w;
+      const ti = TY.indexOf(w); if (ti >= 0) return c.t.includes(ti);
+      return null;
+    }
+    function test(c, t) {
+      if (t.note === "typo") return false;
+      if (t.known === false) return low(c.k).startsWith(low(t.core));
+      return judge(c, t.core);
+    }
+    grid.innerHTML = BOX.map((c) => `<div class="bcell${c.lu ? " lucky" : ""}${c.sh ? " shadow" : ""}${c.pur ? " pure" : ""}" title="CP ${c.cp} · ${c.km}km · ${c.y} · ${c.st}*">`
+      + `<span class="cp">CP ${c.cp}</span><img src="/trade/mon/${c.n}${c.s ? ".s" : ""}.webp" alt="${h(c.k)}" loading="lazy" width="96" height="96">${c.s ? SPARK : ""}<span class="km">${c.km}km</span></div>`).join("");
+    const cells = [...grid.children];
+    function run() {
+      const r = analyze(el("q").value), skip = [];
+      const groups = r.groups.map((g) => g.filter((t) => { const ok = test(BOX[0], t) !== null; if (!ok && !skip.includes(t.raw)) skip.push(t.raw); return ok; })).filter((g) => g.length);
+      let n = 0;
+      BOX.forEach((c, i) => {
+        const keep = groups.every((g) => g.some((t) => { const v = !!test(c, t); return t.neg ? !v : v; }));
+        cells[i].classList.toggle("off", !keep); n += keep ? 1 : 0;
+      });
+      el("bsum").innerHTML = fillM(MSG.left, { all: BOX.length, n });
+      const sk = el("bskip"); sk.hidden = !skip.length;
+      sk.innerHTML = skip.length ? fillM(MSG.skip, { w: skip.map((x) => `<code>${h(x)}</code>`).join(" ") }) : "";
+    }
+    function markCopy() { document.querySelectorAll("[data-copy]:not([data-fx-copy])").forEach((b) => b.setAttribute("data-fx-copy", "")); }
+    new MutationObserver(run).observe(el("rows"), { childList: true });
+    new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
+    run(); markCopy();
+  })();
+</script>
+<script>
+  /* ?q= : fill the search box from the address. Raw & , ! # and percent-encoded values both work. Display only - no checker logic here. */
+  (function () {
+    try {
+      const ta = document.getElementById("q"); if (!ta) return;
+      const href = String(location.href), qi = href.indexOf("?"), hi = href.indexOf("#");
+      if (qi < 0 || (hi >= 0 && hi < qi) || /^#s=/.test(location.hash)) return;
+      const segs = href.slice(qi + 1).split("&");
+      const at = segs.findIndex((x) => x.slice(0, 2) === "q="); if (at < 0) return;
+      const parts = [segs[at].slice(2)];
+      for (let i = at + 1; i < segs.length; i++) { if (/^#?[A-Za-z_][\w.\-]*=/.test(segs[i])) continue; parts.push(segs[i]); }
+      let v = parts.join("&").replace(/\+/g, "\u0001").replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } });
+      let out = "";
+      for (const ch of v) { if (ch !== "\u0001") { out += ch; continue; } const prev = out.replace(/\s+$/, "").slice(-1); out += !prev || "&,!;:".includes(prev) ? "+" : " "; }
+      out = out.replace(/[\r\n\t]+/g, " ").trim().slice(0, 2000);
+      if (!out) return;
+      ta.value = out; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {}
+  })();
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

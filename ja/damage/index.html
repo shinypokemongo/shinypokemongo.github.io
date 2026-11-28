@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/damage/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/damage/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/damage/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/damage/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/damage/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/damage/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/damage/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/damage/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/damage/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ダメージ倍率の積み上げ · 色違いコレクター", "description": "ポケモンGOのレイドダメージ倍率を積み上げる計算機。タイプ相性・タイプ一致・天候・シャドウ・メガ・フレンドで何倍になるかがわかります。", "url": "https://shinypokemongo.github.io/ja/damage/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOで弱点を突くとダメージは何倍ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンGOの弱点は2倍ではなく1.6倍、二重弱点は4倍ではなく2.56倍です。0倍もなく、一番効かない場合で0.244倍です。"}}, {"@type": "Question", "name": "レイドでダメージ倍率はどこまで重ねられますか？", "acceptedAnswer": {"@type": "Answer", "text": "弱点を突くだけなら1.6倍、タイプ一致・天候・フレンド・メガまで重ねると同じ技が5.3倍で入ります。スイッチを1つずつオンにすると、何が大きくて何が落とし穴かを確認できます。"}}, {"@type": "Question", "name": "天候ブーストはいつでも得ですか？", "acceptedAnswer": {"@type": "Answer", "text": "タダですが、ボスの技にも同じく付きます。ボスの技のタイプがブーストされる天候だと、こちらが早く倒れます。GOバトルリーグにはありません。"}}, {"@type": "Question", "name": "メガシンカのボーナスとチームパワーは誰にどれだけ付きますか？", "acceptedAnswer": {"@type": "Answer", "text": "メガの+30%は自分ではなく一緒に戦うほかのトレーナーが受けます。メガとタイプが違っても+10%は付き、何人が出しても一番高いもの1つだけが適用されます。チームパワーの2倍は次のスペシャルアタック1発だけで、ノーマルアタックでゲージをためて左下の青い丸をタップするとかかります。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>ダメージ倍率の積み上げ · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +167,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">レイドダメージ</span><nav class="lang" aria-label="Language"><a href="/damage/" hreflang="ko" lang="ko">한국어</a><a href="/en/damage/" hreflang="en" lang="en">English</a><a href="/ja/damage/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">レイドダメージ</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/damage/" hreflang="ko" lang="ko">한국어</a><a href="/en/damage/" hreflang="en" lang="en">English</a><a href="/ja/damage/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/damage/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/damage/" hreflang="es" lang="es">Español</a><a href="/pt/damage/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/damage/" hreflang="fr" lang="fr">Français</a><a href="/de/damage/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>ダメージ倍率の積み上げ</h1>
   </header>
 

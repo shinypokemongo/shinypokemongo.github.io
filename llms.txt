@@ -3,7 +3,7 @@
 > Free Pokémon GO calculators and helpers by a Korean shiny collector. No login, no ads, runs in the browser. Built from Pokémon GO game data and in-game checks on the Korean client. Fan-made; not affiliated with Nintendo or Niantic.
 
 Site: https://shinypokemongo.github.io/
-Languages: Korean (`/<tool>/`), English (`/en/<tool>/`), Japanese (`/ja/<tool>/`). Every tool below exists in all three.
+Languages: Korean (`/<tool>/`), English (`/en/`), Japanese (`/ja/`), Traditional Chinese (`/zh/`), Spanish (`/es/`), Brazilian Portuguese (`/pt/`), French (`/fr/`), German (`/de/`) — e.g. `/fr/showcase/`. Every tool below exists in all eight; game terms follow each language's in-game text.
 
 ## Linking with values filled in
 

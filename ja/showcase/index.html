@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/showcase/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/showcase/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/showcase/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/showcase/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/showcase/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/showcase/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/showcase/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/showcase/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/showcase/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "おひろめスコア計算機 · 色違いコレクター", "description": "ポケモンGOのポケストップおひろめスコア計算機。高さ・重さ・個体値を入れると、ゲームデータの計算式でスコアがわかります。", "url": "https://shinypokemongo.github.io/ja/showcase/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "おひろめのスコアはどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "満点は1,178点です。高さ800点 + 重さ150点 + 個体値50点に、サイズがXXLなら178点が別に加算されます。高さはそのポケモンがなれる最大の高さにどれだけ近いか、重さは最大の重さにどれだけ近いかで決まり、個体値は3つの値の合計 ÷ 45 × 50です。"}}, {"@type": "Question", "name": "この計算機には何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンを選んで高さ・重さ・個体値を入れるとスコアを計算します。高さ・重さはポケモンの詳細画面、個体値はポケモン評価の画面の値をそのまま入れてください。サイズにXXLと表示されるなら、XXLの欄にチェックを入れます。"}}, {"@type": "Question", "name": "個体値100%ならおひろめで有利ですか？", "acceptedAnswer": {"@type": "Answer", "text": "個体値は100%でも50点なので比重は小さめです。高さが800点でスコアのほとんどなので、おひろめは実質的に高さ勝負です。XXLでなければ、どんなに大きくても1,000点を超えません。"}}, {"@type": "Question", "name": "計算したスコアがゲームのスコアと数点ずれるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "画面の高さ・重さは小数第2位で四捨五入された値なので、スコアは数点の幅でしか当てられません。そのため結果にスコアの幅も一緒に表示します。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>おひろめスコア計算機 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -175,7 +181,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">おひろめ</span><nav class="lang" aria-label="Language"><a href="/showcase/" hreflang="ko" lang="ko">한국어</a><a href="/en/showcase/" hreflang="en" lang="en">English</a><a href="/ja/showcase/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">おひろめ</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/showcase/" hreflang="ko" lang="ko">한국어</a><a href="/en/showcase/" hreflang="en" lang="en">English</a><a href="/ja/showcase/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/showcase/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/showcase/" hreflang="es" lang="es">Español</a><a href="/pt/showcase/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/showcase/" hreflang="fr" lang="fr">Français</a><a href="/de/showcase/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>おひろめスコア計算機</h1>
   </header>
 

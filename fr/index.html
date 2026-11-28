@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Outils Pokémon GO : vérificateur de recherche, score de vitrine, comparateur d’IV, coût d’amélioration, PC Méga en Ligue de Combat GO, études de terrain, attaques legacy, liste d’échanges, fonds, multiplicateurs de dégâts, entraînement au lancer et boîtes de la boutique. Faits à partir des données du jeu.">
+<title>Outils Shiny Collector · Pokémon GO</title>
+<link rel="canonical" href="https://shinypokemongo.github.io/fr/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://shinypokemongo.github.io/zh/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://shinypokemongo.github.io/pt/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Outils Shiny Collector">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Outils Shiny Collector">
+<meta property="og:description" content="Outils Pokémon GO : vérificateur de recherche, score de vitrine, comparateur d’IV, coût d’amélioration, PC Méga en Ligue de Combat GO, études de terrain, attaques legacy, liste d’échanges, fonds, multiplicateurs de dégâts, entraînement au lancer et boîtes de la boutique. Faits à partir des données du jeu.">
+<meta property="og:url" content="https://shinypokemongo.github.io/en/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Outils Shiny Collector", "url": "https://shinypokemongo.github.io/fr/", "inLanguage": "fr"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+  :root { --ink: #0E0D1C; --surface: #181730; --line: #312E58; --text: #F1EEFA; --dim: #A29DBE; --gold: #FFD166; --green: #6BF2A6; --sky: #6BD6FF;
+    --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color-scheme: dark; }
+  @media (prefers-color-scheme: light) { :root { --ink: #F6F4FB; --surface: #FFFFFF; --line: #D9D3EA; --text: #1B1730; --dim: #5C567A; --gold: #9A6B00; --green: #0B8A50; --sky: #1670B8; color-scheme: light; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); line-height: 1.6; word-break: normal; overflow-wrap: break-word; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 18px 60px; display: grid; gap: 24px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
+  h1 { margin: 2px 0 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  .about h2 { margin: 0 0 8px; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
+  .about h2 b { color: var(--gold); }
+  h1 b { color: var(--gold); }
+  p { margin: 0; color: var(--dim); }
+  .tools { display: grid; gap: 12px; }
+  .tool { display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+  .tool:hover, .tool:focus-visible { border-color: var(--gold); transform: translateY(-2px); outline: none; }
+  .tool .ic img { width: 38px; height: 38px; object-fit: contain; }
+  .tool .ic { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-family: var(--display); font-weight: 900; font-size: 20px; }
+  .tool b { display: block; color: var(--text); font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .tool span { font-size: 14px; color: var(--dim); }
+  .tool .arrow { color: var(--gold); font-weight: 700; }
+  .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  footer { font-size: 13px; color: var(--dim); }
+  @media (max-width: 440px) { .go { grid-template-columns: 1fr; } .tool { grid-template-columns: 48px 1fr; } .tool .ic { width: 48px; height: 48px; font-size: 17px; } .tool .arrow { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+footer a { display: inline; padding: 0; border: 0; border-radius: 0; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 2px; }
+
+  .tool .ic { position: relative; overflow: hidden; }
+  .tool .ic img { transition: transform .3s; }
+  .ic.play[data-mini="search"] img { animation: m-scan 1.4s ease-in-out; }
+  @keyframes m-scan { 25% { transform: translate(-6px,-2px) rotate(-8deg); } 60% { transform: translate(6px,1px) rotate(6deg); } }
+  .ic.play[data-mini="showcase"] img, .ic.play[data-mini="mega"] img { animation: m-pop 1s cubic-bezier(.16,1,.3,1); }
+  @keyframes m-pop { 30% { transform: scale(1.25) rotate(-6deg); } 60% { transform: scale(.95); } }
+  .ic.play[data-mini="research"] img { animation: m-spin 1s cubic-bezier(.3,.6,.4,1); }
+  @keyframes m-spin { to { transform: rotate(360deg); } }
+  .ic.play[data-mini="shop"] img { animation: m-flip 1s ease-in-out; }
+  @keyframes m-flip { 50% { transform: rotateY(180deg) scale(1.1); } }
+  .ic.play[data-mini="legacy"] img, .ic.play[data-mini="trade"] img { animation: m-wig .9s ease-in-out; }
+  @keyframes m-wig { 20% { transform: rotate(-12deg); } 45% { transform: rotate(10deg); } 70% { transform: rotate(-5deg); } }
+  .ic.play[data-mini="damage"] img { animation: m-hit .8s; }
+  @keyframes m-hit { 15% { transform: translateX(-5px) scale(1.15); } 30% { transform: translateX(5px); } 45% { transform: translateX(-2px); } }
+  .ic.play[data-mini="bg"] { animation: m-bg 1.6s ease-in-out; }
+  @keyframes m-bg { 50% { filter: hue-rotate(70deg) saturate(1.4); } }
+  .ic .m { position: absolute; pointer-events: none; }
+  .ic .m-dust { width: 5px; height: 5px; border-radius: 50%; background: currentColor; bottom: 6px; opacity: 0; }
+  .ic.play .m-dust { animation: m-dust 1.4s ease-in; }
+  @keyframes m-dust { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-38px); opacity: 0; } }
+  .ic .m-ring { inset: 6px; border: 2px solid currentColor; border-radius: 50%; opacity: 0; }
+  .ic.play .m-ring { animation: m-ring 1.2s cubic-bezier(.16,1,.3,1); }
+  @keyframes m-ring { 0% { transform: scale(1.5); opacity: 0; } 40% { opacity: 1; } 100% { transform: scale(.55); opacity: 0; } }
+  .ic .m-bars { left: 8px; right: 8px; bottom: 5px; height: 4px; display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+  .ic .m-bars i { background: currentColor; border-radius: 2px; transform-origin: left; transform: scaleX(0); }
+  .ic.play .m-bars i { animation: m-bar .9s cubic-bezier(.16,1,.3,1) forwards; }
+  .ic.play .m-bars i:nth-child(2) { animation-delay: .15s; } .ic.play .m-bars i:nth-child(3) { animation-delay: .3s; }
+  @keyframes m-bar { to { transform: scaleX(1); } }
+  .ic .m-bars.out { opacity: 0; transition: opacity .4s; }
+  .lang a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; }
+  footer a { display: inline-block; padding: 8px 0; }
+  @media (prefers-reduced-motion: reduce) { .ic.play *, .ic.play img, .ic.play { animation: none !important; } }
+</style>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span>Pokémon GO Shiny Collector</span><details class="lang langmenu"><summary aria-label="Language">Français</summary><nav><a href="/" hreflang="ko" lang="ko">한국어</a><a href="/en/" hreflang="en" lang="en">English</a><a href="/ja/" hreflang="ja" lang="ja">日本語</a><a href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/" hreflang="es" lang="es">Español</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="/de/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>Outils <b>Shiny Collector</b></h1>
+  </header>
+
+  <nav class="tools" aria-label="Outils">
+    <a class="tool" href="search/">
+      <span class="ic" data-mini="search" style="background:#0E3B27;color:#6BF2A6"><img src="/ic/search.webp" alt="" width="38" height="38"></span>
+      <span><b>Vérificateur de recherche</b><span>Collez une recherche pour voir ce qu’elle veut dire, corriger les erreurs et la copier</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="showcase/">
+      <span class="ic" data-mini="showcase" style="background:#3A2F12;color:#FFD166"><img src="/ic/showcase.webp" alt="" width="38" height="38"></span>
+      <span><b>Calculateur de score de Concours</b><span>Entrez la taille, le poids et les IV pour voir le score</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="pick/">
+      <span class="ic" data-mini="pick" style="background:#3B2A10;color:#FFCF3A"><img src="/ic/pick.webp" alt="" width="38" height="38"></span>
+      <span><b>Lequel recharger ?</b><span>Comparez les IV d’un même Pokémon, jugés sous sa forme évoluée ; cherchez aussi par type ou capacité</span></span>
+      <span class="arrow">→</span>
+    </a>    <a class="tool" href="powerup/">
+      <span class="ic" data-mini="powerup" style="background:#3A1745;color:#F29BFF"><img src="/ic/powerup.webp" alt="" width="38" height="38"></span>
+      <span><b>Calculateur du coût de recharge</b><span>Choisissez le nombre sur le bouton Améliorer pour voir combien de poussière Étoile il faut</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="mega/">
+      <span class="ic" data-mini="mega" style="background:#3A1A12;color:#FF8A5C"><img src="/ic/mega.webp" alt="" width="38" height="38"></span>
+      <span><b>Calculateur de PC des Méga-Évolutions en Ligue Combat GO</b><span>PC d’un Pokémon méga-évolué en Ligue Super, Hyper et Master, avec son niveau et le rang de ses IV</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="research/">
+      <span class="ic" data-mini="research" style="background:#12304A;color:#7CC8FF"><img src="/ic/research.webp" alt="" width="38" height="38"></span>
+      <span><b>Études de terrain du moment</b><span>Les études de terrain du moment et leurs Pokémon en récompense sur une page, celles d’évènement en premier</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="legacy/">
+      <span class="ic" data-mini="legacy" style="background:#0C3A33;color:#5FE3C8"><img src="/ic/legacy.webp" alt="" width="38" height="38"></span>
+      <span><b>Liste des attaques legacy</b><span>Capacités qu’on n’apprend qu’avec une CT d’élite, par famille d’évolution</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="bg/">
+      <span class="ic" data-mini="bg" style="background:#3A1430;color:#FF6FB8"><img src="/ic/bg.webp" alt="" width="38" height="38"></span>
+      <span><b>Aperçu des fonds Pokémon</b><span>Mettez des fonds spéciaux et de lieu sur des Pokémon Dynamax et Gigamax, ajoutez la marque Dynamax et enregistrez la carte</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="trade/">
+      <span class="ic" data-mini="trade" style="background:#3A2F12;color:#FFD86B"><img src="/ic/trade.webp" alt="" width="38" height="38"></span>
+      <span><b>Crée ta liste d’échange Pokémon</b><span>Vos listes « recherche » et « échange » en une image, avec chromatiques, costumes et fonds</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="damage/">
+      <span class="ic" data-mini="damage" style="background:#10304A;color:#5CC8FF"><img src="/ic/damage.webp" alt="" width="38" height="38"></span>
+      <span><b>Multiplicateurs de dégâts</b><span>Bonus de type, météo, Méga, amis : combien tout cela fait au total</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="circle/">
+      <span class="ic" data-mini="circle" style="background:#3D1A10;color:#FF7A59"><img src="/ic/circle.webp" alt="" width="38" height="38"></span>
+      <span><b>Entraînement au cercle bloqué</b><span>De Nice à Excellent : entraînez-vous au bon moment pour lancer</span></span>
+      <span class="arrow">→</span>
+    </a>
+    <a class="tool" href="shop/">
+      <span class="ic" data-mini="shop" style="background:#3A2D0C"><img src="/shop/ic/coin.webp" alt="" width="36" height="36"></span>
+      <span><b>Calculateur de boîtes de la Boutique</b><span>Entrez le prix et le contenu d’une boîte : vraie réduction, coût par raid et prix le plus bas</span></span>
+      <span class="arrow">→</span>
+    </a>
+  </nav>
+
+  <nav class="go" aria-label="Chaînes">
+    <a href="https://www.youtube.com/@ShinyPokemongo?sub_confirmation=1" target="_blank" rel="noopener"><b>▶ YouTube</b><span>@ShinyPokemongo (en coréen)</span></a>
+    <a href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><b>▤ Blog</b><span>Guides en une page (en coréen)</span></a>
+  </nav>
+
+  <section class="about">
+    <h2>Regardez la vidéo, <b>utilisez-la ici</b></h2>
+    <p>Des outils pour mettre tout de suite en pratique ce qu’expliquent les vidéos YouTube. Faits à partir des données du jeu et de vérifications en jeu.</p>
+  </section>
+
+  <footer>Questions ou demandes : <a href="mailto:back6845@gmail.com">back6845@gmail.com</a><br>Outil de fan, sans lien avec Nintendo ni Niantic.</footer>
+</div>
+<script>
+(function(){
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches; if (RM) return;
+  var ics = document.querySelectorAll('.tool .ic[data-mini]');
+  ics.forEach(function(ic){
+    var k = ic.getAttribute('data-mini'), h = '';
+    if (k === 'powerup') for (var i = 0; i < 4; i++) h += '<span class="m m-dust" style="left:' + (12 + i * 9) + 'px;animation-delay:' + (i * .18) + 's"></span>';
+    if (k === 'circle') h = '<span class="m m-ring"></span>';
+    if (k === 'pick') h = '<span class="m m-bars"><i></i><i></i><i></i></span>';
+    if (h) ic.insertAdjacentHTML('beforeend', h);
+  });
+  function play(ic){ ic.classList.remove('play'); var b = ic.querySelector('.m-bars'); if (b) b.classList.remove('out'); void ic.offsetWidth; ic.classList.add('play'); if (b) setTimeout(function(){ b.classList.add('out'); }, 1500); }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e, n){ if (e.isIntersecting) { var ic = e.target; setTimeout(function(){ play(ic); }, 120 * n); io.unobserve(ic); } }); }, { threshold: .8 });
+  ics.forEach(function(ic){ io.observe(ic); var card = ic.closest('.tool'); ['pointerenter','focus'].forEach(function(t){ card.addEventListener(t, function(){ play(ic); }); }); });
+})();
+</script>
+<script src="/fx/fx.js" defer></script>
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

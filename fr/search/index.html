@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="/search/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vérificateur de recherche Pokémon GO : collez une chaîne de recherche pour voir ce qu’elle signifie, repérer les erreurs et créer des chaînes pour trier le stockage, les échanges et la Ligue Combat GO.">
+<link rel="canonical" href="https://shinypokemongo.github.io/fr/search/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/search/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/search/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/search/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/search/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/search/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/search/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/search/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/search/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/search/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shiny Collector Tools">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Vérificateur de recherche · Shiny Collector">
+<meta property="og:description" content="Vérificateur de recherche Pokémon GO : collez une chaîne de recherche pour voir ce qu’elle signifie, repérer les erreurs et créer des chaînes pour trier le stockage, les échanges et la Ligue Combat GO.">
+<meta property="og:url" content="https://shinypokemongo.github.io/fr/search/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/search.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vérificateur de recherche · Shiny Collector", "description": "Vérificateur de recherche Pokémon GO : collez une chaîne de recherche pour voir ce qu’elle signifie, repérer les erreurs et créer des chaînes pour trier le stockage, les échanges et la Ligue Combat GO.", "url": "https://shinypokemongo.github.io/fr/search/", "inLanguage": "fr", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Que faut-il saisir dans ce vérificateur ?", "acceptedAnswer": {"@type": "Answer", "text": "Collez telle quelle la chaîne de recherche utilisée dans la recherche du stockage de Pokémon GO. L’outil explique simplement ce qu’elle signifie, signale les erreurs et vous permet de copier une version corrigée. Les règles ont été testées en les saisissant dans la version coréenne du jeu ; les mots-clés français viennent du texte du jeu."}}, {"@type": "Question", "name": "Que signifient & , ! et - dans une recherche Pokémon GO ?", "acceptedAnswer": {"@type": "Answer", "text": "& signifie « et », , signifie « ou », ! exclut le mot qui le suit, et - après un nombre signifie « ou plus ». Les virgules se regroupent avant &, et les parenthèses ne fonctionnent pas."}}, {"@type": "Question", "name": "Pourquoi !chromatique,légendaire n’exclut-il pas les légendaires chromatiques ?", "acceptedAnswer": {"@type": "Answer", "text": "Le point d’exclamation ne s’applique qu’au mot qui le suit. !chromatique,légendaire se lit « pas chromatique ou légendaire », donc ce que vous vouliez exclure revient. Excluez les éléments un par un avec &! , comme !chromatique&!légendaire ."}}, {"@type": "Question", "name": "Quelle est la différence entre distance100 et distance100- ?", "acceptedAnswer": {"@type": "Answer", "text": "Sans tiret, cela veut dire « dans un rayon de ». distance100 signifie à 100 km ou moins, et distance100- signifie 100 km ou plus. Les Pokémon capturés en Raid à distance sont mesurés depuis l’Arène du Raid : chercher les captures lointaines fait donc remonter des légendaires de Raids à distance. Pour les échanges, ajoutez &!légendaire ."}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+<title>Vérificateur de recherche · Shiny Collector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0F0D1C; --surface: #1A1830; --surface-2: #221F3D; --line: #34305A;
+    --text: #F1EEFA; --dim: #A29DBE; --faint: #9893B8;
+    --green: #6BF2A6; --green-deep: #0E3B27;
+    --red: #FF7A87; --red-deep: #3A1A26;
+    --gold: #FFD166; --gold-deep: #3A331A;
+    --lilac: #C6A8FF; --lilac-deep: #2A2248;
+    --sky: #86CBFF; --sky-deep: #152D45;
+    --bar: #F5A04A; --bar-full: #F2555A;    --on-green: #07140D; --on-gold: #1E1400; --red-line: #6A2C3A; --gold-line: #6A5A26; --green-line: #1F6A47; --game-line: transparent;
+    --display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F6F4FB; --surface: #FFFFFF; --surface-2: #EFECF7; --line: #D9D3EA;
+      --text: #1B1730; --dim: #5C567A; --faint: #686283;
+      --green: #08774A; --green-deep: #E0F5EA; --red: #B42C3E; --red-deep: #FCE4E7;
+      --gold: #7F5800; --gold-deep: #FBF0CF; --lilac: #7446C8; --lilac-deep: #EDE4FB; --sky: #145F9C; --sky-deep: #E0EFFA;
+      --on-green: #FFFFFF; --on-gold: #FFFFFF; --red-line: #F1B5BD; --gold-line: #E6CF8A; --green-line: #A9DFC2; --game-line: #D9D3EA;
+      color-scheme: light;
+    }
+  }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: normal; overflow-wrap: break-word; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 16px 60px; display: grid; gap: 44px; }
+  a { color: var(--sky); }
+  button, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  code, .mono { font-family: var(--mono); font-weight: 700; }
+
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -26px; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .home:hover { border-color: currentColor; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--gold); }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .about h2 em { font-style: normal; color: var(--red); text-decoration: line-through; text-decoration-thickness: 3px; }
+  .about h2 strong { color: var(--green); }
+  .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-size: 15px; line-height: 1.4; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "2"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14.5px; overflow-wrap: anywhere; }
+  .faq > div code { color: var(--text); }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 23px; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 16px; color: var(--dim); font-size: 14px; }
+  .eyebrow { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; color: var(--green); }
+
+  .btn { border: 0; border-radius: 10px; padding: 9px 16px; font-weight: 700; font-size: 14px; background: var(--green); color: var(--on-green); white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+  .btn.done { background: var(--gold); color: var(--on-gold); }
+
+  .checker { display: grid; gap: 14px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .checker textarea { width: 100%; min-height: 84px; resize: vertical; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-weight: 700; font-size: 16px; line-height: 1.45; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--dim); }
+  .samples button { min-height: 40px; border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--dim); }
+  .verdict { display: grid; gap: 10px; }
+  .issue { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; font-size: 14px; }
+  .issue.bad { background: var(--red-deep); border: 1px solid var(--red-line); }
+  .issue.warn { background: var(--gold-deep); border: 1px solid var(--gold-line); }
+  .issue.ok { background: var(--green-deep); border: 1px solid var(--green-line); }
+  .issue b { font-family: var(--display); font-weight: 800; }
+  .issue.bad b { color: var(--red); } .issue.warn b { color: var(--gold); } .issue.ok b { color: var(--green); }
+  .reading { display: grid; gap: 8px; }
+  .reading h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .rows { display: grid; gap: 6px; }
+  .row { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: start; }
+  .tag { justify-self: start; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+  .tag.show { background: var(--green-deep); color: var(--green); }
+  .tag.hide { background: var(--red-deep); color: var(--red); }
+  .tag.unk { background: var(--surface-2); color: var(--faint); }
+  .row .what { font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+  .row .what .or { color: var(--dim); font-size: 13px; margin: 0 4px; }
+  .row .what code { font-size: 12.5px; color: var(--faint); margin-left: 6px; }
+  .fixed { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--green-deep); }
+  .fixed code { color: var(--green); font-size: 14px; word-break: break-all; line-height: 1.45; }
+
+
+  .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  .go a.yt b::before { content: "▶ "; color: #FF5A5A; }
+  .go a.bl b::before { content: "▤ "; color: #4CD37A; }
+  @media (max-width: 440px) { .go { grid-template-columns: 1fr; } }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tabs button { min-height: 40px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; color: var(--dim); }
+  .tabs button[aria-selected="true"] { background: var(--text); color: var(--ink); border-color: var(--text); }
+  .recipe { display: grid; gap: 10px; }
+  .step { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 900; background: var(--surface-2); color: var(--gold); }
+  .step .body { display: grid; gap: 8px; min-width: 0; }
+  .step .t { font-family: var(--display); font-weight: 800; }
+  .step .why { font-size: 14px; color: var(--dim); }
+  .step .q { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--green-deep); }
+  .step .q code { color: var(--green); font-size: 14px; word-break: break-all; }
+  .step .fav { font-size: 12.5px; color: var(--faint); }
+  .step .fav b { color: var(--dim); }
+  .typepick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .typepick select { min-height: 40px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+
+
+  .builder { display: grid; gap: 22px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-family: var(--display); font-weight: 800; font-size: 15px; }
+  legend span { font-family: var(--body); font-weight: 500; color: var(--dim); font-size: 13px; margin-left: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip label { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 600; color: var(--dim); cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+  .chip label code { font-size: 12.5px; opacity: .8; }
+  .chip input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .show .chip input:checked + label { background: var(--green-deep); border-color: var(--green); color: var(--green); }
+  .hide .chip input:checked + label { background: var(--red-deep); border-color: var(--red); color: var(--red); }
+  .hide .chip input:checked + label::before { content: "!"; font-family: var(--mono); font-weight: 700; }
+  .and .chip input:checked + label { background: var(--gold-deep); border-color: var(--gold); color: var(--gold); }
+  .pick .chip input:checked + label { background: var(--lilac-deep); border-color: var(--lilac); color: var(--lilac); }
+  .nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .num { display: grid; gap: 4px; }
+  .num label { font-size: 13px; font-weight: 600; color: var(--dim); }
+  .num input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-family: var(--mono); font-weight: 700; font-size: 16px; }
+  .num input::placeholder { color: var(--faint); font-weight: 600; }
+  .hint { margin: 0; font-size: 13px; color: var(--dim); }
+  .reset-row { display: flex; justify-content: flex-end; margin-top: -12px; }
+
+  .appraisal { display: grid; gap: 16px; padding: 18px; border-radius: 18px; background: #F4F1EC; color: #3A3A48; border: 1px solid var(--game-line); }
+  .appraisal .ahead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .appraisal .ahead b { font-family: var(--display); font-weight: 800; font-size: 15px; }
+  .appraisal .ahead span { font-size: 12.5px; color: #66636F; }
+  .stat { display: grid; gap: 6px; }
+  .stat .lab { font-size: 13px; font-weight: 700; color: #5A5868; display: flex; justify-content: space-between; }
+  .stat .lab em { font-style: normal; font-family: var(--mono); color: #276B48; }
+  .segs { display: grid; grid-template-columns: 0.6fr 1fr 1fr 0.8fr 0.6fr; gap: 4px; margin-bottom: 22px; }
+  .seg { height: 40px; border: 0; border-radius: 4px; background: #D9D5CE; position: relative; font-size: 12.5px; font-weight: 700; color: #57545F; padding: 0; }
+  .seg.on { background: var(--bar); color: #3A1D00; }
+  .seg.on.full { background: var(--bar-full); color: #2B0A0C; }
+  .seg small { position: absolute; left: 0; right: 0; bottom: -21px; font-size: 12.5px; color: #66636F; font-weight: 600; white-space: nowrap; }
+  .appraisal .note { font-size: 12.5px; color: #66636F; margin: 10px 0 0; }
+  .appraisal .fixed { background: #E3F5EA; }
+  .appraisal .fixed code { color: #1D6B45; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  .presets button { min-height: 40px; border: 1px solid #CFCAC2; background: #fff; border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 700; color: #4A4858; }
+
+  .event { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .event .when { font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .event .when span { color: var(--gold); }
+  .pending { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: var(--gold-deep); color: var(--gold); }
+
+  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .rule { text-align: center; padding: 10px 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .rule b { display: block; font-family: var(--mono); font-size: 26px; color: var(--green); line-height: 1.1; }
+  .rule span { font-size: 13px; font-weight: 600; }
+
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
+  footer .who b { color: var(--gold); }
+  footer a { display: inline-block; padding-block: 10.5px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none; z-index: 6; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 14px; transition: opacity .2s, transform .2s; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .boxprev { display: grid; gap: 8px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .boxprev h3 { margin: 0; font-size: 13px; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+  .bgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .bcell { position: relative; display: grid; justify-items: center; gap: 0; padding: 4px 2px 3px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); transition: opacity .25s, transform .3s cubic-bezier(.16,1,.3,1), filter .25s; }
+  .bcell.lucky { background: radial-gradient(circle at 50% 50%, var(--gold-deep) 0 45%, var(--surface-2) 75%); border-color: var(--gold-line); }
+  .bcell img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .bcell.shadow img { filter: drop-shadow(0 0 4px var(--lilac)); }
+  .bcell.pure img { filter: drop-shadow(0 0 4px var(--sky)); }
+  .bcell .cp, .bcell .km { font-family: var(--mono); font-weight: 700; font-size: 12.5px; line-height: 1.3; white-space: nowrap; }
+  .bcell .cp { color: var(--text); }
+  .bcell .km { color: var(--dim); }
+  .bcell .sh { position: absolute; top: 22px; left: 4px; width: 14px; height: 14px; }
+  .bcell .sh path { fill: var(--gold); }
+  .bcell.off { opacity: .25; transform: scale(.9); filter: grayscale(1); }
+  .bsum { margin: 0; font-size: 14px; color: var(--dim); }
+  .bsum b { color: var(--text); font-family: var(--display); font-weight: 800; }
+  .bskip { margin: 0; font-size: 13px; color: var(--dim); }
+  .bskip code { color: var(--text); font-size: 12.5px; }
+  .sharerow { display: flex; justify-content: flex-end; }
+  .sharerow .btn { min-height: 40px; }
+  @media (max-width: 520px) { .bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  @media (max-width: 440px) {
+    .rules { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 64px 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/fr/">Outils <b>Shiny Collector</b></a><span class="here">Recherche</span><details class="lang langmenu"><summary aria-label="Language">Français</summary><nav><a href="/search/" hreflang="ko" lang="ko">한국어</a><a href="/en/search/" hreflang="en" lang="en">English</a><a href="/ja/search/" hreflang="ja" lang="ja">日本語</a><a href="/zh/search/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/search/" hreflang="es" lang="es">Español</a><a href="/pt/search/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/search/" hreflang="fr" lang="fr" aria-current="page">Français</a><a href="/de/search/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>Vérificateur de recherche</h1>
+  </header>
+
+  
+  <section aria-labelledby="chk-h">
+    <h2 id="chk-h" class="vh">Ma recherche est-elle correcte ?</h2>
+    <div class="checker">
+      <label for="q" class="sr" style="font-size:13px;color:var(--dim)">Chaîne de recherche</label>
+      <textarea id="q" spellcheck="false" autocomplete="off" data-fx-state></textarea>
+      <div class="samples">Exemples :<span id="samples"></span></div>
+      <div class="issue warn"><b>Mots-clés tirés du texte français du jeu — pas encore testés sur téléphone</b><div>Les règles des symboles (&amp; , ! -) ont été testées dans la version coréenne. Les mots français viennent du texte du jeu, mais n’ont pas encore été saisis dans le jeu en français.</div></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <div class="reading">
+        <h3>Comment elle se lit</h3>
+        <div class="rows" id="rows"></div>
+      </div>
+      <div class="boxprev">
+        <h3>Si votre stockage ressemblait à ça</h3>
+        <div class="bgrid" id="bgrid"></div>
+        <p class="bsum" id="bsum" data-fx-roll="fast" aria-live="polite"></p>
+        <p class="bskip" id="bskip" hidden></p>
+      </div>
+      <div class="sharerow"><button class="btn ghost" type="button" data-fx-share=".checker">Copier le lien du résultat</button></div>
+    </div>
+  </section>
+
+  <nav class="go" aria-label="Plus">
+    <a class="yt" href="https://youtube.com/shorts/sdcebb5ZICM" target="_blank" rel="noopener"><b>Voir la vidéo (en coréen)</b><span>Comment une ligne fait passer un stockage de 9 168 Pokémon à 2 003</span></a>
+    <a class="bl" href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><b>Les recherches en une page (en coréen)</b><span>À enregistrer depuis le blog</span></a>
+  </nav>
+
+  
+  <section aria-labelledby="rc-h">
+    <div class="eyebrow">Recettes</div>
+    <h2 id="rc-h">Que voulez-vous faire ?</h2>
+    <p class="sub">Copiez-les dans l’ordre. Appuyez longuement sur une recherche récente pour l’enregistrer en favori : ce sera plus simple la prochaine fois.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="recipe" id="recipe" role="tabpanel"></div>
+  </section>
+
+  
+  <section aria-labelledby="bd-h">
+    <div class="eyebrow">Créer la vôtre</div>
+    <h2 id="bd-h">Touchez pour assembler</h2>
+    <p class="sub">La chaîne de recherche apparaît juste en dessous au fil de vos choix. Virgules, points d’exclamation et tirets sont gérés pour vous.</p>
+    <div class="builder">
+      <fieldset class="show">
+        <legend>Évaluation à afficher<span>aucune = toutes</span></legend>
+        <div class="chips" id="stars"></div>
+      </fieldset>
+      <fieldset class="hide">
+        <legend>Exclure<span>chacun reçoit son point d’exclamation</span></legend>
+        <div class="chips" id="excl"></div>
+      </fieldset>
+      <fieldset class="and">
+        <legend>Conditions d’évolution<span>toutes doivent être remplies</span></legend>
+        <div class="chips" id="cond"></div>
+      </fieldset>
+      <fieldset>
+        <legend>PC · jours depuis la capture<span>un seul côté suffit</span></legend>
+        <div class="nums">
+          <div class="num"><label for="cpMin">PC min</label><input id="cpMin" type="number" inputmode="numeric" min="0" placeholder="ex. : 1000"></div>
+          <div class="num"><label for="cpMax">PC max</label><input id="cpMax" type="number" inputmode="numeric" min="0" placeholder="ex. : 1500"></div>
+          <div class="num"><label for="dayMin">Jours min</label><input id="dayMin" type="number" inputmode="numeric" min="0" placeholder="ex. : 0"></div>
+          <div class="num"><label for="dayMax">Jours max</label><input id="dayMax" type="number" inputmode="numeric" min="0" placeholder="ex. : 7"></div>
+        </div>
+        <p class="hint">Jours 0 = aujourd’hui (dans les 24 heures). PC max 1500 = Ligue Super, 2500 = Ligue Hyper.</p>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>Année de capture<span>un seul choix</span></legend>
+        <div class="chips" id="year"></div>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>Distance du lieu de capture<span>tiret après le nombre = ou plus</span></legend>
+        <div class="chips" id="dist"></div>
+      </fieldset>
+      <div class="fixed"><code id="bq"></code><button class="btn" type="button" id="bcopy" data-fx-copy>Copier</button></div>
+      <div class="reset-row"><button class="btn ghost" type="button" id="breset">↺ Réinitialiser</button></div>
+      <p class="hint">Les Pokémon capturés en Raid à distance sont mesurés depuis l’Arène du Raid. Pour les recherches par distance, excluez aussi <b>légendaire</b> : ce sera plus pratique.</p>
+    </div>
+  </section>
+
+  
+  <section aria-labelledby="ap-h">
+    <div class="eyebrow">Ligue Combat GO</div>
+    <h2 id="ap-h">Choisir avec les barres d’évaluation</h2>
+    <p class="sub">Touchez les barres comme dans l’évaluation du jeu. Vous obtenez une chaîne de recherche qui n’affiche que les Pokémon situés dans les tranches choisies.</p>
+    <div class="appraisal">
+      <div class="ahead"><b>Tranches d’IV</b><span>0 · 1~5 · 6~10 · 11~14 · 15</span></div>
+      <div class="stat" data-stat="atk"><div class="lab">Attaque <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="def"><div class="lab">Défense <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="stat" data-stat="hp"><div class="lab">PV <em></em></div><div class="segs" data-fx-noseg></div></div>
+      <div class="presets">
+        <button type="button" data-p="0-1,4,4">PvP strict</button>
+        <button type="button" data-p="0-1,3-4,3-4">PvP large</button>
+        <button type="button" data-p="4,4,4">IV 100 %</button>
+        <button type="button" data-p="0,0,0">IV 0 %</button>
+      </div>
+      <div class="fixed"><code id="apq"></code><button class="btn" type="button" id="apcopy" data-fx-copy>Copier</button></div>
+      <p class="note" style="margin:0">Plus l’Attaque est basse, plus le niveau atteignable sous une limite de PC est élevé. Pour la Ligue Super, ajoutez cp-1500&amp; devant le résultat.</p>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="ru-h">
+    <h2 id="ru-h">Seulement quatre symboles</h2>
+    <p class="sub">Les virgules se regroupent avant &amp;, et les parenthèses ne fonctionnent pas.</p>
+    <div class="rules">
+      <div class="rule"><b>&amp;</b><span>et</span></div>
+      <div class="rule"><b>,</b><span>ou</span></div>
+      <div class="rule"><b>!</b><span>exclut le mot suivant</span></div>
+      <div class="rule"><b>-</b><span>après un nombre = ou plus</span></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">Un symbole, et vos <em>légendaires chromatiques</em> finissent dans la <strong>liste de transfert</strong></h2>
+    <p class="lede">Collez une chaîne de recherche trouvée n’importe où. L’outil explique simplement ce qu’elle signifie, signale les erreurs et vous donne une version corrigée à copier. Les règles ont été testées en les saisissant dans la version coréenne du jeu ; les mots-clés français viennent du texte du jeu.</p>
+    <div class="faqs">
+      <details class="faq"><summary>Que faut-il saisir dans ce vérificateur ?</summary><div>Collez telle quelle la chaîne de recherche utilisée dans la recherche du stockage de Pokémon GO. L’outil explique simplement ce qu’elle signifie, signale les erreurs et vous permet de copier une version corrigée. Les règles ont été testées en les saisissant dans la version coréenne du jeu ; les mots-clés français viennent du texte du jeu.</div></details>
+      <details class="faq"><summary>Que signifient &amp; , ! et - dans une recherche Pokémon GO ?</summary><div><code>&amp;</code> signifie « et », <code>,</code> signifie « ou », <code>!</code> exclut le mot qui le suit, et <code>-</code> après un nombre signifie « ou plus ». Les virgules se regroupent avant &amp;, et les parenthèses ne fonctionnent pas.</div></details>
+      <details class="faq"><summary>Pourquoi !chromatique,légendaire n’exclut-il pas les légendaires chromatiques ?</summary><div>Le point d’exclamation ne s’applique qu’au mot qui le suit. <code>!chromatique,légendaire</code> se lit « pas chromatique ou légendaire », donc ce que vous vouliez exclure revient. Excluez les éléments un par un avec &amp;! , comme <code>!chromatique&amp;!légendaire</code>.</div></details>
+      <details class="faq"><summary>Quelle est la différence entre distance100 et distance100- ?</summary><div>Sans tiret, cela veut dire « dans un rayon de ». <code>distance100</code> signifie à 100 km ou moins, et <code>distance100-</code> signifie 100 km ou plus. Les Pokémon capturés en Raid à distance sont mesurés depuis l’Arène du Raid : chercher les captures lointaines fait donc remonter des légendaires de Raids à distance. Pour les échanges, ajoutez <code>&amp;!légendaire</code>.</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>Shiny Collector</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a> · <a href="/fr/">Outils</a></div>
+    <div>Règles vérifiées dans la version coréenne (19 sept. 2026) ; mots-clés français tirés du texte du jeu, pas encore testés sur téléphone. Règles de combinaison : Pokémon GO Wiki · Bonbons d’échange : Bulbapedia, Pokétory · Chanceux garanti : Pokétory, pogoalley. Les mots-clés peuvent changer avec les mises à jour du jeu.</div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const T = {"copied": "Copié · collez-le dans la recherche du jeu", "blocked": "Copie automatique bloquée · appuyez longuement sur le texte pour copier", "copiedBtn": "Copié", "longPress": "Appui long", "copy": "Copier", "star": {"0": "0 étoile (évaluation de 49 % ou moins)", "1": "1 étoile (51–64 %)", "2": "2 étoiles (67–80 %)", "3": "3 étoiles (82–98 %)", "4": "4 étoiles (100 %)"}, "rAB": "{a}–{b}{u}", "rUp": "{a}{u} ou plus", "rDown": "{b}{u} ou moins", "not": "pas {w}", "or": " ou ", "tag": "avec le mot-clé « {t} »", "iv": "IV {s} {r}", "cp": "PC {r}", "cpExact": " exactement", "distIn": "capturé à {n} km ou moins de votre position actuelle", "distR": "capturé à {r} de votre position actuelle", "km": " km", "age0": "capturé aujourd’hui (dans les 24 heures)", "ageN": "capturé il y a {n} jours", "ageR": "capturé il y a {r}", "days": " jours", "yearN": "capturé en {n}", "yearTo": "capturé en {n} ou avant", "yearR": "capturé en {r}", "move": "a une {k} de type {t}", "moveK": {"1": "Attaque Immédiate", "2": "Attaque Chargée", "3": "deuxième Attaque Chargée"}, "moveAny": "attaque", "family": "toute la famille d’évolution de {t}", "dex": "n° {t} du Pokédex", "type": "type {t}", "name": "Pokémon dont le nom commence par « {t} »", "pasteT": "Collez une chaîne de recherche", "pasteB": "Ou touchez l’un des exemples.", "parenT": "Les parenthèses ne fonctionnent pas", "parenB": "La recherche du jeu ignore les parenthèses. Organisez l’ordre avec cette règle : les virgules se regroupent avant &.", "negT": "Le point d’exclamation ne s’applique qu’au mot qui le suit", "negB": "{code} se lit « {read} », donc ce que vous vouliez exclure revient. Excluez les éléments un par un avec &! . (La ligne corrigée ci-dessous les exclut tous.)", "starT": "« {t} » cherche un numéro de Pokédex", "starB": "Pour un nombre d’étoiles, ajoutez l’astérisque : {code}", "dashT": "Sans tiret, cela veut dire « dans un rayon de »", "dashB": "{code} signifie à {n} km ou moins. Pour trouver ceux capturés loin, utilisez {code2}", "remoteT": "Les Raids à distance sont mesurés depuis l’Arène", "remoteB": "Chercher les captures lointaines fait remonter beaucoup de légendaires de Raids à distance. Pour les échanges, ajoutez {code}.", "unkT": "Les mots inconnus sont lus comme une recherche par nom", "unkB": "{codes} — si ce n’est pas un nom ou un surnom de Pokémon, c’est peut-être une faute de frappe.", "okT": "La syntaxe semble correcte", "okB": "Elle se lit ainsi :", "fixCopy": "Copier corrigé", "only": "Seuls", "excl": "Sans", "mixed": "Mixte ⚠", "orSpan": "ou", "none": "Rien pour l’instant", "typeLabel": "Type", "fav": "Nom de favori suggéré :", "pickCond": "(choisissez des conditions)", "cleared": "Sélection effacée", "pickSeg": "(touchez les barres pour choisir les tranches)", "statName": {"atk": "Attaque", "def": "Défense", "hp": "PV"}}, K = {"terms": [["chromatique", "chromatique"], ["légendaire", "légendaire"], ["fabuleux", "fabuleux"], ["ultra-chimère", "Ultra-Chimère"], ["chanceux", "chanceux"], ["obscur", "obscur"], ["costume", "costumé (évènement)"], ["fond", "avec un fond"], ["@spécial", "connaît une attaque legacy"], ["nouvelleévolution", "son évolution ajoute une entrée au Pokédex"], ["objet", "évolue avec un objet"], ["évolutionparquête", "évolue sous condition"], ["évolutionparéchange", "évolue avec moins de Bonbons, ou sans, s’il est échangé"], ["mégaévolue", "peut méga-évoluer maintenant"], ["dynamax", "peut utiliser Dynamax"], ["gigamax", "peut utiliser Gigamax"], ["défenseur", "défend une Arène"], ["échangé", "reçu lors d’un échange"], ["éclos", "éclos d’un Œuf"], ["purifié", "purifié"], ["raid", "capturé en Raid"], ["étude", "capturé grâce à une étude"], ["rocket", "obtenu auprès de la Team GO Rocket"], ["bonbonl", "rechargé avec des Bonbons L"], ["oeufseulement", "ne sort que des Œufs"], ["fonddelieu", "avec un fond de lieu"], ["xxl", "XXL"], ["xxs", "XXS"]], "types": ["normal", "feu", "eau", "plante", "électrik", "glace", "combat", "poison", "sol", "vol", "psy", "insecte", "roche", "spectre", "dragon", "ténèbres", "acier", "fée"], "w": {"shiny": "chromatique", "legend": "légendaire", "myth": "fabuleux", "ub": "ultra-chimère", "lucky": "chanceux", "shadow": "obscur", "costume": "costume", "bg": "fond", "legacy": "@spécial", "evolvenew": "nouvelleévolution", "item": "objet", "quest": "évolutionparquête", "tradeevo": "évolutionparéchange", "mega": "mégaévolue", "dmax": "dynamax", "gmax": "gigamax", "defender": "défenseur", "traded": "échangé", "hatched": "éclos", "purified": "purifié", "raid": "raid", "research": "étude", "rocket": "rocket", "candyxl": "bonbonl", "eggsonly": "oeufseulement", "locbg": "fonddelieu", "distance": "distance", "age": "âge", "year": "année", "attack": "attaque", "defense": "défense"}, "recipes": [{"id": "cd", "label": "Après la Journée Communauté", "steps": [["D’abord, faire évoluer", "Ceux dont l’évolution ajouterait une entrée au Pokédex. À faire avant de trier.", "nouvelleévolution", "NouveauDex"], ["Vérifier les attaques exclusives", "Ceux qui ont une attaque legacy : gardez-les pour les échanges, même avec de faibles IV.", "@spécial", "Legacy"], ["Trier les captures du jour", "Captures du jour de 0 à 2 étoiles, sans les chromatiques, chanceux, costumés ou avec un fond.", "âge0&0*,1*,2*&!chromatique&!chanceux&!costume&!fond", "TriDuJour"]]}, {"id": "full", "label": "Stockage plein", "steps": [["D’abord, faire évoluer", "Complétez le Pokédex avant de transférer.", "nouvelleévolution", "NouveauDex"], ["Candidats au transfert", "Seulement 0 à 2 étoiles, les Pokémon précieux étant retirés. Jetez quand même un œil avant de transférer.", "0*,1*,2*&!chromatique&!légendaire&!fabuleux&!ultra-chimère&!chanceux&!obscur&!costume&!fond&!@spécial&!#", "Transfert"], ["Vérifier ce qu’il faut garder", "Tout ce qu’il faut garder, d’un coup d’œil.", "4*,chromatique,chanceux,légendaire,fabuleux,obscur,costume,fond,#", "Garder"]]}, {"id": "trade", "label": "Avant un échange", "steps": [["Chanceux garanti", "Les Pokémon capturés en 2020 ou avant deviennent des Pokémon Chanceux garantis lors d’un échange (45 par personne). IV d’au moins 12, moitié moins de Poussières Étoiles pour les recharger.", "année-2020", "ChanceuxGaranti"], ["3 Bonbons par échange", "Capturés à plus de 100 km de distance. Les légendaires de Raids à distance sont retirés.", "distance100-&!légendaire", "3Bonbons"], ["Évoluer sans Bonbons", "Évoluent avec moins de Bonbons, ou sans, s’ils sont échangés.", "évolutionparéchange", "ÉvoÉchange"], ["Attaques legacy", "Lors d’un échange, les attaques restent les mêmes ; seuls les IV sont tirés à nouveau. Une CT d’élite économisée.", "@spécial", "Legacy"]]}, {"id": "pvp", "label": "Saison de la Ligue Combat GO", "steps": [["Strict", "Attaque dans la tranche la plus basse, Défense et PV à 15.", "0-1attaque&4défense&4hp", "PvPStrict"], ["Plus large", "Défense et PV de 11 à 15.", "0-1attaque&3-4défense&3-4hp", "PvPLarge"]]}, {"id": "raid", "label": "Avant un Raid", "steps": [["Deux attaques du même type", "Attaquants dont l’Attaque Immédiate et l’Attaque Chargée sont toutes deux de ce type.", "TYPE", "Attaquants"]]}], "excl": [["shiny", "Chromatique", "chromatique", true], ["legend", "Légendaire", "légendaire", true], ["myth", "Fabuleux", "fabuleux", true], ["ub", "Ultra-Chimère", "ultra-chimère", true], ["lucky", "Chanceux", "chanceux", true], ["shadow", "Obscur", "obscur", true], ["costume", "Costumé", "costume", true], ["bg", "Fond", "fond", true], ["legacy", "Attaque legacy", "@spécial", true], ["tag", "Avec mot-clé", "#", true], ["dmax", "Dynamax", "dynamax", false]], "cond": [["newdex", "Nouvelle entrée au Pokédex en évoluant", "nouvelleévolution"], ["item", "Évolue avec un objet", "objet"], ["quest", "Évolue sous condition", "évolutionparquête"], ["trade", "Évolution par échange", "évolutionparéchange"], ["mega", "Peut méga-évoluer", "mégaévolue"]], "stars": [["0*", "0 étoile"], ["1*", "1 étoile"], ["2*", "2 étoiles"], ["3*", "3 étoiles"], ["4*", "4 étoiles (100)"]], "year": [["", "Indifférent"], ["année-2020", "2020 ou avant (Chanceux garanti à l’échange)"], ["année2016", "2016 (la première année)"]], "dist": [["", "Indifférent"], ["distance100-", "100 km ou plus (3 Bonbons par échange)"], ["distance1000-", "1 000 km ou plus"]], "samples": [["Piège du point d’exclamation", "!chromatique,légendaire"], ["Sans tiret", "distance100&!légendaire"], ["Astérisque oublié", "dynamax&4"], ["Candidats au transfert en une ligne", "0*,1*,2*&!chromatique&!légendaire&!fabuleux&!ultra-chimère&!chanceux&!obscur&!costume&!fond&!@spécial&!#"]], "iceType": "glace", "stat": {"attaque": "Attaque", "défense": "Défense", "hp": "PV"}, "statKw": {"atk": "attaque", "def": "défense", "hp": "HP"}, "default": "0*,1*,2*&!chromatique,légendaire&distance100"};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? "");
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  let toastT;
+  async function copy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+    if (!ok) {
+      const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
+    }
+    const t = $("toast"); t.textContent = ok ? T.copied : T.blocked;
+    t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1800);
+    if (btn) { const o = btn.textContent; btn.textContent = ok ? T.copiedBtn : T.longPress; btn.classList.add("done"); setTimeout(() => { btn.textContent = o; btn.classList.remove("done"); }, 1500); }
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, b); });
+
+  /* checker */
+  const KW = Object.fromEntries(K.terms.map(([k, d]) => [k.toLowerCase(), d]));
+  const TYPES = K.types, W = K.w;
+  const BUCKET = { "0": "0", "1": "1~5", "2": "6~10", "3": "11~14", "4": "15" };
+  const STAT_RE = new RegExp(`^([0-4])(?:-([0-4]))?(${Object.keys(K.stat).map(reEsc).join("|")})$`);
+  const kwRe = (k) => new RegExp(`^${reEsc(k)}\\s?(\\d*)(-?)(\\d*)$`, "i");
+  function range(a, b, dash, unit) {
+    if (a && b) return fill(T.rAB, { a, b, u: unit });
+    if (a && dash) return fill(T.rUp, { a, u: unit });
+    if (b) return fill(T.rDown, { b, u: unit });
+    return null;
+  }
+  function readTerm(raw) {
+    const t = raw.trim(); if (!t) return null;
+    let neg = false, s = t;
+    if (s.startsWith("!")) { neg = true; s = s.slice(1).trim(); }
+    const low = s.toLowerCase();
+    let m, what = null, known = true, note = null;
+    if (KW[low] !== undefined) what = KW[low];
+    else if (/^#.+/.test(s)) what = fill(T.tag, { t: s.slice(1) });
+    else if ((m = s.match(/^([0-4])\*$/))) what = T.star[m[1]];
+    else if ((m = low.match(STAT_RE))) what = fill(T.iv, { s: K.stat[m[3]], r: m[2] ? `${BUCKET[m[1]].split("~")[0]}~${BUCKET[m[2]].split("~").pop()}` : BUCKET[m[1]] });
+    else if ((m = low.match(/^cp(\d*)(-?)(\d*)$/)) && (m[1] || m[3])) what = fill(T.cp, { r: range(m[1], m[3], m[2], "") || m[1] }) + (m[1] && !m[2] && !m[3] ? T.cpExact : "");
+    else if ((m = s.match(kwRe(W.distance))) && (m[1] || m[3])) {
+      if (m[1] && !m[2]) what = fill(T.distIn, { n: m[1] });
+      else what = fill(T.distR, { r: range(m[1], m[3], m[2], T.km) });
+    }
+    else if ((m = s.match(kwRe(W.age))) && (m[1] || m[3])) {
+      if (m[1] === "0" && !m[2]) what = T.age0;
+      else if (m[1] && !m[2]) what = fill(T.ageN, { n: m[1] });
+      else what = fill(T.ageR, { r: range(m[1], m[3], m[2], T.days) });
+    }
+    else if ((m = s.match(kwRe(W.year))) && (m[1] || m[3])) {
+      if (m[1] && !m[2]) what = fill(T.yearN, { n: m[1] });
+      else if (!m[1] && m[3]) what = fill(T.yearTo, { n: m[3] });
+      else what = fill(T.yearR, { r: range(m[1], m[3], m[2], "") });
+    }
+    else if ((m = low.match(/^@([123])?(.+)$/)) && TYPES.includes(m[2])) what = fill(T.move, { t: m[2], k: T.moveK[m[1]] || T.moveAny });
+    else if (/^\+.+/.test(s)) what = fill(T.family, { t: s.slice(1) });
+    else if (/^\d+$/.test(s)) { what = fill(T.dex, { t: s }); note = "star"; }
+    else if (TYPES.includes(low)) what = fill(T.type, { t: s });
+    else { what = fill(T.name, { t: s }); known = false; }
+    return { raw: t, neg, what, known, core: s, note };
+  }
+
+  function analyze(input) {
+    const issues = [];
+    const text = input.replace(/\s*&\s*/g, "&").trim();
+    if (!text) return { issues: [{ lvl: "warn", title: T.pasteT, body: T.pasteB }], groups: [], fixed: "" };
+    if (/[()]/.test(text)) issues.push({ lvl: "bad", title: T.parenT, body: T.parenB });
+    const groups = text.split("&").map((g) => g.split(/[,;:]/).map(readTerm).filter(Boolean)).filter((g) => g.length);
+    const fixedGroups = [];
+    for (const g of groups) {
+      const negs = g.filter((t) => t.neg);
+      if (g.length > 1 && negs.length) {
+        const plain = g.filter((t) => !t.neg);
+        const read = negs.map((t) => fill(T.not, { w: t.what })).join(T.or) + (plain.length ? T.or + plain.map((t) => t.what).join(T.or) : "");
+        issues.push({ lvl: "bad", title: T.negT, body: fill(T.negB, { code: `<code>${esc(g.map((t) => t.raw).join(","))}</code>`, read: esc(read) }) });
+        for (const t of g) fixedGroups.push(["!" + t.core]);
+        continue;
+      }
+      fixedGroups.push(g.map((t) => (t.neg ? "!" : "") + t.core));
+    }
+    const distOnly = kwRe(W.distance);
+    for (const g of groups) for (const t of g) {
+      if (t.note === "star") issues.push({ lvl: "warn", title: fill(T.starT, { t: t.core }), body: fill(T.starB, { code: `<code>${esc(t.core)}*</code>` }) });
+      const dm = t.core.match(distOnly);
+      if (dm && dm[1] && !dm[2] && !dm[3]) issues.push({ lvl: "warn", title: T.dashT, body: fill(T.dashB, { code: `<code>${esc(t.core)}</code>`, n: dm[1], code2: `<code>${esc(t.core.replace(/\s/g, ""))}-</code>` }) });
+      if (dm && !t.neg) issues.push({ lvl: "warn", title: T.remoteT, body: fill(T.remoteB, { code: `<code>&amp;!${esc(W.legend)}</code>` }) });
+    }
+    const unknown = groups.flat().filter((t) => !t.known);
+    if (unknown.length) issues.push({ lvl: "warn", title: T.unkT, body: fill(T.unkB, { codes: unknown.map((t) => `<code>${esc(t.core)}</code>`).join(" ") }) });
+    const fixed = fixedGroups.map((g) => g.join(",")).join("&");
+    if (!issues.some((i) => i.lvl === "bad")) issues.unshift({ lvl: "ok", title: T.okT, body: T.okB });
+    return { issues, groups, fixed: fixed !== text ? fixed : "" };
+  }
+
+  function renderChecker() {
+    const { issues, groups, fixed } = analyze($("q").value);
+    $("verdict").innerHTML = issues.map((i) => `<div class="issue ${i.lvl}"><b>${esc(i.title)}</b><div>${i.body}</div></div>`).join("")
+      + (fixed ? `<div class="fixed"><code>${esc(fixed)}</code><button class="btn" type="button" data-copy="${esc(fixed)}">${T.fixCopy}</button></div>` : "");
+    $("rows").innerHTML = groups.map((g) => {
+      const allNeg = g.every((t) => t.neg), anyNeg = g.some((t) => t.neg);
+      const cls = !anyNeg ? "show" : (allNeg && g.length === 1 ? "hide" : "unk");
+      const tag = !anyNeg ? T.only : (allNeg && g.length === 1 ? T.excl : T.mixed);
+      const what = g.map((t) => `${esc(t.neg ? fill(T.not, { w: t.what }) : t.what)}<code>${esc(t.raw)}</code>`).join(`<span class="or">${T.orSpan}</span>`);
+      return `<div class="row"><span class="tag ${cls}">${tag}</span><span class="what">${what}</span></div>`;
+    }).join("") || `<div class="row"><span class="tag unk">—</span><span class="what">${T.none}</span></div>`;
+  }
+  $("q").value = K.default;
+  $(`samples`).innerHTML = K.samples.map(([l, s]) => `<button type="button" data-s="${esc(s)}">${esc(l)}</button>`).join("");
+  $("q").addEventListener("input", renderChecker);
+  document.querySelectorAll(".samples button").forEach((b) => b.addEventListener("click", () => { $("q").value = b.dataset.s; renderChecker(); }));
+  renderChecker();
+
+  /* recipes */
+  const RECIPES = K.recipes;
+  let curType = K.iceType;
+  const typeQ = (t) => `@1${t}&@2${t},@3${t}`;
+  function renderRecipe(id) {
+    const r = RECIPES.find((x) => x.id === id);
+    document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.id === id)));
+    $("recipe").innerHTML = r.steps.map(([t, why, q, fav], i) => {
+      const qq = q === "TYPE" ? typeQ(curType) : q;
+      const pick = q === "TYPE" ? `<div class="typepick"><label for="tp" style="font-size:13px;color:var(--dim)">${T.typeLabel}</label><select id="tp">${TYPES.map((x) => `<option ${x === curType ? "selected" : ""}>${x}</option>`).join("")}</select></div>` : "";
+      return `<div class="step"><span class="n">${i + 1}</span><div class="body"><div class="t">${esc(t)}</div><div class="why">${esc(why)}</div>${pick}
+        <div class="q"><code>${esc(qq)}</code><button class="btn" type="button" data-copy="${esc(qq)}">${T.copy}</button></div>
+        <div class="fav">${T.fav} <b>${esc(fav)}</b></div></div></div>`;
+    }).join("");
+    const tp = $("tp"); if (tp) tp.addEventListener("change", () => { curType = tp.value; renderRecipe(id); });
+  }
+  $("tabs").innerHTML = RECIPES.map((r) => `<button type="button" role="tab" data-id="${r.id}">${esc(r.label)}</button>`).join("");
+  $("tabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) renderRecipe(b.dataset.id); });
+  renderRecipe("cd");
+
+  /* builder */
+  const B_EXCL = K.excl, B_COND = K.cond, B_STARS = K.stars, B_YEAR = K.year, B_DIST = K.dist;
+  let chipN = 0;
+  function chip(group, type, value, label, code, checked) {
+    const id = `${group}-${chipN++}`;
+    return `<div class="chip"><input type="${type}" id="${id}" name="${group}" value="${esc(value)}" ${checked ? "checked" : ""}><label for="${id}">${esc(label)}${code ? ` <code>${esc(code)}</code>` : ""}</label></div>`;
+  }
+  $("stars").innerHTML = B_STARS.map(([v, l]) => chip("stars", "checkbox", v, l, "", ["0*", "1*", "2*"].includes(v))).join("");
+  $("excl").innerHTML = B_EXCL.map(([k, l, term, on]) => chip("excl", "checkbox", k, l, term === "#" ? "#" : "", on)).join("");
+  $("cond").innerHTML = B_COND.map(([k, l, term]) => chip("cond", "checkbox", k, l, term, false)).join("");
+  $("year").innerHTML = B_YEAR.map(([v, l], i) => chip("year", "radio", v, l, v, i === 0)).join("");
+  $("dist").innerHTML = B_DIST.map(([v, l], i) => chip("dist", "radio", v, l, v, i === 0)).join("");
+  function bRange(prefix, a, b) {
+    const lo = $(a).value.trim(), hi = $(b).value.trim();
+    if (lo === "" && hi === "") return "";
+    if (lo !== "" && hi !== "") return lo === hi ? `${prefix}${lo}` : `${prefix}${lo}-${hi}`;
+    return lo !== "" ? `${prefix}${lo}-` : `${prefix}-${hi}`;
+  }
+  function build() {
+    const parts = [];
+    const onC = new Set([...document.querySelectorAll('input[name="cond"]:checked')].map((i) => i.value));
+    for (const [k, , term] of B_COND) if (onC.has(k)) parts.push(term);
+    const cp = bRange("cp", "cpMin", "cpMax"), days = bRange(W.age, "dayMin", "dayMax");
+    if (cp) parts.push(cp);
+    if (days) parts.push(days);
+    for (const g of ["year", "dist"]) { const v = document.querySelector(`input[name="${g}"]:checked`)?.value; if (v) parts.push(v); }
+    const stars = [...document.querySelectorAll('input[name="stars"]:checked')].map((i) => i.value);
+    if (stars.length && stars.length < B_STARS.length) parts.push(stars.join(","));
+    const onE = new Set([...document.querySelectorAll('input[name="excl"]:checked')].map((i) => i.value));
+    for (const [k, , term] of B_EXCL) if (onE.has(k)) parts.push("!" + term);
+    const q = parts.join("&") || T.pickCond;
+    $("bq").textContent = q; $("bcopy").dataset.copy = q;
+  }
+  document.querySelector(".builder").addEventListener("change", build);
+  $("breset").addEventListener("click", () => {
+    document.querySelectorAll('input[name="stars"], input[name="excl"], input[name="cond"]').forEach((i) => { i.checked = false; });
+    document.querySelectorAll('input[name="year"], input[name="dist"]').forEach((i) => { i.checked = i.value === ""; });
+    for (const id of ["cpMin", "cpMax", "dayMin", "dayMax"]) $(id).value = "";
+    build();
+    const t = $("toast"); t.textContent = T.cleared; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 1400);
+  });
+  document.querySelector(".builder").addEventListener("input", (e) => { if (e.target.matches(".num input")) build(); });
+  build();
+
+  /* appraisal */
+  const SEG = [["0", "0"], ["1", "1~5"], ["2", "6~10"], ["3", "11~14"], ["4", "15"]];
+  const sel = { atk: [0, 1], def: [4, 4], hp: [4, 4] };
+  function renderAppraisal() {
+    document.querySelectorAll(".stat").forEach((st) => {
+      const k = st.dataset.stat, [a, b] = sel[k];
+      st.querySelector(".segs").innerHTML = SEG.map(([n, r], i) =>
+        `<button type="button" class="seg ${i >= a && i <= b ? "on" : ""} ${i === 4 && i >= a && i <= b ? "full" : ""}" data-i="${i}" aria-pressed="${i >= a && i <= b}" aria-label="${T.statName[k]} ${r}">${n}<small>${r}</small></button>`).join("");
+      st.querySelector(".lab em").textContent = a === b ? SEG[a][1] : `${SEG[a][1].split("~")[0]}~${SEG[b][1].split("~").pop()}`;
+    });
+    const part = (k) => { const [a, b] = sel[k]; return a === 0 && b === 4 ? "" : `${a === b ? a : `${a}-${b}`}${K.statKw[k]}`; };
+    const q = ["atk", "def", "hp"].map(part).filter(Boolean).join("&") || T.pickSeg;
+    $("apq").textContent = q; $("apcopy").dataset.copy = q;
+  }
+  document.querySelector(".appraisal").addEventListener("click", (e) => {
+    const s = e.target.closest(".seg"); const p = e.target.closest("button[data-p]");
+    if (s) {
+      const k = s.closest(".stat").dataset.stat, i = +s.dataset.i, [a, b] = sel[k];
+      sel[k] = a === b && i !== a ? [Math.min(a, i), Math.max(a, i)] : [i, i];
+      renderAppraisal();
+    }
+    if (p) { const v = p.dataset.p.split(","); ["atk", "def", "hp"].forEach((k, j) => { const [a, b = a] = v[j].split("-").map(Number); sel[k] = [a, b]; }); renderAppraisal(); }
+  });
+  renderAppraisal();
+</script>
+
+<script>
+  (function () {
+    const PK = {"shiny": "chromatique", "legend": "légendaire", "myth": "fabuleux", "shadow": "obscur", "purified": "purifié", "lucky": "chanceux", "distance": "distance", "year": "année"};
+    const MSG = { left: "Il en reste <b>{n}</b> sur {all}", skip: "Ignoré dans cet aperçu : {w}" };
+    const BOX = [
+      {n:150,k:"Mewtwo",t:[10],leg:1,st:3,cp:4178,km:3400,y:2023},
+      {n:144,k:"Artikodin",t:[5,9],leg:1,s:1,st:2,cp:1990,km:60,y:2019},
+      {n:25,k:"Pikachu",t:[4],s:1,lu:1,st:4,cp:980,km:12,y:2017},
+      {n:6,k:"Dracaufeu",t:[1,9],sh:1,st:1,cp:2210,km:900,y:2021},
+      {n:133,k:"Évoli",t:[0],st:0,cp:610,km:4,y:2024},
+      {n:1,k:"Bulbizarre",t:[3,7],s:1,st:3,cp:640,km:5200,y:2016},
+      {n:151,k:"Mew",t:[10],myth:1,st:2,cp:1820,km:0,y:2018},
+      {n:94,k:"Ectoplasma",t:[13,7],pur:1,st:3,cp:2650,km:30,y:2020},
+      {n:448,k:"Lucario",t:[6,16],st:2,cp:2400,km:150,y:2022},
+      {n:249,k:"Lugia",t:[10,9],leg:1,sh:1,st:1,cp:2900,km:8,y:2025},
+      {n:7,k:"Carapuce",t:[2],lu:1,st:2,cp:520,km:300,y:2019},
+      {n:197,k:"Noctali",t:[15],s:1,st:4,cp:2140,km:2,y:2026},
+    ];
+    const el = (id) => document.getElementById(id);
+    const grid = el("bgrid"); if (!grid || typeof analyze !== "function") return;
+    const h = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+    const low = (x) => String(x).toLowerCase();
+    const fillM = (m, o) => m.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+    const TY = (typeof TYPES !== "undefined" ? TYPES : []).map(low);
+    const kre = (k) => new RegExp("^" + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s?(\\d*)(-?)(\\d*)$", "i");
+    const RD = kre(PK.distance), RY = kre(PK.year), RC = /^cp(\d*)(-?)(\d*)$/i;
+    const SPARK = '<svg class="sh" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.2 7.8L20 10l-7.8 2.2L10 20l-2.2-7.8L0 10l7.8-2.2z"/></svg>';
+    function inR(v, a, dash, b) {
+      if (a && b) return v >= +a && v <= +b;
+      if (a && dash) return v >= +a;
+      if (b) return v <= +b;
+      return null;
+    }
+    function judge(c, s) {
+      const w = low(s); let m;
+      if (w === low(PK.shiny)) return !!c.s;
+      if (w === low(PK.legend)) return !!c.leg;
+      if (w === low(PK.myth)) return !!c.myth;
+      if (w === low(PK.shadow)) return !!c.sh;
+      if (w === low(PK.purified)) return !!c.pur;
+      if (w === low(PK.lucky)) return !!c.lu;
+      if ((m = w.match(/^([0-4])\*$/))) return c.st === +m[1];
+      if ((m = w.match(RC)) && (m[1] || m[3])) return m[1] && !m[2] && !m[3] ? c.cp === +m[1] : inR(c.cp, m[1], m[2], m[3]);
+      if ((m = s.match(RD)) && (m[1] || m[3])) return m[1] && !m[2] ? c.km <= +m[1] : inR(c.km, m[1], m[2], m[3]);
+      if ((m = s.match(RY)) && (m[1] || m[3])) return m[1] && !m[2] ? c.y === +m[1] : inR(c.y, m[1], m[2], m[3]);
+      if (/^\d+$/.test(w)) return c.n === +w;
+      const ti = TY.indexOf(w); if (ti >= 0) return c.t.includes(ti);
+      return null;
+    }
+    function test(c, t) {
+      if (t.note === "typo") return false;
+      if (t.known === false) return low(c.k).startsWith(low(t.core));
+      return judge(c, t.core);
+    }
+    grid.innerHTML = BOX.map((c) => `<div class="bcell${c.lu ? " lucky" : ""}${c.sh ? " shadow" : ""}${c.pur ? " pure" : ""}" title="PC ${c.cp} · ${c.km}km · ${c.y} · ${c.st}*">`
+      + `<span class="cp">PC ${c.cp}</span><img src="/trade/mon/${c.n}${c.s ? ".s" : ""}.webp" alt="${h(c.k)}" loading="lazy" width="96" height="96">${c.s ? SPARK : ""}<span class="km">${c.km}km</span></div>`).join("");
+    const cells = [...grid.children];
+    function run() {
+      const r = analyze(el("q").value), skip = [];
+      const groups = r.groups.map((g) => g.filter((t) => { const ok = test(BOX[0], t) !== null; if (!ok && !skip.includes(t.raw)) skip.push(t.raw); return ok; })).filter((g) => g.length);
+      let n = 0;
+      BOX.forEach((c, i) => {
+        const keep = groups.every((g) => g.some((t) => { const v = !!test(c, t); return t.neg ? !v : v; }));
+        cells[i].classList.toggle("off", !keep); n += keep ? 1 : 0;
+      });
+      el("bsum").innerHTML = fillM(MSG.left, { all: BOX.length, n });
+      const sk = el("bskip"); sk.hidden = !skip.length;
+      sk.innerHTML = skip.length ? fillM(MSG.skip, { w: skip.map((x) => `<code>${h(x)}</code>`).join(" ") }) : "";
+    }
+    function markCopy() { document.querySelectorAll("[data-copy]:not([data-fx-copy])").forEach((b) => b.setAttribute("data-fx-copy", "")); }
+    new MutationObserver(run).observe(el("rows"), { childList: true });
+    new MutationObserver(markCopy).observe(document.querySelector(".wrap"), { childList: true, subtree: true });
+    run(); markCopy();
+  })();
+</script>
+<script>
+  /* ?q= : fill the search box from the address. Raw & , ! # and percent-encoded values both work. Display only - no checker logic here. */
+  (function () {
+    try {
+      const ta = document.getElementById("q"); if (!ta) return;
+      const href = String(location.href), qi = href.indexOf("?"), hi = href.indexOf("#");
+      if (qi < 0 || (hi >= 0 && hi < qi) || /^#s=/.test(location.hash)) return;
+      const segs = href.slice(qi + 1).split("&");
+      const at = segs.findIndex((x) => x.slice(0, 2) === "q="); if (at < 0) return;
+      const parts = [segs[at].slice(2)];
+      for (let i = at + 1; i < segs.length; i++) { if (/^#?[A-Za-z_][\w.\-]*=/.test(segs[i])) continue; parts.push(segs[i]); }
+      let v = parts.join("&").replace(/\+/g, "\u0001").replace(/(?:%[0-9A-Fa-f]{2})+/g, (m) => { try { return decodeURIComponent(m); } catch (e) { return m; } });
+      let out = "";
+      for (const ch of v) { if (ch !== "\u0001") { out += ch; continue; } const prev = out.replace(/\s+$/, "").slice(-1); out += !prev || "&,!;:".includes(prev) ? "+" : " "; }
+      out = out.replace(/[\r\n\t]+/g, " ").trim().slice(0, 2000);
+      if (!out) return;
+      ta.value = out; ta.dispatchEvent(new Event("input", { bubbles: true }));
+    } catch (e) {}
+  })();
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

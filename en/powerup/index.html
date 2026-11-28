@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/powerup/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/powerup/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/powerup/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/powerup/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/powerup/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/powerup/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/powerup/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/powerup/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/powerup/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Power Up Cost Calculator · Shiny Collector Tools", "description": "Pokémon GO power-up cost calculator: Stardust, Candy and Candy XL to reach any level, from just the number on the Power Up button. Shadow, Purified and Lucky included.", "url": "https://shinypokemongo.github.io/en/powerup/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What decides the Power Up cost in Pokémon GO?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on level, not CP. Two Pokémon at CP 1500 can cost differently depending on the species. Each power-up adds 0.5 levels, and the same cost repeats four times (two levels) before moving to the next step."}}, {"@type": "Question", "name": "I don't know my Pokémon's level. What do I enter in this calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Pick the Stardust number shown on the Power Up button. That number alone narrows the level to within two levels, and without the exact level the result is shown as a range. Set a target level or a number of power-ups to see the Stardust, Candy and Candy XL needed."}}, {"@type": "Question", "name": "How much Stardust does it take to power up from level 40 to 50?", "acceptedAnswer": {"@type": "Answer", "text": "Level 1 to 40 takes about 270,000 Stardust; 40 to 50 takes 250,000. The last ten levels cost about as much as everything before them. From 40, it takes 296 Candy XL instead of Candy."}}, {"@type": "Question", "name": "How do Lucky, Shadow and Purified Pokémon change the Power Up cost?", "acceptedAnswer": {"@type": "Answer", "text": "Lucky Pokémon cost half the Stardust, and Candy stays the same. Shadow Pokémon cost 1.2× Stardust and Candy; Purified cost 0.9×. A Purified Pokémon that is also Lucky is the cheapest at 0.45×."}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>Power Up Cost Calculator · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +180,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/en/">Pokémon GO <b>Shiny Collector</b> Tools</a><span class="here">Power Up</span><nav class="lang" aria-label="Language"><a href="/powerup/" hreflang="ko" lang="ko">한국어</a><a href="/en/powerup/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/powerup/" hreflang="ja" lang="ja">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/en/">Pokémon GO <b>Shiny Collector</b> Tools</a><span class="here">Power Up</span><details class="lang langmenu"><summary aria-label="Language">English</summary><nav><a href="/powerup/" hreflang="ko" lang="ko">한국어</a><a href="/en/powerup/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/powerup/" hreflang="ja" lang="ja">日本語</a><a href="/zh/powerup/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/powerup/" hreflang="es" lang="es">Español</a><a href="/pt/powerup/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/powerup/" hreflang="fr" lang="fr">Français</a><a href="/de/powerup/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>Power Up Cost Calculator</h1>
   </header>
 

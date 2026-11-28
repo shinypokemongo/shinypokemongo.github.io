@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<base href="/showcase/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Pokémon GO 寶可補給站選秀會分數計算機：輸入身高、體重、個體值，就能用遊戲資料中的公式算出分數。">
+<link rel="canonical" href="https://shinypokemongo.github.io/zh/showcase/">
+<link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/showcase/">
+<link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/showcase/">
+<link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/showcase/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/showcase/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/showcase/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/showcase/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/showcase/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/showcase/">
+<link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/showcase/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="異色收藏家工具箱">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="選秀會分數計算機 · 異色收藏家">
+<meta property="og:description" content="Pokémon GO 寶可補給站選秀會分數計算機：輸入身高、體重、個體值，就能用遊戲資料中的公式算出分數。">
+<meta property="og:url" content="https://shinypokemongo.github.io/zh/showcase/">
+<meta property="og:image" content="https://shinypokemongo.github.io/og/showcase.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0F0D1C">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "選秀會分數計算機 · 異色收藏家", "description": "Pokémon GO 寶可補給站選秀會分數計算機：輸入身高、體重、個體值，就能用遊戲資料中的公式算出分數。", "url": "https://shinypokemongo.github.io/zh/showcase/", "inLanguage": "zh", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "異色收藏家工具箱", "url": "https://shinypokemongo.github.io/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "選秀會分數是怎麼計算的？", "acceptedAnswer": {"@type": "Answer", "text": "滿分是1,178分。身高800分 + 體重150分 + 個體值50分，大小為XXL時再另外加178分。身高看有多接近該寶可夢所能達到的最大身高，體重看有多接近最大體重，個體值則是三項數值的總和 ÷ 45 × 50。"}}, {"@type": "Question", "name": "這個計算機要輸入什麼？", "acceptedAnswer": {"@type": "Answer", "text": "選擇寶可夢並輸入身高、體重、個體值，就能算出分數。身高、體重請照寶可夢資訊畫面，個體值請照調查畫面顯示的數值輸入。大小顯示為XXL時，請勾選XXL。"}}, {"@type": "Question", "name": "個體值100%在選秀會比較有利嗎？", "acceptedAnswer": {"@type": "Answer", "text": "個體值就算是100%也只有50分，所以比重很小。身高佔800分，幾乎是全部分數，所以選秀會實際上就是比身高。不是XXL的話，再怎麼大也無法超過1,000分。"}}, {"@type": "Question", "name": "為什麼算出來的分數和遊戲中的分數差了幾分？", "acceptedAnswer": {"@type": "Answer", "text": "畫面上的身高、體重是四捨五入到小數第二位的數值，所以分數只能推算到幾分的範圍內。因此結果會一併顯示分數範圍。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
+<title>選秀會分數計算機 · 異色收藏家</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+  :root {
+    --ink: #0C1122; --surface: #151C33; --surface-2: #1D2542; --line: #2E3960;
+    --text: #EEF1FA; --dim: #9AA5C4; --faint: #8A94B4;
+    --gold: #FFC94D; --gold-deep: #3A2F12;
+    --height: #6BD6FF; --weight: #B99BFF; --iv: #6BF2A6; --xxl: #FF8A5C;
+    --on-accent: #231A00; --result-top: #2A2A18; --result-line: #5A4A1E; --tip-text: #F5DFA0; --track: rgba(255,255,255,.06);
+    --display: "Gothic A1", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --body: "IBM Plex Sans KR", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    --mono: "JetBrains Mono", "IBM Plex Sans KR", "Malgun Gothic", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --ink: #F5F6FB; --surface: #FFFFFF; --surface-2: #ECEFF8; --line: #D5DAEA;
+      --text: #151A2E; --dim: #566080; --faint: #5E6784;
+      --gold: #865C00; --gold-deep: #FBF0CF;
+      --height: #0A6D9E; --weight: #7A4FD6; --iv: #0B9A58; --xxl: #DD5A22;
+      --on-accent: #FFFFFF; --result-top: #FFF1C2; --result-line: #E6CF8A; --tip-text: #5C4300; --track: rgba(20,30,60,.08);
+      color-scheme: light;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--text); font-family: var(--body); font-size: 16px; line-height: 1.6; word-break: normal; line-break: strict; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-inline: 18px; padding-block: 16px 60px; display: grid; gap: 40px; }
+  a { color: var(--height); }
+  input, button, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+  header { display: grid; gap: 2px; }
+  header + section { margin-top: -26px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: .08em; color: var(--dim); }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .brand .home { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 5px 11px 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; }
+  .brand .home::before { content: "\2039"; font-size: 15px; line-height: 1; margin-top: -2px; }
+  .brand .home:hover { border-color: currentColor; }
+  .brand .here { color: var(--faint); }
+  .brand b { color: var(--gold); }
+  .brand a { color: inherit; text-decoration: none; }
+  .lang { margin-left: auto; display: flex; gap: 4px; letter-spacing: 0; }
+  .lang a { display: inline-flex; align-items: center; min-height: 40px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--dim); font-size: 12.5px; }
+  .lang a[aria-current] { color: var(--text); border-color: var(--gold); }
+  h1 { margin: 0; font-family: var(--display); font-weight: 900; font-size: clamp(24px, 6vw, 30px); line-height: 1.2; letter-spacing: -.03em; }
+  .about { display: grid; gap: 10px; }
+  .about h2 { font-weight: 900; font-size: clamp(24px, 6vw, 32px); line-height: 1.2; letter-spacing: -.03em; text-wrap: balance; }
+  .about h2 em { font-style: normal; color: var(--gold); }
+  .lede { margin: 0; color: var(--dim); max-width: 60ch; }
+  h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .sub { margin: 4px 0 14px; color: var(--dim); font-size: 14px; }
+
+  .card { display: grid; gap: 16px; padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 13px; font-weight: 700; color: var(--dim); }
+  .field input, .field select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-weight: 700; font-size: 17px; }
+  .field input#mon { font-family: var(--body); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .monrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .pickbtn { padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 700; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .pickbtn[aria-expanded="true"] { border-color: var(--gold); color: var(--gold); }
+  .picker { display: grid; gap: 10px; padding: 12px; border-radius: 12px; background: var(--ink); border: 1px solid var(--line); }
+  .picker[hidden] { display: none; }
+  .seg { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 3px; border-radius: 10px; background: var(--surface-2); justify-self: start; }
+  .seg button { padding: 6px 14px; border-radius: 8px; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button { min-width: 40px; padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13px; font-weight: 700; color: var(--dim); cursor: pointer; }
+  .chips button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: var(--gold-deep); }
+  .monlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; padding-right: 4px; }
+  .monlist button { display: grid; grid-template-columns: 40px 1fr; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); text-align: left; font-size: 14px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+  .monlist button span { display: grid; min-width: 0; }
+  .monlist img, .suggest img, .monmeta img { object-fit: contain; flex: none; }
+  .suggest { display: grid; gap: 2px; padding: 6px; border-radius: 12px; background: var(--ink); border: 1px solid var(--line); }
+  .suggest[hidden] { display: none; }
+  .suggest button { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; padding: 5px 10px 5px 6px; border: 0; border-radius: 8px; background: none; text-align: left; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .suggest button small { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-weight: 600; }
+  .suggest button:hover, .suggest button[aria-selected="true"] { background: var(--surface-2); }
+  .monlist button small { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-weight: 600; }
+  .monlist button:hover { border-color: var(--gold); }
+  .monlist button[aria-current="true"] { border-color: var(--gold); background: var(--gold-deep); color: var(--gold); }
+  .recent { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; align-items: center; }
+  .recent[hidden] { display: none; }
+  .recent .rlab { flex: none; font-size: 13px; color: var(--dim); font-weight: 700; margin-right: 2px; }
+  .recent button { flex: none; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px 0 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .recent button:hover { border-color: var(--gold); }
+  .sharerow { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+  .sharerow a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface); font-size: 14px; font-weight: 700; text-decoration: none; color: var(--text); }
+  .sharerow a:hover { border-color: var(--gold); }
+  .sharerow button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--result-line); background: var(--surface); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .sharerow button:hover { border-color: var(--gold); }
+  .monmeta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--dim); min-height: 1.4em; }
+  .monmeta b { color: var(--text); font-family: var(--mono); }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--xxl); cursor: pointer; }
+  .check small { color: var(--dim); font-weight: 500; font-size: 12.5px; }
+
+  .result { display: grid; gap: 14px; padding: 20px 18px; border-radius: 18px; background: radial-gradient(120% 90% at 50% 0%, var(--result-top) 0%, var(--surface) 70%); border: 1px solid var(--result-line); }
+  .total { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .total .n { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 12vw, 64px); line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .total .n small { font-size: .42em; color: var(--dim); margin-left: 4px; }
+  .total .range { font-size: 14px; color: var(--dim); }
+  .stack { display: flex; height: 22px; border-radius: 8px; overflow: hidden; background: var(--track); }
+  .stack i { display: block; height: 100%; }
+  .parts { display: grid; gap: 8px; }
+  .part { display: grid; grid-template-columns: 14px 1fr auto; gap: 10px; align-items: center; font-size: 14px; }
+  .part .dot { width: 12px; height: 12px; border-radius: 3px; }
+  .part .v { font-family: var(--mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .part .v small { color: var(--faint); font-weight: 600; font-size: 12.5px; }
+  .tip { font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--gold-deep); color: var(--tip-text); }
+
+  .go { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .go a { display: grid; gap: 2px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+  .go a b { font-family: var(--display); font-weight: 800; }
+  .go a span { font-size: 13px; color: var(--dim); }
+  .go a.yt b::before { content: "▶ "; color: #FF5A5A; }
+  .go a.bl b::before { content: "▤ "; color: #4CD37A; }
+
+  .rules { display: grid; gap: 10px; }
+  .rule { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: start; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+  .rule b { font-family: var(--mono); font-size: 20px; line-height: 1.2; }
+  .rule b small { display: block; font-family: var(--body); font-size: 12.5px; color: var(--dim); font-weight: 600; }
+
+  .faqs { display: grid; gap: 8px; margin-top: 6px; }
+  .faq { border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; margin-left: auto; flex: none; font-family: var(--mono); font-size: 18px; color: var(--dim); }
+  .faq[open] summary::after { content: "−"; }
+  .faq > div { padding: 0 14px 14px; color: var(--dim); font-size: 14px; }
+
+  footer { color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+  footer a { display: inline-block; padding-block: 10px; }
+  footer .who { font-family: var(--display); font-weight: 800; color: var(--text); font-size: 16px; }
+  footer .who b { color: var(--gold); }
+  @media (max-width: 440px) { .grid3 { gap: 8px; } .go { grid-template-columns: 1fr; } .rule { grid-template-columns: 70px 1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <div class="brand"><a class="home" href="/zh/">Pokémon GO <b>異色收藏家</b> 工具箱</a><span class="here">選秀會</span><details class="lang langmenu"><summary aria-label="Language">繁體中文</summary><nav><a href="/showcase/" hreflang="ko" lang="ko">한국어</a><a href="/en/showcase/" hreflang="en" lang="en">English</a><a href="/ja/showcase/" hreflang="ja" lang="ja">日本語</a><a href="/zh/showcase/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="/es/showcase/" hreflang="es" lang="es">Español</a><a href="/pt/showcase/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/showcase/" hreflang="fr" lang="fr">Français</a><a href="/de/showcase/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
+    <h1>選秀會分數計算機</h1>
+  </header>
+
+  <section aria-labelledby="calc-h" id="calcsec">
+    <h2 id="calc-h" class="vh">分數計算</h2>
+    <div class="card">
+      <div class="field">
+        <label for="mon">寶可夢</label>
+        <div class="monrow">
+          <input id="mon" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="suggest" aria-expanded="false" placeholder="輸入名稱（例：電擊魔獸）" value="電擊魔獸" data-fx-state>
+          <button type="button" class="pickbtn" id="pickbtn" aria-expanded="false" aria-controls="picker">從清單選擇</button>
+        </div>
+        <div class="recent" id="recent" hidden></div>
+        <div class="suggest" id="suggest" role="listbox" aria-label="名稱相近的寶可夢" hidden></div>
+        <div class="picker" id="picker" hidden>
+          <div class="seg" role="group" aria-label="分組方式">
+            <button type="button" data-mode="gen" aria-pressed="true">依世代</button>
+            <button type="button" data-mode="kana" aria-pressed="false">依名稱</button>
+          </div>
+          <div class="chips" id="pickchips" role="group" aria-label="選擇分組"></div>
+          <div class="monlist" id="monlist" data-fx-pick data-fx-flip></div>
+        </div>
+        <div class="monmeta" id="meta"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="h">身高 (m)</label><input id="h" type="number" inputmode="decimal" step="0.01" min="0" value="2.74" data-fx-state data-fx-param="h"></div>
+        <div class="field"><label for="w">體重 (kg)</label><input id="w" type="number" inputmode="decimal" step="0.01" min="0" value="208.35" data-fx-state data-fx-param="w"></div>
+      </div>
+      <div class="grid3" data-fx-advance>
+        <div class="field"><label for="a">攻擊</label><input id="a" type="number" inputmode="numeric" min="0" max="15" data-fx-param="atk" value="14" data-fx-iv data-fx-max="15" data-fx-msg="個體值為0～15" data-fx-state></div>
+        <div class="field"><label for="d">防禦</label><input id="d" type="number" inputmode="numeric" min="0" max="15" data-fx-param="def" value="15" data-fx-iv data-fx-max="15" data-fx-msg="個體值為0～15" data-fx-state></div>
+        <div class="field"><label for="s">HP</label><input id="s" type="number" inputmode="numeric" min="0" max="15" data-fx-param="hp" value="15" data-fx-iv data-fx-max="15" data-fx-msg="個體值為0～15" data-fx-state></div>
+      </div>
+      <label class="check"><input type="checkbox" id="xxl" checked data-fx-state data-fx-param="xxl"> 大小顯示為XXL <small id="xxlhint"></small></label>
+      <div class="monmeta">身高、體重請照寶可夢資訊畫面，個體值請照調查畫面顯示的數值輸入。</div>
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite" aria-label="計算結果">
+    <div class="total"><div class="n" id="tot" data-fx-roll>0<small>分</small></div><div class="range" id="range"></div></div>
+    <div class="stack" aria-hidden="true"><i id="bh" style="background:var(--height)"></i><i id="bw" style="background:var(--weight)"></i><i id="bi" style="background:var(--iv)"></i><i id="bx" style="background:var(--xxl)"></i></div>
+    <div class="parts">
+      <div class="part"><span class="dot" style="background:var(--height)"></span><span>身高</span><span class="v" id="ph" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--weight)"></span><span>體重</span><span class="v" id="pw" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--iv)"></span><span>個體值</span><span class="v" id="pi" data-fx-roll></span></div>
+      <div class="part"><span class="dot" style="background:var(--xxl)"></span><span>XXL加分</span><span class="v" id="px" data-fx-roll></span></div>
+    </div>
+    <div class="tip" id="tip"></div>
+    <div class="sharerow"><a id="topick" href="../pick/">在「該培養哪隻？」查看這隻寶可夢</a><button type="button" data-fx-share="#calcsec">複製此結果的連結</button></div>
+  </section>
+
+  <nav class="go" aria-label="更多">
+    <a class="yt" href="https://youtube.com/shorts/qUxO8Ln0MSg" target="_blank" rel="noopener"><b>用影片看選秀會（韓文）</b><span>分數結構、參加規則到獎牌獎勵</span></a>
+    <a class="bl" href="https://blog.naver.com/shinypokemongo" target="_blank" rel="noopener"><b>一張圖看懂選秀會（韓文）</b><span>到部落格儲存起來看</span></a>
+  </nav>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">分數是這樣算的</h2>
+    <p class="sub">滿分是1,178分，完全依照遊戲資料（CONTEST_SETTINGS）中的配分。</p>
+    <div class="rules">
+      <div class="rule"><b style="color:var(--height)">800<small>身高</small></b><div>有多接近該寶可夢所能達到的<b>最大身高</b>。最大身高是圖鑑身高的1.55倍、1.75倍或2倍其中之一，每個種類都是固定的。這幾乎佔了全部分數，所以選秀會實際上就是比身高。</div></div>
+      <div class="rule"><b style="color:var(--weight)">150<small>體重</small></b><div>有多接近該寶可夢的最大體重。最大體重 = 圖鑑體重 × (身高倍率 + 0.5)。</div></div>
+      <div class="rule"><b style="color:var(--iv)">50<small>個體值</small></b><div>三項數值的總和 ÷ 45 × 50。就算是100%也只有50分，所以比重很小。</div></div>
+      <div class="rule"><b style="color:var(--xxl)">+178<small>XXL</small></b><div>大小為XXL時會另外加分。不是XXL的話，再怎麼大也無法超過1,000分。</div></div>
+      <div class="rule"><b style="color:var(--dim)">±3<small>誤差</small></b><div>畫面上的身高、體重是四捨五入到小數第二位的數值，所以分數只能推算到幾分的範圍內。屬性選秀會也是依每個種類各自的基準計算，所以小型種類和大型種類能公平競爭。</div></div>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="ab-h">
+    <h2 id="ab-h">我的寶可夢在選秀會能拿<em>幾分</em>？</h2>
+    <p class="lede">選擇寶可夢並輸入身高、體重、個體值，就能算出選秀會分數。計算公式直接取自遊戲資料，並已和3筆實際的選秀會分數核對過。</p>
+    <div class="faqs">
+      <details class="faq"><summary>選秀會分數是怎麼計算的？</summary><div>滿分是1,178分。身高800分 + 體重150分 + 個體值50分，大小為XXL時再另外加178分。身高看有多接近該寶可夢所能達到的最大身高，體重看有多接近最大體重，個體值則是三項數值的總和 ÷ 45 × 50。</div></details>
+      <details class="faq"><summary>這個計算機要輸入什麼？</summary><div>選擇寶可夢並輸入身高、體重、個體值，就能算出分數。身高、體重請照寶可夢資訊畫面，個體值請照調查畫面顯示的數值輸入。大小顯示為XXL時，請勾選XXL。</div></details>
+      <details class="faq"><summary>個體值100%在選秀會比較有利嗎？</summary><div>個體值就算是100%也只有50分，所以比重很小。身高佔800分，幾乎是全部分數，所以選秀會實際上就是比身高。不是XXL的話，再怎麼大也無法超過1,000分。</div></details>
+      <details class="faq"><summary>為什麼算出來的分數和遊戲中的分數差了幾分？</summary><div>畫面上的身高、體重是四捨五入到小數第二位的數值，所以分數只能推算到幾分的範圍內。因此結果會一併顯示分數範圍。</div></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="who">Pokémon GO <b>異色收藏家</b></div>
+    <div><a href="https://www.youtube.com/@ShinyPokemongo">YouTube @ShinyPokemongo</a> · <a href="https://blog.naver.com/shinypokemongo">blog.naver.com/shinypokemongo</a></div>
+    <div>配分、最大身高：Pokémon GO 遊戲資料（2026.9.1版）· XXL加分178：由3筆實際的選秀會分數反推 + pokemondb。特殊型態（起源形態、基格爾德等）尚未收錄在清單中。圖示為遊戲圖示，尚未在Pokémon GO登場的種類則以Pokémon HOME的圖片代替。本工具為粉絲自製，與任天堂、Niantic無關。</div>
+  </footer>
+</div>
+
+<script>
+  const DATA = [[1,"妙蛙種子",0.7,6.9,1.05,1.225,"","妙蛙種子"],[2,"妙蛙草",1.0,13.0,1.5,1.75,"","妙蛙草"],[3,"妙蛙花",2.0,100.0,3.0,3.5,"","妙蛙花"],[4,"小火龍",0.6,8.5,0.9,1.05,"","小火龍"],[5,"火恐龍",1.1,19.0,1.65,1.925,"","火恐龍"],[6,"噴火龍",1.7,90.5,2.55,2.975,"","噴火龍"],[7,"傑尼龜",0.5,9.0,0.75,0.875,"","傑尼龜"],[8,"卡咪龜",1.0,22.5,1.5,1.75,"","卡咪龜"],[9,"水箭龜",1.6,85.5,2.4,2.8,"","水箭龜"],[10,"綠毛蟲",0.3,2.9,0.45,0.525,"","綠毛蟲"],[11,"鐵甲蛹",0.7,9.9,1.05,1.225,"","鐵甲蛹"],[12,"巴大蝶",1.1,32.0,1.65,1.925,"","巴大蝶"],[13,"獨角蟲",0.3,3.2,0.45,0.525,"","獨角蟲"],[14,"鐵殼蛹",0.6,10.0,0.9,1.05,"","鐵殼蛹"],[15,"大針蜂",1.0,29.5,1.5,1.75,"","大針蜂"],[16,"波波",0.3,1.8,0.45,0.525,"","波波"],[17,"比比鳥",1.1,30.0,1.65,1.925,"","比比鳥"],[18,"大比鳥",1.5,39.5,2.25,2.625,"","大比鳥"],[19,"小拉達",0.3,3.5,0.45,0.525,"","小拉達"],[19,"阿羅拉小拉達",0.3,3.8,0.45,0.525,"-a","小拉達"],[20,"拉達",0.7,18.5,1.05,1.225,"","拉達"],[20,"阿羅拉拉達",0.7,25.5,1.05,1.225,"-a","拉達"],[21,"烈雀",0.3,2.0,0.45,0.525,"","烈雀"],[22,"大嘴雀",1.2,38.0,1.8,2.1,"","大嘴雀"],[23,"阿柏蛇",2.0,6.9,3.0,3.5,"","阿柏蛇"],[24,"阿柏怪",3.5,65.0,5.25,6.125,"","阿柏怪"],[25,"皮卡丘",0.4,6.0,0.6,0.7,"","皮卡丘"],[26,"雷丘",0.8,30.0,1.2,1.4,"","雷丘"],[26,"阿羅拉雷丘",0.7,21.0,1.05,1.225,"-a","雷丘"],[27,"穿山鼠",0.6,12.0,0.9,1.05,"","穿山鼠"],[27,"阿羅拉穿山鼠",0.7,40.0,1.05,1.225,"-a","穿山鼠"],[28,"穿山王",1.0,29.5,1.5,1.75,"","穿山王"],[28,"阿羅拉穿山王",1.2,55.0,1.8,2.1,"-a","穿山王"],[29,"尼多蘭",0.4,7.0,0.6,0.7,"","尼多蘭"],[30,"尼多娜",0.8,20.0,1.2,1.4,"","尼多娜"],[31,"尼多后",1.3,60.0,1.95,2.6,"","尼多后"],[32,"尼多朗",0.5,9.0,0.75,0.875,"","尼多朗"],[33,"尼多力諾",0.9,19.5,1.35,1.575,"","尼多力諾"],[34,"尼多王",1.4,62.0,2.1,2.8,"","尼多王"],[35,"皮皮",0.6,7.5,0.9,1.05,"","皮皮"],[36,"皮可西",1.3,40.0,1.95,2.275,"","皮可西"],[37,"六尾",0.6,9.9,0.9,1.05,"","六尾"],[37,"阿羅拉六尾",0.6,9.9,0.9,1.05,"-a","六尾"],[38,"九尾",1.1,19.9,1.65,2.2,"","九尾"],[38,"阿羅拉九尾",1.1,19.9,1.65,2.2,"-a","九尾"],[39,"胖丁",0.5,5.5,0.75,0.875,"","胖丁"],[40,"胖可丁",1.0,12.0,1.5,1.75,"","胖可丁"],[41,"超音蝠",0.8,7.5,1.2,1.4,"","超音蝠"],[42,"大嘴蝠",1.6,55.0,2.4,2.8,"","大嘴蝠"],[43,"走路草",0.5,5.4,0.75,0.775,"","走路草"],[44,"臭臭花",0.8,8.6,1.2,1.24,"","臭臭花"],[45,"霸王花",1.2,18.6,1.8,2.4,"","霸王花"],[46,"派拉斯",0.3,5.4,0.45,0.525,"","派拉斯"],[47,"派拉斯特",1.0,29.5,1.5,1.75,"","派拉斯特"],[48,"毛球",1.0,30.0,1.5,1.55,"","毛球"],[49,"摩魯蛾",1.5,12.5,2.25,2.325,"","摩魯蛾"],[50,"地鼠",0.2,0.8,0.3,0.4,"","地鼠"],[50,"阿羅拉地鼠",0.2,1.0,0.3,0.4,"-a","地鼠"],[51,"三地鼠",0.7,33.3,1.05,1.225,"","三地鼠"],[51,"阿羅拉三地鼠",0.7,66.6,1.05,1.225,"-a","三地鼠"],[52,"喵喵",0.4,4.2,0.6,0.7,"","喵喵"],[52,"阿羅拉喵喵",0.4,4.2,0.6,0.7,"-a","喵喵"],[52,"伽勒爾喵喵",0.4,7.5,0.6,0.7,"-g","喵喵"],[53,"貓老大",1.0,32.0,1.5,1.75,"","貓老大"],[53,"阿羅拉貓老大",1.1,33.0,1.65,1.925,"-a","貓老大"],[54,"可達鴨",0.8,19.6,1.2,1.4,"","可達鴨"],[55,"哥達鴨",1.7,76.6,2.55,2.635,"","哥達鴨"],[56,"猴怪",0.5,28.0,0.75,0.875,"","猴怪"],[57,"火爆猴",1.0,32.0,1.5,1.75,"","火爆猴"],[58,"卡蒂狗",0.7,19.0,1.05,1.225,"","卡蒂狗"],[58,"洗翠卡蒂狗",0.8,22.7,1.2,1.4,"-h","卡蒂狗"],[59,"風速狗",1.9,155.0,2.85,3.325,"","風速狗"],[59,"洗翠風速狗",2.0,168.0,3.0,3.5,"-h","風速狗"],[60,"蚊香蝌蚪",0.6,12.4,0.9,1.05,"","蚊香蝌蚪"],[61,"蚊香君",1.0,20.0,1.5,1.75,"","蚊香君"],[62,"蚊香泳士",1.3,54.0,1.95,2.275,"","蚊香泳士"],[63,"凱西",0.9,19.5,1.35,1.575,"","凱西"],[64,"勇基拉",1.3,56.5,1.95,2.275,"","勇基拉"],[65,"胡地",1.5,48.0,2.25,2.625,"","胡地"],[66,"腕力",0.8,19.5,1.2,1.4,"","腕力"],[67,"豪力",1.5,70.5,2.25,2.625,"","豪力"],[68,"怪力",1.6,130.0,2.4,2.8,"","怪力"],[69,"喇叭芽",0.7,4.0,1.05,1.085,"","喇叭芽"],[70,"口呆花",1.0,6.4,1.5,2.0,"","口呆花"],[71,"大食花",1.7,15.5,2.55,3.4,"","大食花"],[72,"瑪瑙水母",0.9,45.5,1.35,1.8,"","瑪瑙水母"],[73,"毒刺水母",1.6,55.0,2.4,3.2,"","毒刺水母"],[74,"小拳石",0.4,20.0,0.6,0.7,"","小拳石"],[74,"阿羅拉小拳石",0.4,20.3,0.6,0.7,"-a","小拳石"],[75,"隆隆石",1.0,105.0,1.5,1.75,"","隆隆石"],[75,"阿羅拉隆隆石",1.0,110.0,1.5,1.75,"-a","隆隆石"],[76,"隆隆岩",1.4,300.0,2.1,2.45,"","隆隆岩"],[76,"阿羅拉隆隆岩",1.7,316.0,2.55,2.975,"-a","隆隆岩"],[77,"小火馬",1.0,30.0,1.5,1.75,"","小火馬"],[77,"伽勒爾小火馬",0.8,24.0,1.2,1.4,"-g","小火馬"],[78,"烈焰馬",1.7,95.0,2.55,2.635,"","烈焰馬"],[78,"伽勒爾烈焰馬",1.7,80.0,2.55,2.635,"-g","烈焰馬"],[79,"呆呆獸",1.2,36.0,1.8,2.1,"","呆呆獸"],[79,"伽勒爾呆呆獸",1.2,36.0,1.8,2.1,"-g","呆呆獸"],[80,"呆殼獸",1.6,78.5,2.4,2.8,"","呆殼獸"],[80,"伽勒爾呆殼獸",1.6,70.5,2.4,2.8,"-g","呆殼獸"],[81,"小磁怪",0.3,6.0,0.45,0.6,"","小磁怪"],[82,"三合一磁怪",1.0,60.0,1.5,2.0,"","三合一磁怪"],[83,"大蔥鴨",0.8,15.0,1.2,1.4,"","大蔥鴨"],[83,"伽勒爾大蔥鴨",0.8,42.0,1.2,1.4,"-g","大蔥鴨"],[84,"嘟嘟",1.4,39.2,2.1,2.17,"","嘟嘟"],[85,"嘟嘟利",1.8,85.2,2.7,2.79,"","嘟嘟利"],[86,"小海獅",1.1,90.0,1.65,1.925,"","小海獅"],[87,"白海獅",1.7,120.0,2.55,2.975,"","白海獅"],[88,"臭泥",0.9,30.0,1.35,1.8,"","臭泥"],[88,"阿羅拉臭泥",0.7,42.0,1.05,1.4,"-a","臭泥"],[89,"臭臭泥",1.2,30.0,1.8,2.4,"","臭臭泥"],[89,"阿羅拉臭臭泥",1.0,52.0,1.5,2.0,"-a","臭臭泥"],[90,"大舌貝",0.3,4.0,0.45,0.525,"","大舌貝"],[91,"刺甲貝",1.5,132.5,2.25,2.625,"","刺甲貝"],[92,"鬼斯",1.3,0.1,1.95,2.6,"","鬼斯"],[93,"鬼斯通",1.6,0.1,2.4,3.2,"","鬼斯通"],[94,"耿鬼",1.5,40.5,2.25,3.0,"","耿鬼"],[95,"大岩蛇",8.8,210.0,13.2,15.4,"","大岩蛇"],[96,"催眠貘",1.0,32.4,1.5,1.75,"","催眠貘"],[97,"引夢貘人",1.6,75.6,2.4,2.48,"","引夢貘人"],[98,"大鉗蟹",0.4,6.5,0.6,0.7,"","大鉗蟹"],[99,"巨鉗蟹",1.3,60.0,1.95,2.6,"","巨鉗蟹"],[100,"霹靂電球",0.5,10.4,0.75,1.0,"","霹靂電球"],[100,"洗翠霹靂電球",0.5,13.0,0.75,1.0,"-h","霹靂電球"],[101,"頑皮雷彈",1.2,66.6,1.8,2.4,"","頑皮雷彈"],[101,"洗翠頑皮雷彈",1.2,71.0,1.8,2.4,"-h","頑皮雷彈"],[102,"蛋蛋",0.4,2.5,0.6,0.8,"","蛋蛋"],[103,"椰蛋樹",2.0,120.0,3.0,4.0,"","椰蛋樹"],[103,"阿羅拉椰蛋樹",10.9,415.6,16.35,21.8,"-a","椰蛋樹"],[104,"卡拉卡拉",0.4,6.5,0.6,0.7,"","卡拉卡拉"],[105,"嘎啦嘎啦",1.0,45.0,1.5,1.75,"","嘎啦嘎啦"],[105,"阿羅拉嘎啦嘎啦",1.0,34.0,1.5,1.75,"-a","嘎啦嘎啦"],[106,"飛腿郎",1.5,49.8,2.25,2.325,"","飛腿郎"],[107,"快拳郎",1.4,50.2,2.1,2.17,"","快拳郎"],[108,"大舌頭",1.2,65.5,1.8,2.1,"","大舌頭"],[109,"瓦斯彈",0.6,1.0,0.9,1.2,"","瓦斯彈"],[110,"雙彈瓦斯",1.2,9.5,1.8,2.4,"","雙彈瓦斯"],[110,"伽勒爾雙彈瓦斯",3.0,16.0,4.5,5.25,"-g","雙彈瓦斯"],[111,"獨角犀牛",1.0,115.0,1.5,1.75,"","獨角犀牛"],[112,"鑽角犀獸",1.9,120.0,2.85,3.325,"","鑽角犀獸"],[113,"吉利蛋",1.1,34.6,1.65,1.925,"","吉利蛋"],[114,"蔓藤怪",1.0,35.0,1.5,2.0,"","蔓藤怪"],[115,"袋獸",2.2,80.0,3.3,3.85,"","袋獸"],[116,"墨海馬",0.4,8.0,0.6,0.7,"","墨海馬"],[117,"海刺龍",1.2,25.0,1.8,2.4,"","海刺龍"],[118,"角金魚",0.6,15.0,0.9,1.2,"","角金魚"],[119,"金魚王",1.3,39.0,1.95,2.6,"","金魚王"],[120,"海星星",0.8,34.5,1.2,1.4,"","海星星"],[121,"寶石海星",1.1,80.0,1.65,1.925,"","寶石海星"],[122,"魔牆人偶",1.3,54.5,1.95,2.015,"","魔牆人偶"],[122,"伽勒爾魔牆人偶",1.4,56.8,2.1,2.17,"-g","魔牆人偶"],[123,"飛天螳螂",1.5,56.0,2.25,2.625,"","飛天螳螂"],[124,"迷唇姐",1.4,40.6,2.1,2.17,"","迷唇姐"],[125,"電擊獸",1.1,30.0,1.65,1.925,"","電擊獸"],[126,"鴨嘴火獸",1.3,44.5,1.95,2.275,"","鴨嘴火獸"],[127,"凱羅斯",1.5,55.0,2.25,2.625,"","凱羅斯"],[128,"肯泰羅",1.4,88.4,2.1,2.45,"","肯泰羅"],[129,"鯉魚王",0.9,10.0,1.35,1.8,"","鯉魚王"],[130,"暴鯉龍",6.5,235.0,9.75,13.0,"","暴鯉龍"],[131,"拉普拉斯",2.5,220.0,3.75,4.375,"","拉普拉斯"],[132,"百變怪",0.3,4.0,0.45,0.6,"","百變怪"],[133,"伊布",0.3,6.5,0.45,0.525,"","伊布"],[134,"水伊布",1.0,29.0,1.5,1.55,"","水伊布"],[135,"雷伊布",0.8,24.5,1.2,1.24,"","雷伊布"],[136,"火伊布",0.9,25.0,1.35,1.395,"","火伊布"],[137,"多邊獸",0.8,36.5,1.2,1.6,"","多邊獸"],[138,"菊石獸",0.4,7.5,0.6,0.8,"","菊石獸"],[139,"多刺菊石獸",1.0,35.0,1.5,2.0,"","多刺菊石獸"],[140,"化石盔",0.5,11.5,0.75,1.0,"","化石盔"],[141,"鐮刀盔",1.3,40.5,1.95,2.6,"","鐮刀盔"],[142,"化石翼龍",1.8,59.0,2.7,3.6,"","化石翼龍"],[143,"卡比獸",2.1,460.0,3.15,3.675,"","卡比獸"],[144,"急凍鳥",1.7,55.4,2.55,2.975,"","急凍鳥"],[144,"伽勒爾急凍鳥",1.7,50.9,2.55,2.975,"-g","急凍鳥"],[145,"閃電鳥",1.6,52.6,2.4,2.8,"","閃電鳥"],[145,"伽勒爾閃電鳥",1.6,58.2,2.4,2.8,"-g","閃電鳥"],[146,"火焰鳥",2.0,60.0,3.0,3.5,"","火焰鳥"],[146,"伽勒爾火焰鳥",2.0,66.0,3.0,3.5,"-g","火焰鳥"],[147,"迷你龍",1.8,3.3,2.7,3.15,"","迷你龍"],[148,"哈克龍",4.0,16.5,6.0,7.0,"","哈克龍"],[149,"快龍",2.2,210.0,3.3,3.85,"","快龍"],[150,"超夢",2.0,122.0,3.0,3.5,"","超夢"],[151,"夢幻",0.4,4.0,0.6,0.7,"","夢幻"],[152,"菊草葉",0.89,6.4,1.335,1.3795,"","菊草葉"],[153,"月桂葉",1.19,15.8,1.785,1.8445,"","月桂葉"],[154,"大竺葵",1.8,100.5,2.7,2.79,"","大竺葵"],[155,"火球鼠",0.51,7.9,0.765,0.8925,"","火球鼠"],[156,"火岩鼠",0.89,19.0,1.335,1.5575,"","火岩鼠"],[157,"火爆獸",1.7,79.5,2.55,2.975,"","火爆獸"],[157,"洗翠火爆獸",1.6,69.8,2.4,2.8,"-h","火爆獸"],[158,"小鋸鱷",0.61,9.5,0.915,0.9455,"","小鋸鱷"],[159,"藍鱷",1.09,25.0,1.635,1.6895,"","藍鱷"],[160,"大力鱷",2.31,88.8,3.465,3.5805,"","大力鱷"],[161,"尾立",0.79,6.0,1.185,1.3825,"","尾立"],[162,"大尾立",1.8,32.5,2.7,2.79,"","大尾立"],[163,"咕咕",0.71,21.2,1.065,1.2425,"","咕咕"],[164,"貓頭夜鷹",1.6,40.8,2.4,2.8,"","貓頭夜鷹"],[165,"芭瓢蟲",0.99,10.8,1.485,1.7325,"","芭瓢蟲"],[166,"安瓢蟲",1.4,35.6,2.1,2.45,"","安瓢蟲"],[167,"圓絲蛛",0.51,8.5,0.765,0.8925,"","圓絲蛛"],[168,"阿利多斯",1.09,33.5,1.635,1.9075,"","阿利多斯"],[169,"叉字蝠",1.8,75.0,2.7,3.15,"","叉字蝠"],[170,"燈籠魚",0.51,12.0,0.765,1.02,"","燈籠魚"],[171,"電燈怪",1.19,22.5,1.785,2.38,"","電燈怪"],[172,"皮丘",0.3,2.0,0.45,0.525,"","皮丘"],[173,"皮寶寶",0.3,3.0,0.45,0.525,"","皮寶寶"],[174,"寶寶丁",0.3,1.0,0.45,0.525,"","寶寶丁"],[175,"波克比",0.3,1.5,0.45,0.525,"","波克比"],[176,"波克基古",0.61,3.2,0.915,1.0675,"","波克基古"],[177,"天然雀",0.2,2.0,0.3,0.35,"","天然雀"],[178,"天然鳥",1.5,15.0,2.25,2.625,"","天然鳥"],[179,"咩利羊",0.61,7.8,0.915,1.0675,"","咩利羊"],[180,"茸茸羊",0.79,13.3,1.185,1.3825,"","茸茸羊"],[181,"電龍",1.4,61.5,2.1,2.45,"","電龍"],[182,"美麗花",0.41,5.8,0.615,0.82,"","美麗花"],[183,"瑪力露",0.41,8.5,0.615,0.7175,"","瑪力露"],[184,"瑪力露麗",0.79,28.5,1.185,1.3825,"","瑪力露麗"],[185,"樹才怪",1.19,38.0,1.785,2.38,"","樹才怪"],[186,"蚊香蛙皇",1.09,33.9,1.635,1.9075,"","蚊香蛙皇"],[187,"毽子草",0.41,0.5,0.615,0.7175,"","毽子草"],[188,"毽子花",0.61,1.0,0.915,1.0675,"","毽子花"],[189,"毽子棉",0.79,3.0,1.185,1.3825,"","毽子棉"],[190,"長尾怪手",0.79,11.5,1.185,1.3825,"","長尾怪手"],[191,"向日種子",0.3,1.8,0.45,0.6,"","向日種子"],[192,"向日花怪",0.79,8.5,1.185,1.58,"","向日花怪"],[193,"蜻蜻蜓",1.19,38.0,1.785,2.0825,"","蜻蜻蜓"],[194,"烏波",0.41,8.5,0.615,0.7175,"","烏波"],[194,"帕底亞烏波",0.41,11.0,0.615,0.7175,"-p","烏波"],[195,"沼王",1.4,75.0,2.1,2.17,"","沼王"],[196,"太陽伊布",0.89,26.5,1.335,1.3795,"","太陽伊布"],[197,"月亮伊布",0.99,27.0,1.485,1.5345,"","月亮伊布"],[198,"黑暗鴉",0.51,2.1,0.765,1.02,"","黑暗鴉"],[199,"呆呆王",2.01,79.5,3.015,3.1155,"","呆呆王"],[199,"伽勒爾呆呆王",1.8,79.5,2.7,2.79,"-g","呆呆王"],[200,"夢妖",0.71,1.0,1.065,1.2425,"","夢妖"],[201,"未知圖騰",0.51,5.0,0.765,0.8925,"","未知圖騰"],[202,"果然翁",1.3,28.5,1.95,2.275,"","果然翁"],[203,"麒麟奇",1.5,41.5,2.25,2.625,"","麒麟奇"],[204,"榛果球",0.61,7.2,0.915,1.0675,"","榛果球"],[205,"佛烈托斯",1.19,125.8,1.785,2.0825,"","佛烈托斯"],[206,"土龍弟弟",1.5,14.0,2.25,2.625,"","土龍弟弟"],[207,"天蠍",1.09,64.8,1.635,1.9075,"","天蠍"],[208,"大鋼蛇",9.19,400.0,13.785,16.0825,"","大鋼蛇"],[209,"布魯",0.61,7.8,0.915,1.0675,"","布魯"],[210,"布魯皇",1.4,48.7,2.1,2.45,"","布魯皇"],[211,"千針魚",0.51,3.9,0.765,0.8925,"","千針魚"],[211,"洗翠千針魚",0.51,3.9,0.765,0.8925,"-h","千針魚"],[212,"巨鉗螳螂",2.01,125.0,3.015,3.1155,"","巨鉗螳螂"],[213,"壺壺",0.61,20.5,0.915,1.0675,"","壺壺"],[214,"赫拉克羅斯",1.5,54.0,2.25,2.625,"","赫拉克羅斯"],[215,"狃拉",0.89,28.0,1.335,1.5575,"","狃拉"],[215,"洗翠狃拉",0.9,27.0,1.35,1.575,"-h","狃拉"],[216,"熊寶寶",0.61,8.8,0.915,1.0675,"","熊寶寶"],[217,"圈圈熊",1.8,125.8,2.7,3.15,"","圈圈熊"],[218,"熔岩蟲",0.71,35.0,1.065,1.2425,"","熔岩蟲"],[219,"熔岩蝸牛",0.79,55.0,1.185,1.3825,"","熔岩蝸牛"],[220,"小山豬",0.41,6.5,0.615,0.7175,"","小山豬"],[221,"長毛豬",1.09,55.8,1.635,1.9075,"","長毛豬"],[222,"太陽珊瑚",0.61,5.0,0.915,1.22,"","太陽珊瑚"],[222,"伽勒爾太陽珊瑚",0.61,0.5,0.915,1.22,"-g","太陽珊瑚"],[223,"鐵炮魚",0.61,12.0,0.915,1.0675,"","鐵炮魚"],[224,"章魚桶",0.89,28.5,1.335,1.78,"","章魚桶"],[225,"信使鳥",0.89,16.0,1.335,1.5575,"","信使鳥"],[226,"巨翅飛魚",2.11,220.0,3.165,4.22,"","巨翅飛魚"],[227,"盔甲鳥",1.7,50.5,2.55,3.4,"","盔甲鳥"],[228,"戴魯比",0.61,10.8,0.915,1.0675,"","戴魯比"],[229,"黑魯加",1.4,35.0,2.1,2.45,"","黑魯加"],[230,"刺龍王",1.8,152.0,2.7,3.15,"","刺龍王"],[231,"小小象",0.51,33.5,0.765,1.02,"","小小象"],[232,"頓甲",1.09,120.0,1.635,2.18,"","頓甲"],[233,"多邊獸Ⅱ",0.61,32.5,0.915,1.22,"","多邊獸Ⅱ"],[234,"驚角鹿",1.4,71.2,2.1,2.45,"","驚角鹿"],[235,"圖圖犬",1.19,58.0,1.785,2.0825,"","圖圖犬"],[236,"無畏小子",0.71,21.0,1.065,1.2425,"","無畏小子"],[237,"戰舞郎",1.4,48.0,2.1,2.45,"","戰舞郎"],[238,"迷唇娃",0.41,6.0,0.615,0.7175,"","迷唇娃"],[239,"電擊怪",0.61,23.5,0.915,1.0675,"","電擊怪"],[240,"鴨嘴寶寶",0.71,21.4,1.065,1.2425,"","鴨嘴寶寶"],[241,"大奶罐",1.19,75.5,1.785,2.0825,"","大奶罐"],[242,"幸福蛋",1.5,46.8,2.25,2.625,"","幸福蛋"],[243,"雷公",1.91,178.0,2.865,3.3425,"","雷公"],[244,"炎帝",2.11,198.0,3.165,3.6925,"","炎帝"],[245,"水君",2.01,187.0,3.015,3.5175,"","水君"],[246,"幼基拉斯",0.61,72.0,0.915,1.0675,"","幼基拉斯"],[247,"沙基拉斯",1.19,152.0,1.785,2.0825,"","沙基拉斯"],[248,"班基拉斯",2.01,202.0,3.015,4.02,"","班基拉斯"],[249,"洛奇亞",5.21,216.0,7.815,9.1175,"","洛奇亞"],[250,"鳳王",3.81,199.0,5.715,6.6675,"","鳳王"],[251,"時拉比",0.61,5.0,0.915,1.0675,"","時拉比"],[252,"木守宮",0.51,5.0,0.765,0.7905,"","木守宮"],[253,"森林蜥蜴",0.89,21.6,1.335,1.3795,"","森林蜥蜴"],[254,"蜥蜴王",1.7,52.2,2.55,2.635,"","蜥蜴王"],[255,"火稚雞",0.41,2.5,0.615,0.6355,"","火稚雞"],[256,"力壯雞",0.89,19.5,1.335,1.3795,"","力壯雞"],[257,"火焰雞",1.91,52.0,2.865,2.9605,"","火焰雞"],[258,"水躍魚",0.41,7.6,0.615,0.6355,"","水躍魚"],[259,"沼躍魚",0.71,28.0,1.065,1.1005,"","沼躍魚"],[260,"巨沼怪",1.5,81.9,2.25,2.325,"","巨沼怪"],[261,"土狼犬",0.51,13.6,0.765,0.8925,"","土狼犬"],[262,"大狼犬",0.99,37.0,1.485,1.7325,"","大狼犬"],[263,"蛇紋熊",0.4,17.5,0.6,0.7,"","蛇紋熊"],[263,"伽勒爾蛇紋熊",0.4,17.5,0.6,0.7,"-g","蛇紋熊"],[264,"直衝熊",0.5,32.5,0.75,0.875,"","直衝熊"],[264,"伽勒爾直衝熊",0.5,32.5,0.75,0.875,"-g","直衝熊"],[265,"刺尾蟲",0.3,3.6,0.45,0.525,"","刺尾蟲"],[266,"甲殼繭",0.61,10.0,0.915,1.0675,"","甲殼繭"],[267,"狩獵鳳蝶",0.99,28.4,1.485,1.7325,"","狩獵鳳蝶"],[268,"盾甲繭",0.71,11.5,1.065,1.2425,"","盾甲繭"],[269,"毒粉蛾",1.19,31.6,1.785,2.0825,"","毒粉蛾"],[270,"蓮葉童子",0.51,2.6,0.765,1.02,"","蓮葉童子"],[271,"蓮帽小童",1.19,32.5,1.785,2.0825,"","蓮帽小童"],[272,"樂天河童",1.5,55.0,2.25,2.625,"","樂天河童"],[273,"橡實果",0.51,4.0,0.765,0.8925,"","橡實果"],[274,"長鼻葉",0.99,28.0,1.485,1.7325,"","長鼻葉"],[275,"狡猾天狗",1.3,59.6,1.95,2.275,"","狡猾天狗"],[276,"傲骨燕",0.3,2.3,0.45,0.6,"","傲骨燕"],[277,"大王燕",0.71,19.8,1.065,1.42,"","大王燕"],[278,"長翅鷗",0.61,9.5,0.915,1.0675,"","長翅鷗"],[279,"大嘴鷗",1.19,28.0,1.785,2.0825,"","大嘴鷗"],[280,"拉魯拉絲",0.41,6.6,0.615,0.7175,"","拉魯拉絲"],[281,"奇魯莉安",0.79,20.2,1.185,1.3825,"","奇魯莉安"],[282,"沙奈朵",1.6,48.4,2.4,2.48,"","沙奈朵"],[283,"溜溜糖球",0.51,1.7,0.765,0.8925,"","溜溜糖球"],[284,"雨翅蛾",0.79,3.6,1.185,1.3825,"","雨翅蛾"],[285,"蘑蘑菇",0.41,4.5,0.615,0.7175,"","蘑蘑菇"],[286,"斗笠菇",1.19,39.2,1.785,2.0825,"","斗笠菇"],[287,"懶人獺",0.79,24.0,1.185,1.3825,"","懶人獺"],[288,"過動猿",1.4,46.5,2.1,2.17,"","過動猿"],[289,"請假王",2.01,130.5,3.015,3.1155,"","請假王"],[290,"土居忍士",0.51,5.5,0.765,0.8925,"","土居忍士"],[291,"鐵面忍者",0.79,12.0,1.185,1.3825,"","鐵面忍者"],[292,"脫殼忍者",0.79,1.2,1.185,1.3825,"","脫殼忍者"],[293,"咕妞妞",0.61,16.3,0.915,1.0675,"","咕妞妞"],[294,"吼爆彈",0.99,40.5,1.485,1.7325,"","吼爆彈"],[295,"爆音怪",1.5,84.0,2.25,2.325,"","爆音怪"],[296,"幕下力士",0.99,86.4,1.485,1.7325,"","幕下力士"],[297,"鐵掌力士",2.31,253.8,3.465,3.5805,"","鐵掌力士"],[298,"露力麗",0.2,2.0,0.3,0.35,"","露力麗"],[299,"朝北鼻",0.99,97.0,1.485,1.98,"","朝北鼻"],[300,"向尾喵",0.61,11.0,0.915,0.9455,"","向尾喵"],[301,"優雅貓",1.09,32.6,1.635,1.6895,"","優雅貓"],[302,"勾魂眼",0.51,11.0,0.765,0.8925,"","勾魂眼"],[303,"大嘴娃",0.61,11.5,0.915,1.0675,"","大嘴娃"],[304,"可可多拉",0.41,60.0,0.615,0.82,"","可可多拉"],[305,"可多拉",0.89,120.0,1.335,1.78,"","可多拉"],[306,"波士可多拉",2.11,360.0,3.165,4.22,"","波士可多拉"],[307,"瑪沙那",0.61,11.2,0.915,0.9455,"","瑪沙那"],[308,"恰雷姆",1.3,31.5,1.95,2.015,"","恰雷姆"],[309,"落雷獸",0.61,15.2,0.915,1.0675,"","落雷獸"],[310,"雷電獸",1.5,40.2,2.25,2.325,"","雷電獸"],[311,"正電拍拍",0.41,4.2,0.615,0.7175,"","正電拍拍"],[312,"負電拍拍",0.41,4.2,0.615,0.7175,"","負電拍拍"],[313,"電螢蟲",0.71,17.7,1.065,1.2425,"","電螢蟲"],[314,"甜甜螢",0.61,17.7,0.915,1.0675,"","甜甜螢"],[315,"毒薔薇",0.3,2.0,0.45,0.525,"","毒薔薇"],[316,"溶食獸",0.41,10.3,0.615,0.82,"","溶食獸"],[317,"吞食獸",1.7,80.0,2.55,3.4,"","吞食獸"],[318,"利牙魚",0.79,20.8,1.185,1.58,"","利牙魚"],[319,"巨牙鯊",1.8,88.8,2.7,3.6,"","巨牙鯊"],[320,"吼吼鯨",2.01,130.0,3.015,4.02,"","吼吼鯨"],[321,"吼鯨王",14.5,398.0,21.75,29.0,"","吼鯨王"],[322,"呆火駝",0.71,24.0,1.065,1.1005,"","呆火駝"],[323,"噴火駝",1.91,220.0,2.865,2.9605,"","噴火駝"],[324,"煤炭龜",0.51,80.4,0.765,0.8925,"","煤炭龜"],[325,"跳跳豬",0.71,30.6,1.065,1.1005,"","跳跳豬"],[326,"噗噗豬",0.89,71.5,1.335,1.5575,"","噗噗豬"],[327,"晃晃斑",1.09,5.0,1.635,1.6895,"","晃晃斑"],[328,"大顎蟻",0.71,15.0,1.065,1.2425,"","大顎蟻"],[329,"超音波幼蟲",1.09,15.3,1.635,1.9075,"","超音波幼蟲"],[330,"沙漠蜻蜓",2.01,82.0,3.015,4.02,"","沙漠蜻蜓"],[331,"刺球仙人掌",0.41,51.3,0.615,0.82,"","刺球仙人掌"],[332,"夢歌仙人掌",1.3,77.4,1.95,2.6,"","夢歌仙人掌"],[333,"青綿鳥",0.41,1.2,0.615,0.7175,"","青綿鳥"],[334,"七夕青鳥",1.09,20.6,1.635,1.9075,"","七夕青鳥"],[335,"貓鼬斬",1.3,40.3,1.95,2.275,"","貓鼬斬"],[336,"飯匙蛇",2.69,52.5,4.035,4.1695,"","飯匙蛇"],[337,"月石",0.99,168.0,1.485,1.98,"","月石"],[338,"太陽岩",1.19,154.0,1.785,2.38,"","太陽岩"],[339,"泥泥鰍",0.41,1.9,0.615,0.82,"","泥泥鰍"],[340,"鯰魚王",0.89,23.6,1.335,1.78,"","鯰魚王"],[341,"龍蝦小兵",0.61,11.5,0.915,1.0675,"","龍蝦小兵"],[342,"鐵螯龍蝦",1.09,32.8,1.635,1.9075,"","鐵螯龍蝦"],[343,"天秤偶",0.51,21.5,0.765,0.8925,"","天秤偶"],[344,"念力土偶",1.5,108.0,2.25,2.625,"","念力土偶"],[345,"觸手百合",0.99,23.8,1.485,1.98,"","觸手百合"],[346,"搖籃百合",1.5,60.4,2.25,3.0,"","搖籃百合"],[347,"太古羽蟲",0.71,12.5,1.065,1.2425,"","太古羽蟲"],[348,"太古盔甲",1.5,68.2,2.25,3.0,"","太古盔甲"],[349,"醜醜魚",0.61,7.4,0.915,1.22,"","醜醜魚"],[350,"美納斯",6.2,162.0,9.3,12.4,"","美納斯"],[351,"飄浮泡泡",0.3,0.8,0.45,0.525,"","飄浮泡泡"],[352,"變隱龍",0.99,22.0,1.485,1.5345,"","變隱龍"],[353,"怨影娃娃",0.61,2.3,0.915,1.0675,"","怨影娃娃"],[354,"詛咒娃娃",1.09,12.5,1.635,1.9075,"","詛咒娃娃"],[355,"夜巡靈",0.79,15.0,1.185,1.3825,"","夜巡靈"],[356,"彷徨夜靈",1.6,30.6,2.4,2.48,"","彷徨夜靈"],[357,"熱帶龍",2.01,100.0,3.015,4.02,"","熱帶龍"],[358,"風鈴鈴",0.61,1.0,0.915,0.9455,"","風鈴鈴"],[359,"阿勃梭魯",1.2,47.0,1.8,2.1,"","阿勃梭魯"],[360,"小果然",0.61,14.0,0.915,1.0675,"","小果然"],[361,"雪童子",0.71,16.8,1.065,1.2425,"","雪童子"],[362,"冰鬼護",1.5,256.5,2.25,2.625,"","冰鬼護"],[363,"海豹球",0.79,39.5,1.185,1.3825,"","海豹球"],[364,"海魔獅",1.09,87.6,1.635,1.9075,"","海魔獅"],[365,"帝牙海獅",1.4,150.6,2.1,2.45,"","帝牙海獅"],[366,"珍珠貝",0.41,52.5,0.615,0.82,"","珍珠貝"],[367,"獵斑魚",1.7,27.0,2.55,3.4,"","獵斑魚"],[368,"櫻花魚",1.8,22.6,2.7,3.6,"","櫻花魚"],[369,"古空棘魚",0.99,23.4,1.485,1.98,"","古空棘魚"],[370,"愛心魚",0.61,8.7,0.915,1.22,"","愛心魚"],[371,"寶貝龍",0.61,42.1,0.915,1.0675,"","寶貝龍"],[372,"甲殼龍",1.09,110.5,1.635,1.9075,"","甲殼龍"],[373,"暴飛龍",1.5,102.6,2.25,3.0,"","暴飛龍"],[374,"鐵啞鈴",0.61,95.2,0.915,1.22,"","鐵啞鈴"],[375,"金屬怪",1.19,202.5,1.785,2.38,"","金屬怪"],[376,"巨金怪",1.6,550.0,2.4,3.2,"","巨金怪"],[377,"雷吉洛克",1.7,230.0,2.55,2.635,"","雷吉洛克"],[378,"雷吉艾斯",1.8,175.0,2.7,2.79,"","雷吉艾斯"],[379,"雷吉斯奇魯",1.91,205.0,2.865,2.9605,"","雷吉斯奇魯"],[380,"拉帝亞斯",1.4,40.0,2.1,2.17,"","拉帝亞斯"],[381,"拉帝歐斯",2.01,60.0,3.015,3.1155,"","拉帝歐斯"],[382,"蓋歐卡",4.5,352.0,6.75,6.975,"","蓋歐卡"],[383,"固拉多",3.51,950.0,5.265,5.4405,"","固拉多"],[384,"烈空坐",7.01,206.5,10.515,10.8655,"","烈空坐"],[385,"基拉祈",0.3,1.1,0.45,0.465,"","基拉祈"],[386,"代歐奇希斯",1.7,60.8,2.55,2.635,"","代歐奇希斯"],[387,"草苗龜",0.4,10.2,0.6,0.62,"","草苗龜"],[388,"樹林龜",1.1,97.0,1.65,1.705,"","樹林龜"],[389,"土台龜",2.2,310.0,3.3,3.41,"","土台龜"],[390,"小火焰猴",0.5,6.2,0.75,0.875,"","小火焰猴"],[391,"猛火猴",0.9,22.0,1.35,1.575,"","猛火猴"],[392,"烈焰猴",1.2,55.0,1.8,2.1,"","烈焰猴"],[393,"波加曼",0.4,5.2,0.6,0.7,"","波加曼"],[394,"波皇子",0.8,23.0,1.2,1.4,"","波皇子"],[395,"帝王拿波",1.7,84.5,2.55,2.975,"","帝王拿波"],[396,"姆克兒",0.3,2.0,0.45,0.525,"","姆克兒"],[397,"姆克鳥",0.6,15.5,0.9,1.05,"","姆克鳥"],[398,"姆克鷹",1.2,24.9,1.8,2.1,"","姆克鷹"],[399,"大牙狸",0.5,20.0,0.75,0.875,"","大牙狸"],[400,"大尾狸",1.0,31.5,1.5,1.75,"","大尾狸"],[401,"圓法師",0.3,2.2,0.45,0.525,"","圓法師"],[402,"音箱蟀",1.0,25.5,1.5,1.55,"","音箱蟀"],[403,"小貓怪",0.5,9.5,0.75,0.875,"","小貓怪"],[404,"勒克貓",0.9,30.5,1.35,1.575,"","勒克貓"],[405,"倫琴貓",1.4,42.0,2.1,2.45,"","倫琴貓"],[406,"含羞苞",0.2,1.2,0.3,0.35,"","含羞苞"],[407,"羅絲雷朵",0.9,14.5,1.35,1.575,"","羅絲雷朵"],[408,"頭蓋龍",0.9,31.5,1.35,1.8,"","頭蓋龍"],[409,"戰槌龍",1.6,102.5,2.4,3.2,"","戰槌龍"],[410,"盾甲龍",0.5,57.0,0.75,1.0,"","盾甲龍"],[411,"護城龍",1.3,149.5,1.95,2.6,"","護城龍"],[412,"結草兒",0.2,3.4,0.3,0.35,"","結草兒"],[413,"結草貴婦",0.5,6.5,0.75,0.875,"","結草貴婦"],[414,"紳士蛾",0.9,23.3,1.35,1.575,"","紳士蛾"],[415,"三蜜蜂",0.3,5.5,0.45,0.525,"","三蜜蜂"],[416,"蜂女王",1.2,38.5,1.8,2.1,"","蜂女王"],[417,"帕奇利茲",0.4,3.9,0.6,0.7,"","帕奇利茲"],[418,"泳圈鼬",0.7,29.5,1.05,1.225,"","泳圈鼬"],[419,"浮潛鼬",1.1,33.5,1.65,1.925,"","浮潛鼬"],[420,"櫻花寶",0.4,3.3,0.6,0.8,"","櫻花寶"],[421,"櫻花兒",0.5,9.3,0.75,1.0,"","櫻花兒"],[422,"無殼海兔",0.3,6.3,0.45,0.525,"","無殼海兔"],[423,"海兔獸",0.9,29.9,1.35,1.575,"","海兔獸"],[424,"雙尾怪手",1.2,20.3,1.8,1.86,"","雙尾怪手"],[425,"飄飄球",0.4,1.2,0.6,0.8,"","飄飄球"],[426,"隨風球",1.2,15.0,1.8,2.4,"","隨風球"],[427,"捲捲耳",0.4,5.5,0.6,0.7,"","捲捲耳"],[428,"長耳兔",1.2,33.3,1.8,1.86,"","長耳兔"],[429,"夢妖魔",0.9,4.4,1.35,1.8,"","夢妖魔"],[430,"烏鴉頭頭",0.9,27.3,1.35,1.8,"","烏鴉頭頭"],[431,"魅力喵",0.5,3.9,0.75,0.875,"","魅力喵"],[432,"東施喵",1.0,43.8,1.5,1.55,"","東施喵"],[433,"鈴鐺響",0.2,0.6,0.3,0.35,"","鈴鐺響"],[434,"臭鼬噗",0.4,19.2,0.6,0.7,"","臭鼬噗"],[435,"坦克臭鼬",1.0,38.0,1.5,1.55,"","坦克臭鼬"],[436,"銅鏡怪",0.5,60.5,0.75,0.875,"","銅鏡怪"],[437,"青銅鐘",1.3,187.0,1.95,2.275,"","青銅鐘"],[438,"盆才怪",0.5,15.0,0.75,0.875,"","盆才怪"],[439,"魔尼尼",0.6,13.0,0.9,1.05,"","魔尼尼"],[440,"小福蛋",0.6,24.4,0.9,1.05,"","小福蛋"],[441,"聒噪鳥",0.5,1.9,0.75,0.875,"","聒噪鳥"],[442,"花岩怪",1.0,108.0,1.5,2.0,"","花岩怪"],[443,"圓陸鯊",0.7,20.5,1.05,1.4,"","圓陸鯊"],[444,"尖牙陸鯊",1.4,56.0,2.1,2.8,"","尖牙陸鯊"],[445,"烈咬陸鯊",1.9,95.0,2.85,3.8,"","烈咬陸鯊"],[446,"小卡比獸",0.6,105.0,0.9,1.05,"","小卡比獸"],[447,"利歐路",0.7,20.2,1.05,1.225,"","利歐路"],[448,"路卡利歐",1.2,54.0,1.8,2.1,"","路卡利歐"],[449,"沙河馬",0.8,49.5,1.2,1.4,"","沙河馬"],[450,"河馬獸",2.0,300.0,3.0,3.1,"","河馬獸"],[451,"鉗尾蠍",0.8,12.0,1.2,1.4,"","鉗尾蠍"],[452,"龍王蠍",1.3,61.5,1.95,2.015,"","龍王蠍"],[453,"不良蛙",0.7,23.0,1.05,1.225,"","不良蛙"],[454,"毒骷蛙",1.3,44.4,1.95,2.015,"","毒骷蛙"],[455,"尖牙籠",1.4,27.0,2.1,2.8,"","尖牙籠"],[456,"螢光魚",0.4,7.0,0.6,0.8,"","螢光魚"],[457,"霓虹魚",1.2,24.0,1.8,2.4,"","霓虹魚"],[458,"小球飛魚",1.0,65.0,1.5,2.0,"","小球飛魚"],[459,"雪笠怪",1.0,50.5,1.5,1.75,"","雪笠怪"],[460,"暴雪王",2.2,135.5,3.3,3.85,"","暴雪王"],[461,"瑪狃拉",1.1,34.0,1.65,1.705,"","瑪狃拉"],[462,"自爆磁怪",1.2,180.0,1.8,2.1,"","自爆磁怪"],[463,"大舌舔",1.7,140.0,2.55,2.635,"","大舌舔"],[464,"超甲狂犀",2.4,282.8,3.6,3.72,"","超甲狂犀"],[465,"巨蔓藤",2.0,128.6,3.0,3.5,"","巨蔓藤"],[466,"電擊魔獸",1.8,138.6,2.7,2.79,"","電擊魔獸"],[467,"鴨嘴炎獸",1.6,68.0,2.4,2.8,"","鴨嘴炎獸"],[468,"波克基斯",1.5,38.0,2.25,2.625,"","波克基斯"],[469,"遠古巨蜓",1.9,51.5,2.85,2.945,"","遠古巨蜓"],[470,"葉伊布",1.0,25.5,1.5,1.55,"","葉伊布"],[471,"冰伊布",0.8,25.9,1.2,1.24,"","冰伊布"],[472,"天蠍王",2.0,42.5,3.0,3.1,"","天蠍王"],[473,"象牙豬",2.5,291.0,3.75,4.375,"","象牙豬"],[474,"多邊獸Ｚ",0.9,34.0,1.35,1.8,"","多邊獸Ｚ"],[475,"艾路雷朵",1.6,52.0,2.4,2.48,"","艾路雷朵"],[476,"大朝北鼻",1.4,340.0,2.1,2.45,"","大朝北鼻"],[477,"黑夜魔靈",2.2,106.6,3.3,3.85,"","黑夜魔靈"],[478,"雪妖女",1.3,26.6,1.95,2.015,"","雪妖女"],[479,"洛托姆",0.3,0.3,0.45,0.525,"","洛托姆"],[480,"由克希",0.3,0.3,0.45,0.525,"","由克希"],[481,"艾姆利多",0.3,0.3,0.45,0.525,"","艾姆利多"],[482,"亞克諾姆",0.3,0.3,0.45,0.525,"","亞克諾姆"],[483,"帝牙盧卡",5.4,683.0,8.1,8.37,"","帝牙盧卡"],[484,"帕路奇亞",4.2,336.0,6.3,6.51,"","帕路奇亞"],[485,"席多藍恩",1.7,430.0,2.55,2.635,"","席多藍恩"],[486,"雷吉奇卡斯",3.7,420.0,5.55,5.735,"","雷吉奇卡斯"],[487,"騎拉帝納",4.5,750.0,6.75,6.975,"","騎拉帝納"],[488,"克雷色利亞",1.5,85.6,2.25,2.325,"","克雷色利亞"],[489,"霏歐納",0.4,3.1,0.6,0.62,"","霏歐納"],[490,"瑪納霏",0.3,1.4,0.45,0.465,"","瑪納霏"],[491,"達克萊伊",1.5,50.5,2.25,2.325,"","達克萊伊"],[492,"謝米",0.2,2.1,0.3,0.31,"","謝米"],[493,"阿爾宙斯",3.2,320.0,4.8,4.96,"","阿爾宙斯"],[494,"比克提尼",0.4,4.0,0.6,0.62,"","比克提尼"],[495,"藤藤蛇",0.6,8.1,0.9,0.93,"","藤藤蛇"],[496,"青藤蛇",0.8,16.0,1.2,1.24,"","青藤蛇"],[497,"君主蛇",3.3,63.0,4.95,5.115,"","君主蛇"],[498,"暖暖豬",0.5,9.9,0.75,0.775,"","暖暖豬"],[499,"炒炒豬",1.0,55.5,1.5,1.55,"","炒炒豬"],[500,"炎武王",1.6,150.0,2.4,2.48,"","炎武王"],[501,"水水獺",0.5,5.9,0.75,0.775,"","水水獺"],[502,"雙刃丸",0.8,24.5,1.2,1.24,"","雙刃丸"],[503,"大劍鬼",1.5,94.6,2.25,2.325,"","大劍鬼"],[503,"洗翠大劍鬼",1.5,58.2,2.25,2.325,"-h","大劍鬼"],[504,"探探鼠",0.5,11.6,0.75,0.775,"","探探鼠"],[505,"步哨鼠",1.1,27.0,1.65,1.705,"","步哨鼠"],[506,"小約克",0.4,4.1,0.6,0.7,"","小約克"],[507,"哈約克",0.9,14.7,1.35,1.575,"","哈約克"],[508,"長毛狗",1.2,61.0,1.8,1.86,"","長毛狗"],[509,"扒手貓",0.4,10.1,0.6,0.7,"","扒手貓"],[510,"酷豹",1.1,37.5,1.65,1.705,"","酷豹"],[511,"花椰猴",0.6,10.5,0.9,1.05,"","花椰猴"],[512,"花椰猿",1.1,30.5,1.65,1.925,"","花椰猿"],[513,"爆香猴",0.6,11.0,0.9,1.05,"","爆香猴"],[514,"爆香猿",1.0,28.0,1.5,1.75,"","爆香猿"],[515,"冷水猴",0.6,13.5,0.9,1.05,"","冷水猴"],[516,"冷水猿",1.0,29.0,1.5,1.75,"","冷水猿"],[517,"食夢夢",0.6,23.3,0.9,1.05,"","食夢夢"],[518,"夢夢蝕",1.1,60.5,1.65,1.705,"","夢夢蝕"],[519,"豆豆鴿",0.3,2.1,0.45,0.525,"","豆豆鴿"],[520,"咕咕鴿",0.6,15.0,0.9,1.05,"","咕咕鴿"],[521,"高傲雉雞",1.2,29.0,1.8,2.1,"","高傲雉雞"],[522,"斑斑馬",0.8,29.8,1.2,1.4,"","斑斑馬"],[523,"雷電斑馬",1.6,79.5,2.4,2.8,"","雷電斑馬"],[524,"石丸子",0.4,18.0,0.6,0.7,"","石丸子"],[525,"地幔岩",0.9,102.0,1.35,1.8,"","地幔岩"],[526,"龐岩怪",1.7,260.0,2.55,3.4,"","龐岩怪"],[527,"滾滾蝙蝠",0.4,2.1,0.6,0.7,"","滾滾蝙蝠"],[528,"心蝙蝠",0.9,10.5,1.35,1.575,"","心蝙蝠"],[529,"螺釘地鼠",0.3,8.5,0.45,0.525,"","螺釘地鼠"],[530,"龍頭地鼠",0.7,40.4,1.05,1.225,"","龍頭地鼠"],[531,"差不多娃娃",1.1,31.0,1.65,1.705,"","差不多娃娃"],[532,"搬運小匠",0.6,12.5,0.9,1.05,"","搬運小匠"],[533,"鐵骨土人",1.2,40.0,1.8,1.86,"","鐵骨土人"],[534,"修建老匠",1.4,87.0,2.1,2.17,"","修建老匠"],[535,"圓蝌蚪",0.5,4.5,0.75,0.775,"","圓蝌蚪"],[536,"藍蟾蜍",0.8,17.0,1.2,1.24,"","藍蟾蜍"],[537,"蟾蜍王",1.5,62.0,2.25,2.325,"","蟾蜍王"],[538,"投摔鬼",1.3,55.5,1.95,2.015,"","投摔鬼"],[539,"打擊鬼",1.4,51.0,2.1,2.17,"","打擊鬼"],[540,"蟲寶包",0.3,2.5,0.45,0.525,"","蟲寶包"],[541,"寶包繭",0.5,7.3,0.75,0.875,"","寶包繭"],[542,"保母蟲",1.2,20.5,1.8,1.86,"","保母蟲"],[543,"百足蜈蚣",0.4,5.3,0.6,0.7,"","百足蜈蚣"],[544,"車輪毬",1.2,58.5,1.8,1.86,"","車輪毬"],[545,"蜈蚣王",2.5,200.5,3.75,3.875,"","蜈蚣王"],[546,"木棉球",0.3,0.6,0.45,0.525,"","木棉球"],[547,"風妖精",0.7,6.6,1.05,1.225,"","風妖精"],[548,"百合根娃娃",0.5,6.6,0.75,1.0,"","百合根娃娃"],[549,"裙兒小姐",1.1,16.3,1.65,1.705,"","裙兒小姐"],[549,"洗翠裙兒小姐",1.2,19.2,1.65,1.705,"-h","裙兒小姐"],[550,"野蠻鱸魚",1.0,18.0,1.5,2.0,"","野蠻鱸魚"],[551,"黑眼鱷",0.7,15.2,1.05,1.225,"","黑眼鱷"],[552,"混混鱷",1.0,33.4,1.5,1.75,"","混混鱷"],[553,"流氓鱷",1.5,96.3,2.25,2.625,"","流氓鱷"],[554,"火紅不倒翁",0.6,37.5,0.9,0.93,"","火紅不倒翁"],[554,"伽勒爾火紅不倒翁",0.7,40.0,1.05,1.085,"-g","火紅不倒翁"],[555,"達摩狒狒",1.3,92.9,1.95,2.015,"","達摩狒狒"],[556,"沙鈴仙人掌",1.0,28.0,1.5,2.0,"","沙鈴仙人掌"],[557,"石居蟹",0.3,14.5,0.45,0.525,"","石居蟹"],[558,"岩殿居蟹",1.4,200.0,2.1,2.45,"","岩殿居蟹"],[559,"滑滑小子",0.6,11.8,0.9,1.05,"","滑滑小子"],[560,"頭巾混混",1.1,30.0,1.65,1.925,"","頭巾混混"],[561,"象徵鳥",1.4,14.0,2.1,2.45,"","象徵鳥"],[562,"哭哭面具",0.5,1.5,0.75,0.875,"","哭哭面具"],[562,"伽勒爾哭哭面具",0.5,1.5,0.75,0.875,"-g","哭哭面具"],[563,"死神棺",1.7,76.5,2.55,2.635,"","死神棺"],[564,"原蓋海龜",0.7,16.5,1.05,1.4,"","原蓋海龜"],[565,"肋骨海龜",1.2,81.0,1.8,2.4,"","肋骨海龜"],[566,"始祖小鳥",0.5,9.5,0.75,1.0,"","始祖小鳥"],[567,"始祖大鳥",1.4,32.0,2.1,2.8,"","始祖大鳥"],[568,"破破袋",0.6,31.0,0.9,0.93,"","破破袋"],[569,"灰塵山",1.9,107.3,2.85,2.945,"","灰塵山"],[570,"索羅亞",0.7,12.5,1.05,1.225,"","索羅亞"],[570,"洗翠索羅亞",0.7,12.5,1.05,1.225,"-h","索羅亞"],[571,"索羅亞克",1.6,81.1,2.4,2.48,"","索羅亞克"],[571,"洗翠索羅亞克",1.6,81.1,2.4,2.48,"-h","索羅亞克"],[572,"泡沫栗鼠",0.4,5.8,0.6,0.7,"","泡沫栗鼠"],[573,"奇諾栗鼠",0.5,7.5,0.75,0.875,"","奇諾栗鼠"],[574,"哥德寶寶",0.4,5.8,0.6,0.7,"","哥德寶寶"],[575,"哥德小童",0.7,18.0,1.05,1.225,"","哥德小童"],[576,"哥德小姐",1.5,44.0,2.25,2.325,"","哥德小姐"],[577,"單卵細胞球",0.3,1.0,0.45,0.525,"","單卵細胞球"],[578,"雙卵細胞球",0.6,8.0,0.9,1.05,"","雙卵細胞球"],[579,"人造細胞卵",1.0,20.1,1.5,1.75,"","人造細胞卵"],[580,"鴨寶寶",0.5,5.5,0.75,0.875,"","鴨寶寶"],[581,"舞天鵝",1.3,24.2,1.95,2.275,"","舞天鵝"],[582,"迷你冰",0.4,5.7,0.6,0.7,"","迷你冰"],[583,"多多冰",1.1,41.0,1.65,1.705,"","多多冰"],[584,"雙倍多多冰",1.3,57.5,1.95,2.015,"","雙倍多多冰"],[585,"四季鹿",0.6,19.5,0.9,1.05,"","四季鹿"],[586,"萌芽鹿",1.9,92.5,2.85,2.945,"","萌芽鹿"],[587,"電飛鼠",0.4,5.0,0.6,0.7,"","電飛鼠"],[588,"蓋蓋蟲",0.5,5.9,0.75,0.875,"","蓋蓋蟲"],[589,"騎士蝸牛",1.0,33.0,1.5,1.55,"","騎士蝸牛"],[590,"哎呀球菇",0.2,1.0,0.3,0.4,"","哎呀球菇"],[591,"敗露球菇",0.6,10.5,0.9,0.93,"","敗露球菇"],[592,"輕飄飄",1.2,33.0,1.8,1.86,"","輕飄飄"],[593,"胖嘟嘟",2.2,135.0,3.3,3.41,"","胖嘟嘟"],[594,"保母曼波",1.2,31.6,1.8,2.4,"","保母曼波"],[595,"電電蟲",0.1,0.6,0.15,0.155,"","電電蟲"],[596,"電蜘蛛",0.8,14.3,1.2,1.24,"","電蜘蛛"],[597,"種子鐵球",0.6,18.8,0.9,1.2,"","種子鐵球"],[598,"堅果啞鈴",1.0,110.0,1.5,2.0,"","堅果啞鈴"],[599,"齒輪兒",0.3,21.0,0.45,0.6,"","齒輪兒"],[600,"齒輪組",0.6,51.0,0.9,1.2,"","齒輪組"],[601,"齒輪怪",0.6,81.0,0.9,1.2,"","齒輪怪"],[602,"麻麻小魚",0.2,0.3,0.3,0.4,"","麻麻小魚"],[603,"麻麻鰻",1.2,22.0,1.8,2.4,"","麻麻鰻"],[604,"麻麻鰻魚王",2.1,80.5,3.15,4.2,"","麻麻鰻魚王"],[605,"小灰怪",0.5,9.0,0.75,0.875,"","小灰怪"],[606,"大宇怪",1.0,34.5,1.5,1.75,"","大宇怪"],[607,"燭光靈",0.3,3.1,0.45,0.525,"","燭光靈"],[608,"燈火幽靈",0.6,13.0,0.9,1.2,"","燈火幽靈"],[609,"水晶燈火靈",1.0,34.3,1.5,2.0,"","水晶燈火靈"],[610,"牙牙",0.6,18.0,0.9,1.05,"","牙牙"],[611,"斧牙龍",1.0,36.0,1.5,2.0,"","斧牙龍"],[612,"雙斧戰龍",1.8,105.5,2.7,3.6,"","雙斧戰龍"],[613,"噴嚏熊",0.5,8.5,0.75,0.775,"","噴嚏熊"],[614,"凍原熊",2.6,260.0,3.9,4.03,"","凍原熊"],[615,"幾何雪花",1.1,148.0,1.65,2.2,"","幾何雪花"],[616,"小嘴蝸",0.4,7.7,0.6,0.7,"","小嘴蝸"],[617,"敏捷蟲",0.8,25.3,1.2,1.4,"","敏捷蟲"],[618,"泥巴魚",0.7,11.0,1.05,1.225,"","泥巴魚"],[618,"伽勒爾泥巴魚",0.7,20.5,1.05,1.225,"-g","泥巴魚"],[619,"功夫鼬",0.9,20.0,1.35,1.575,"","功夫鼬"],[620,"師父鼬",1.4,35.5,2.1,2.17,"","師父鼬"],[621,"赤面龍",1.6,139.0,2.4,3.2,"","赤面龍"],[622,"泥偶小人",1.0,92.0,1.5,2.0,"","泥偶小人"],[623,"泥偶巨人",2.8,330.0,4.2,5.6,"","泥偶巨人"],[624,"駒刀小兵",0.5,10.2,0.75,0.875,"","駒刀小兵"],[625,"劈斬司令",1.6,70.0,2.4,2.48,"","劈斬司令"],[626,"爆炸頭水牛",1.6,94.6,2.4,2.48,"","爆炸頭水牛"],[627,"毛頭小鷹",0.5,10.5,0.75,0.875,"","毛頭小鷹"],[628,"勇士雄鷹",1.5,41.0,2.25,2.625,"","勇士雄鷹"],[628,"洗翠勇士雄鷹",1.7,43.4,2.55,2.975,"-h","勇士雄鷹"],[629,"禿鷹丫頭",0.5,9.0,0.75,0.875,"","禿鷹丫頭"],[630,"禿鷹娜",1.2,39.5,1.8,2.4,"","禿鷹娜"],[631,"熔蟻獸",1.4,58.0,2.1,2.45,"","熔蟻獸"],[632,"鐵蟻",0.3,33.0,0.45,0.525,"","鐵蟻"],[633,"單首龍",0.8,17.3,1.2,1.4,"","單首龍"],[634,"雙首暴龍",1.4,50.0,2.1,2.45,"","雙首暴龍"],[635,"三首惡龍",1.8,160.0,2.7,3.15,"","三首惡龍"],[636,"燃燒蟲",1.1,28.8,1.65,1.925,"","燃燒蟲"],[637,"火神蛾",1.6,46.0,2.4,2.8,"","火神蛾"],[638,"勾帕路翁",2.1,250.0,3.15,3.255,"","勾帕路翁"],[639,"代拉基翁",1.9,260.0,2.85,2.945,"","代拉基翁"],[640,"畢力吉翁",2.0,200.0,3.0,3.1,"","畢力吉翁"],[641,"龍捲雲",1.5,63.0,2.25,2.325,"","龍捲雲"],[642,"雷電雲",1.5,61.0,2.25,2.325,"","雷電雲"],[643,"萊希拉姆",3.2,330.0,4.8,4.96,"","萊希拉姆"],[644,"捷克羅姆",2.9,345.0,4.35,4.495,"","捷克羅姆"],[645,"土地雲",1.5,68.0,2.25,2.325,"","土地雲"],[646,"酋雷姆",3.0,325.0,4.5,4.65,"","酋雷姆"],[647,"凱路迪歐",1.4,48.5,2.1,2.17,"","凱路迪歐"],[648,"美洛耶塔",0.6,6.5,0.9,0.93,"","美洛耶塔"],[649,"蓋諾賽克特",1.5,82.5,2.25,2.325,"","蓋諾賽克特"],[650,"哈力栗",0.4,9.0,0.6,0.7,"","哈力栗"],[651,"胖胖哈力",0.7,29.0,1.05,1.225,"","胖胖哈力"],[652,"布里卡隆",1.6,90.0,2.4,2.8,"","布里卡隆"],[653,"火狐狸",0.4,9.4,0.6,0.7,"","火狐狸"],[654,"長尾火狐",1.0,14.5,1.5,1.75,"","長尾火狐"],[655,"妖火紅狐",1.5,39.0,2.25,2.625,"","妖火紅狐"],[656,"呱呱泡蛙",0.3,7.0,0.45,0.525,"","呱呱泡蛙"],[657,"呱頭蛙",0.6,10.9,0.9,1.05,"","呱頭蛙"],[658,"甲賀忍蛙",1.5,40.0,2.25,2.625,"","甲賀忍蛙"],[659,"掘掘兔",0.4,5.0,0.6,0.7,"","掘掘兔"],[660,"掘地兔",1.0,42.4,1.5,1.75,"","掘地兔"],[661,"小箭雀",0.3,1.7,0.45,0.525,"","小箭雀"],[662,"火箭雀",0.7,16.0,1.05,1.225,"","火箭雀"],[663,"烈箭鷹",1.2,24.5,1.8,2.4,"","烈箭鷹"],[664,"粉蝶蟲",0.3,2.5,0.45,0.525,"","粉蝶蟲"],[665,"粉蝶蛹",0.3,8.4,0.45,0.525,"","粉蝶蛹"],[666,"彩粉蝶",1.2,17.0,1.8,2.1,"","彩粉蝶"],[667,"小獅獅",0.6,13.5,0.9,1.05,"","小獅獅"],[668,"火炎獅",1.5,81.5,2.25,2.325,"","火炎獅"],[669,"花蓓蓓",0.1,0.1,0.15,0.175,"","花蓓蓓"],[670,"花葉蒂",0.2,0.9,0.3,0.35,"","花葉蒂"],[671,"花潔夫人",1.1,10.0,1.65,1.925,"","花潔夫人"],[672,"坐騎小羊",0.9,31.0,1.35,1.575,"","坐騎小羊"],[673,"坐騎山羊",1.7,91.0,2.55,2.635,"","坐騎山羊"],[674,"頑皮熊貓",0.6,8.0,0.9,1.05,"","頑皮熊貓"],[675,"流氓熊貓",2.1,136.0,3.15,3.255,"","流氓熊貓"],[676,"多麗米亞",1.2,28.0,1.8,1.86,"","多麗米亞"],[677,"妙喵",0.3,3.5,0.45,0.525,"","妙喵"],[678,"超能妙喵",0.6,8.5,0.9,1.05,"","超能妙喵"],[679,"獨劍鞘",0.8,2.0,1.2,1.4,"","獨劍鞘"],[680,"雙劍鞘",0.8,4.5,1.2,1.4,"","雙劍鞘"],[681,"堅盾劍怪",1.7,53.0,2.55,2.975,"","堅盾劍怪"],[682,"粉香香",0.2,0.5,0.3,0.35,"","粉香香"],[683,"芳香精",0.8,15.5,1.2,1.4,"","芳香精"],[684,"綿綿泡芙",0.4,3.5,0.6,0.7,"","綿綿泡芙"],[685,"胖甜妮",0.8,5.0,1.2,1.4,"","胖甜妮"],[686,"好啦魷",0.4,3.5,0.6,0.8,"","好啦魷"],[687,"烏賊王",1.5,47.0,2.25,3.0,"","烏賊王"],[688,"龜腳腳",0.5,31.0,0.75,0.875,"","龜腳腳"],[689,"龜足巨鎧",1.3,96.0,1.95,2.015,"","龜足巨鎧"],[690,"垃垃藻",0.5,7.3,0.75,0.875,"","垃垃藻"],[691,"毒藻龍",1.8,81.5,2.7,3.15,"","毒藻龍"],[692,"鐵臂槍蝦",0.5,8.3,0.75,0.875,"","鐵臂槍蝦"],[693,"鋼炮臂蝦",1.3,35.3,1.95,2.275,"","鋼炮臂蝦"],[694,"傘電蜥",0.5,6.0,0.75,0.875,"","傘電蜥"],[695,"光電傘蜥",1.0,21.0,1.5,1.75,"","光電傘蜥"],[696,"寶寶暴龍",0.8,26.0,1.2,1.6,"","寶寶暴龍"],[697,"怪顎龍",2.5,270.0,3.75,5.0,"","怪顎龍"],[698,"冰雪龍",1.3,25.2,1.95,2.6,"","冰雪龍"],[699,"冰雪巨龍",2.7,225.0,4.05,5.4,"","冰雪巨龍"],[700,"仙子伊布",1.0,23.5,1.5,1.55,"","仙子伊布"],[701,"摔角鷹人",0.8,21.5,1.2,1.4,"","摔角鷹人"],[702,"咚咚鼠",0.2,2.2,0.3,0.35,"","咚咚鼠"],[703,"小碎鑽",0.3,5.7,0.45,0.6,"","小碎鑽"],[704,"黏黏寶",0.3,2.8,0.45,0.525,"","黏黏寶"],[705,"黏美兒",0.8,17.5,1.2,1.4,"","黏美兒"],[706,"黏美龍",2.0,150.5,3.0,3.1,"","黏美龍"],[707,"鑰圈兒",0.2,3.0,0.3,0.35,"","鑰圈兒"],[708,"小木靈",0.4,7.0,0.6,0.7,"","小木靈"],[709,"朽木妖",1.5,71.0,2.25,3.0,"","朽木妖"],[710,"南瓜精",0.3,3.5,0.4,0.4,"","南瓜精"],[711,"南瓜怪人",0.7,9.5,0.9,0.9,"","南瓜怪人"],[712,"冰寶",1.0,99.5,1.5,1.55,"","冰寶"],[713,"冰岩怪",2.0,505.0,3.0,3.1,"","冰岩怪"],[713,"洗翠冰岩怪",1.4,262.4,3.0,3.1,"-h","冰岩怪"],[714,"嗡蝠",0.5,8.0,0.75,0.875,"","嗡蝠"],[715,"音波龍",1.5,85.0,2.25,2.325,"","音波龍"],[716,"哲爾尼亞斯",3.0,215.0,4.5,4.65,"","哲爾尼亞斯"],[717,"伊裴爾塔爾",5.8,203.0,8.7,8.99,"","伊裴爾塔爾"],[718,"基格爾德",5.0,305.0,7.5,7.75,"","基格爾德"],[719,"蒂安希",0.7,8.8,1.05,1.085,"","蒂安希"],[720,"胡帕",0.5,9.0,0.75,0.775,"","胡帕"],[721,"波爾凱尼恩",1.7,195.0,2.55,2.635,"","波爾凱尼恩"],[722,"木木梟",0.3,1.5,0.45,0.465,"","木木梟"],[723,"投羽梟",0.7,16.0,1.05,1.085,"","投羽梟"],[724,"狙射樹梟",1.6,36.6,2.4,2.48,"","狙射樹梟"],[724,"洗翠狙射樹梟",1.6,37.0,2.4,2.48,"-h","狙射樹梟"],[725,"火斑喵",0.4,4.3,0.6,0.62,"","火斑喵"],[726,"炎熱喵",0.7,25.0,1.05,1.085,"","炎熱喵"],[727,"熾焰咆哮虎",1.8,83.0,2.7,2.79,"","熾焰咆哮虎"],[728,"球球海獅",0.4,7.5,0.6,0.62,"","球球海獅"],[729,"花漾海獅",0.6,17.5,0.9,0.93,"","花漾海獅"],[730,"西獅海壬",1.8,44.0,2.7,2.79,"","西獅海壬"],[731,"小篤兒",0.3,1.2,0.45,0.525,"","小篤兒"],[732,"喇叭啄鳥",0.6,14.8,0.9,1.05,"","喇叭啄鳥"],[733,"銃嘴大鳥",1.1,26.0,1.65,1.925,"","銃嘴大鳥"],[734,"貓鼬少",0.4,6.0,0.6,0.7,"","貓鼬少"],[735,"貓鼬探長",0.7,14.2,1.05,1.225,"","貓鼬探長"],[736,"強顎雞母蟲",0.4,4.4,0.6,0.7,"","強顎雞母蟲"],[737,"蟲電寶",0.5,10.5,0.75,0.875,"","蟲電寶"],[738,"鍬農炮蟲",1.5,45.0,2.25,2.625,"","鍬農炮蟲"],[739,"好勝蟹",0.6,7.0,0.9,1.05,"","好勝蟹"],[740,"好勝毛蟹",1.7,180.0,2.55,2.635,"","好勝毛蟹"],[741,"花舞鳥",0.6,3.4,0.9,1.05,"","花舞鳥"],[742,"萌虻",0.1,0.2,0.15,0.175,"","萌虻"],[743,"蝶結萌虻",0.2,0.5,0.3,0.35,"","蝶結萌虻"],[744,"岩狗狗",0.5,9.2,0.75,0.875,"","岩狗狗"],[745,"鬃岩狼人",0.8,25.0,1.2,1.4,"","鬃岩狼人"],[746,"弱丁魚",0.2,0.3,0.3,0.4,"","弱丁魚"],[747,"好壞星",0.4,8.0,0.6,0.7,"","好壞星"],[748,"超壞星",0.7,14.5,1.05,1.225,"","超壞星"],[749,"泥驢仔",1.0,110.0,1.5,1.55,"","泥驢仔"],[750,"重泥挽馬",2.5,920.0,3.75,3.875,"","重泥挽馬"],[751,"滴蛛",0.3,4.0,0.45,0.525,"","滴蛛"],[752,"滴蛛霸",1.8,82.0,2.7,3.15,"","滴蛛霸"],[753,"偽螳草",0.3,1.5,0.45,0.6,"","偽螳草"],[754,"蘭螳花",0.9,18.5,1.35,1.8,"","蘭螳花"],[755,"睡睡菇",0.2,1.5,0.3,0.4,"","睡睡菇"],[756,"燈罩夜菇",1.0,11.5,1.5,2.0,"","燈罩夜菇"],[757,"夜盜火蜥",0.6,4.8,0.9,1.05,"","夜盜火蜥"],[758,"焰后蜥",1.2,22.2,1.8,1.86,"","焰后蜥"],[759,"童偶熊",0.5,6.8,0.75,0.875,"","童偶熊"],[760,"穿著熊",2.1,135.0,3.15,3.255,"","穿著熊"],[761,"甜竹竹",0.3,3.2,0.45,0.6,"","甜竹竹"],[762,"甜舞妮",0.7,8.2,1.05,1.4,"","甜舞妮"],[763,"甜冷美后",1.2,21.4,1.8,1.86,"","甜冷美后"],[764,"花療環環",0.1,0.3,0.15,0.2,"","花療環環"],[765,"智揮猩",1.5,76.0,2.25,2.325,"","智揮猩"],[766,"投擲猴",2.0,82.8,3.0,3.1,"","投擲猴"],[767,"膽小蟲",0.5,12.0,0.75,0.875,"","膽小蟲"],[768,"具甲武者",2.0,108.0,3.0,3.1,"","具甲武者"],[769,"沙丘娃",0.5,70.0,0.75,1.0,"","沙丘娃"],[770,"噬沙堡爺",1.3,250.0,1.95,2.6,"","噬沙堡爺"],[771,"拳海參",0.3,1.2,0.45,0.525,"","拳海參"],[772,"屬性：空",1.9,120.5,2.85,2.945,"","屬性：空"],[773,"銀伴戰獸",2.3,100.5,3.45,3.565,"","銀伴戰獸"],[774,"小隕星",0.3,40.0,0.45,0.525,"","小隕星"],[775,"樹枕尾熊",0.4,19.9,0.6,0.7,"","樹枕尾熊"],[776,"爆焰龜獸",2.0,212.0,3.0,3.1,"","爆焰龜獸"],[777,"托戈德瑪爾",0.3,3.3,0.45,0.525,"","托戈德瑪爾"],[778,"謎擬Ｑ",0.2,0.7,0.3,0.35,"","謎擬Ｑ"],[779,"磨牙彩皮魚",0.9,19.0,1.35,1.8,"","磨牙彩皮魚"],[780,"老翁龍",3.0,185.0,4.5,4.65,"","老翁龍"],[781,"破破舵輪",3.9,210.0,5.85,7.8,"","破破舵輪"],[782,"心鱗寶",0.6,29.7,0.9,1.05,"","心鱗寶"],[783,"鱗甲龍",1.2,47.0,1.8,2.1,"","鱗甲龍"],[784,"杖尾鱗甲龍",1.6,78.2,2.4,2.8,"","杖尾鱗甲龍"],[785,"卡璞・鳴鳴",1.8,20.5,2.7,2.79,"","卡璞・鳴鳴"],[786,"卡璞・蝶蝶",1.2,18.6,1.8,1.86,"","卡璞・蝶蝶"],[787,"卡璞・哞哞",1.9,45.5,2.85,2.945,"","卡璞・哞哞"],[788,"卡璞・鰭鰭",1.3,21.2,1.95,2.015,"","卡璞・鰭鰭"],[789,"科斯莫古",0.2,0.1,0.3,0.31,"","科斯莫古"],[790,"科斯莫姆",0.1,999.9,0.15,0.155,"","科斯莫姆"],[791,"索爾迦雷歐",3.4,230.0,5.1,5.27,"","索爾迦雷歐"],[792,"露奈雅拉",4.0,120.0,6.0,6.2,"","露奈雅拉"],[793,"虛吾伊德",1.2,55.5,1.8,1.86,"","虛吾伊德"],[794,"爆肌蚊",2.4,333.6,3.6,3.72,"","爆肌蚊"],[795,"費洛美螂",1.8,25.0,2.7,2.79,"","費洛美螂"],[796,"電束木",3.8,100.0,5.7,5.89,"","電束木"],[797,"鐵火輝夜",9.2,999.9,13.8,14.26,"","鐵火輝夜"],[798,"紙御劍",0.3,0.1,0.45,0.465,"","紙御劍"],[799,"惡食大王",5.5,888.0,8.25,8.525,"","惡食大王"],[800,"奈克洛茲瑪",2.4,230.0,3.6,3.72,"","奈克洛茲瑪"],[801,"瑪機雅娜",1.0,80.5,1.5,1.55,"","瑪機雅娜"],[802,"瑪夏多",0.7,22.2,1.05,1.085,"","瑪夏多"],[803,"毒貝比",0.6,1.8,0.9,0.93,"","毒貝比"],[804,"四顎針龍",3.6,150.0,5.4,5.58,"","四顎針龍"],[805,"壘磊石",5.5,820.0,8.25,8.525,"","壘磊石"],[806,"砰頭小丑",1.8,13.0,2.7,2.79,"","砰頭小丑"],[807,"捷拉奧拉",1.5,44.5,2.25,2.325,"","捷拉奧拉"],[808,"美錄坦",0.2,8.0,0.3,0.35,"","美錄坦"],[809,"美錄梅塔",2.5,800.0,3.75,3.875,"","美錄梅塔"],[810,"敲音猴",0.3,5.0,0.45,0.465,"","敲音猴"],[811,"啪咚猴",0.7,14.0,1.05,1.085,"","啪咚猴"],[812,"轟擂金剛猩",2.1,90.0,3.15,3.255,"","轟擂金剛猩"],[813,"炎兔兒",0.3,4.5,0.45,0.525,"","炎兔兒"],[814,"騰蹴小將",0.6,9.0,0.9,1.05,"","騰蹴小將"],[815,"閃焰王牌",1.4,33.0,2.1,2.45,"","閃焰王牌"],[816,"淚眼蜥",0.3,4.0,0.45,0.465,"","淚眼蜥"],[817,"變澀蜥",0.7,11.5,1.05,1.085,"","變澀蜥"],[818,"千面避役",1.9,45.2,2.85,2.945,"","千面避役"],[819,"貪心栗鼠",0.3,2.5,0.45,0.525,"","貪心栗鼠"],[820,"藏飽栗鼠",0.6,6.0,0.9,1.05,"","藏飽栗鼠"],[821,"稚山雀",0.2,1.8,0.3,0.35,"","稚山雀"],[822,"藍鴉",0.8,16.0,1.2,1.4,"","藍鴉"],[823,"鋼鎧鴉",2.2,75.0,3.3,3.41,"","鋼鎧鴉"],[824,"索偵蟲",0.4,8.0,0.6,0.7,"","索偵蟲"],[825,"天罩蟲",0.4,19.5,0.6,0.7,"","天罩蟲"],[826,"以歐路普",0.4,40.8,0.6,0.8,"","以歐路普"],[827,"偷兒狐",0.6,8.9,0.9,1.05,"","偷兒狐"],[828,"狐大盜",1.2,19.9,1.8,2.1,"","狐大盜"],[829,"幼棉棉",0.4,2.2,0.6,0.8,"","幼棉棉"],[830,"白蓬蓬",0.5,2.5,0.75,1.0,"","白蓬蓬"],[831,"毛辮羊",0.6,6.0,0.9,1.05,"","毛辮羊"],[832,"毛毛角羊",1.3,43.0,1.95,2.015,"","毛毛角羊"],[833,"咬咬龜",0.3,8.5,0.45,0.525,"","咬咬龜"],[834,"暴噬龜",1.0,115.5,1.5,1.75,"","暴噬龜"],[835,"來電汪",0.3,13.5,0.45,0.525,"","來電汪"],[836,"逐電犬",1.0,34.0,1.5,1.75,"","逐電犬"],[837,"小炭仔",0.3,12.0,0.45,0.525,"","小炭仔"],[838,"大炭車",1.1,78.0,1.65,1.925,"","大炭車"],[839,"巨炭山",2.8,310.5,4.2,4.34,"","巨炭山"],[840,"啃果蟲",0.2,0.5,0.3,0.35,"","啃果蟲"],[841,"蘋裹龍",0.3,1.0,0.45,0.525,"","蘋裹龍"],[842,"豐蜜龍",0.4,13.0,0.6,0.7,"","豐蜜龍"],[843,"沙包蛇",2.2,7.6,3.3,3.41,"","沙包蛇"],[844,"沙螺蟒",3.8,65.5,5.7,5.89,"","沙螺蟒"],[845,"古月鳥",0.8,18.0,1.2,1.4,"","古月鳥"],[846,"刺梭魚",0.5,1.0,0.75,1.0,"","刺梭魚"],[847,"戽斗尖梭",1.3,30.0,1.95,2.6,"","戽斗尖梭"],[848,"毒電嬰",0.4,11.0,0.6,0.7,"","毒電嬰"],[849,"顫弦蠑螈",1.6,40.0,2.4,2.48,"","顫弦蠑螈"],[850,"燒火蚣",0.7,1.0,1.05,1.225,"","燒火蚣"],[851,"焚焰蚣",3.0,120.0,4.5,4.65,"","焚焰蚣"],[852,"拳拳蛸",0.6,4.0,0.9,1.05,"","拳拳蛸"],[853,"八爪武師",1.6,39.0,2.4,2.48,"","八爪武師"],[854,"來悲茶",0.1,0.2,0.15,0.175,"","來悲茶"],[855,"怖思壺",0.2,0.4,0.3,0.35,"","怖思壺"],[856,"迷布莉姆",0.4,3.4,0.6,0.7,"","迷布莉姆"],[857,"提布莉姆",0.6,4.8,0.9,1.05,"","提布莉姆"],[858,"布莉姆溫",2.1,5.1,3.15,3.255,"","布莉姆溫"],[859,"搗蛋小妖",0.4,5.5,0.6,0.7,"","搗蛋小妖"],[860,"詐唬魔",0.8,12.5,1.2,1.4,"","詐唬魔"],[861,"長毛巨魔",1.5,61.0,2.25,2.325,"","長毛巨魔"],[862,"堵攔熊",1.6,46.0,2.4,2.48,"","堵攔熊"],[863,"喵頭目",0.8,28.0,1.2,1.4,"","喵頭目"],[864,"魔靈珊瑚",1.0,0.4,1.5,1.75,"","魔靈珊瑚"],[865,"蔥遊兵",0.8,117.0,1.2,1.4,"","蔥遊兵"],[866,"踏冰人偶",1.5,58.2,2.25,2.325,"","踏冰人偶"],[867,"死神板",1.6,66.6,2.4,2.48,"","死神板"],[868,"小仙奶",0.2,0.3,0.3,0.4,"","小仙奶"],[869,"霜奶仙",0.3,0.5,0.45,0.6,"","霜奶仙"],[870,"列陣兵",3.0,62.0,4.5,4.65,"","列陣兵"],[871,"啪嚓海膽",0.3,1.0,0.45,0.525,"","啪嚓海膽"],[872,"雪吞蟲",0.3,3.8,0.45,0.525,"","雪吞蟲"],[873,"雪絨蛾",1.3,42.0,1.95,2.275,"","雪絨蛾"],[874,"巨石丁",2.5,520.0,3.75,5.0,"","巨石丁"],[875,"冰砌鵝",1.4,89.0,2.1,2.17,"","冰砌鵝"],[876,"愛管侍",0.9,28.0,1.35,1.575,"","愛管侍"],[877,"莫魯貝可",0.3,3.0,0.45,0.525,"","莫魯貝可"],[878,"銅象",1.2,100.0,1.8,2.1,"","銅象"],[879,"大王銅象",1.2,100.0,1.8,2.1,"","大王銅象"],[880,"雷鳥龍",1.8,190.0,2.7,2.79,"","雷鳥龍"],[881,"雷鳥海獸",2.3,150.0,3.45,3.565,"","雷鳥海獸"],[882,"鰓魚龍",2.3,215.0,3.45,3.565,"","鰓魚龍"],[883,"鰓魚海獸",2.0,175.0,3.0,3.1,"","鰓魚海獸"],[884,"鋁鋼龍",1.8,40.0,2.7,3.15,"","鋁鋼龍"],[885,"多龍梅西亞",0.5,2.0,0.75,0.875,"","多龍梅西亞"],[886,"多龍奇",1.4,11.0,2.1,2.45,"","多龍奇"],[887,"多龍巴魯托",3.0,50.0,4.5,5.25,"","多龍巴魯托"],[888,"蒼響",2.8,110.0,4.2,4.34,"","蒼響"],[889,"藏瑪然特",2.9,210.0,4.35,4.495,"","藏瑪然特"],[890,"無極汰那",20.0,950.0,30.0,31.0,"","無極汰那"],[891,"熊徒弟",0.6,12.0,0.9,0.93,"","熊徒弟"],[892,"武道熊師",1.9,105.0,2.85,2.945,"","武道熊師"],[893,"薩戮德",1.8,70.0,2.7,2.79,"","薩戮德"],[894,"雷吉艾勒奇",1.2,145.0,1.8,1.86,"","雷吉艾勒奇"],[895,"雷吉鐸拉戈",2.1,200.0,3.15,3.255,"","雷吉鐸拉戈"],[896,"雪暴馬",2.2,800.0,3.3,3.41,"","雪暴馬"],[897,"靈幽馬",2.0,44.5,3.0,3.1,"","靈幽馬"],[898,"蕾冠王",1.1,7.7,1.65,1.705,"","蕾冠王"],[899,"詭角鹿",1.8,95.1,2.7,2.79,"","詭角鹿"],[900,"劈斧螳螂",1.8,89.0,2.7,2.79,"","劈斧螳螂"],[901,"月月熊",2.4,290.0,3.6,3.72,"","月月熊"],[903,"大狃拉",1.3,43.0,1.95,2.015,"","大狃拉"],[904,"萬針魚",2.5,60.5,3.75,4.375,"","萬針魚"],[905,"眷戀雲",1.6,48.0,2.4,2.48,"","眷戀雲"],[906,"新葉喵",0.4,4.1,0.6,0.62,"","新葉喵"],[907,"蒂蕾喵",0.9,12.2,1.35,1.395,"","蒂蕾喵"],[908,"魔幻假面喵",1.5,31.2,2.25,2.325,"","魔幻假面喵"],[909,"呆火鱷",0.4,9.8,0.6,0.62,"","呆火鱷"],[910,"炙燙鱷",1.0,30.7,1.5,1.55,"","炙燙鱷"],[911,"骨紋巨聲鱷",1.6,326.5,2.4,2.48,"","骨紋巨聲鱷"],[912,"潤水鴨",0.5,6.1,0.75,0.775,"","潤水鴨"],[913,"湧躍鴨",1.2,21.5,1.8,1.86,"","湧躍鴨"],[914,"狂歡浪舞鴨",1.8,61.9,2.7,2.79,"","狂歡浪舞鴨"],[915,"愛吃豚",0.5,10.2,0.75,0.775,"","愛吃豚"],[916,"飄香豚",1.0,120.0,1.5,1.55,"","飄香豚"],[917,"團珠蛛",0.3,4.0,0.45,0.525,"","團珠蛛"],[918,"操陷蛛",1.0,16.5,1.5,1.75,"","操陷蛛"],[919,"豆蟋蟀",0.2,1.0,0.3,0.35,"","豆蟋蟀"],[920,"烈腿蝗",1.0,17.5,1.5,1.75,"","烈腿蝗"],[921,"布撥",0.3,2.5,0.45,0.465,"","布撥"],[922,"布土撥",0.4,6.5,0.6,0.62,"","布土撥"],[923,"巴布土撥",0.9,41.0,1.35,1.395,"","巴布土撥"],[924,"一對鼠",0.3,1.8,0.45,0.465,"","一對鼠"],[925,"一家鼠",0.3,2.3,0.45,0.465,"","一家鼠"],[926,"狗仔包",0.3,10.9,0.45,0.465,"","狗仔包"],[927,"麻花犬",0.5,14.9,0.75,0.775,"","麻花犬"],[928,"迷你芙",0.3,6.5,0.45,0.525,"","迷你芙"],[929,"奧利紐",0.6,11.9,0.9,1.05,"","奧利紐"],[930,"奧利瓦",1.4,48.2,2.1,2.45,"","奧利瓦"],[931,"怒鸚哥",0.6,2.4,0.9,0.93,"","怒鸚哥"],[932,"鹽石寶",0.4,16.0,0.6,0.8,"","鹽石寶"],[933,"鹽石壘",0.6,105.0,0.9,1.2,"","鹽石壘"],[934,"鹽石巨靈",2.3,240.0,3.45,4.6,"","鹽石巨靈"],[935,"炭小侍",0.6,10.5,0.9,0.93,"","炭小侍"],[936,"紅蓮鎧騎",1.5,85.0,2.25,2.325,"","紅蓮鎧騎"],[937,"蒼炎刃鬼",1.6,62.0,2.4,2.48,"","蒼炎刃鬼"],[938,"光蚪仔",0.3,0.4,0.45,0.465,"","光蚪仔"],[939,"電肚蛙",1.2,113.0,1.8,1.86,"","電肚蛙"],[940,"電海燕",0.4,3.6,0.6,0.7,"","電海燕"],[941,"大電海燕",1.4,38.6,2.1,2.45,"","大電海燕"],[942,"偶叫獒",0.5,16.0,0.75,0.775,"","偶叫獒"],[943,"獒教父",1.1,61.0,1.65,1.705,"","獒教父"],[944,"滋汁鼴",0.2,0.7,0.3,0.31,"","滋汁鼴"],[945,"塗標客",0.7,27.2,1.05,1.085,"","塗標客"],[946,"納噬草",0.6,0.6,0.9,1.05,"","納噬草"],[947,"怖納噬草",1.2,6.0,1.8,2.1,"","怖納噬草"],[948,"原野水母",0.9,33.0,1.35,1.395,"","原野水母"],[949,"陸地水母",1.9,58.0,2.85,2.945,"","陸地水母"],[950,"毛崖蟹",1.3,79.0,1.95,2.6,"","毛崖蟹"],[951,"熱辣娃",0.3,3.0,0.45,0.525,"","熱辣娃"],[952,"狠辣椒",0.9,15.0,1.35,1.575,"","狠辣椒"],[953,"蟲滾泥",0.2,1.0,0.3,0.35,"","蟲滾泥"],[954,"蟲甲聖",0.3,3.5,0.45,0.525,"","蟲甲聖"],[955,"飄飄雛",0.2,1.5,0.3,0.35,"","飄飄雛"],[956,"超能豔鴕",1.9,90.0,2.85,3.325,"","超能豔鴕"],[957,"小鍛匠",0.4,8.9,0.6,0.62,"","小鍛匠"],[958,"巧鍛匠",0.7,59.1,1.05,1.085,"","巧鍛匠"],[959,"巨鍛匠",0.7,112.8,1.05,1.085,"","巨鍛匠"],[960,"海地鼠",1.2,1.8,1.8,1.86,"","海地鼠"],[961,"三海地鼠",1.2,5.4,1.8,1.86,"","三海地鼠"],[962,"下石鳥",1.5,42.9,2.25,2.625,"","下石鳥"],[963,"波普海豚",1.3,60.2,1.95,2.275,"","波普海豚"],[964,"海豚俠",1.3,60.2,1.95,2.275,"","海豚俠"],[965,"噗隆隆",1.0,35.0,1.5,1.75,"","噗隆隆"],[966,"普隆隆姆",1.8,120.0,2.7,3.15,"","普隆隆姆"],[967,"摩托蜥",1.6,63.0,2.4,2.48,"","摩托蜥"],[968,"拖拖蚓",2.5,310.0,3.75,5.0,"","拖拖蚓"],[969,"晶光芽",0.7,8.0,1.05,1.225,"","晶光芽"],[970,"晶光花",1.5,45.0,2.25,2.625,"","晶光花"],[971,"墓仔狗",0.6,35.0,0.9,0.93,"","墓仔狗"],[972,"墓揚犬",2.0,15.0,3.0,3.1,"","墓揚犬"],[973,"纏紅鶴",1.6,37.0,2.4,2.8,"","纏紅鶴"],[974,"走鯨",1.2,45.0,1.8,1.86,"","走鯨"],[975,"浩大鯨",4.5,700.0,6.75,6.975,"","浩大鯨"],[976,"輕身鱈",2.5,90.0,3.75,4.375,"","輕身鱈"],[977,"吃吼霸",12.0,220.0,18.0,21.0,"","吃吼霸"],[978,"米立龍",0.3,8.0,0.45,0.525,"","米立龍"],[979,"棄世猴",1.2,56.0,1.8,1.86,"","棄世猴"],[980,"土王",1.8,223.0,2.7,2.79,"","土王"],[981,"奇麒麟",3.2,160.0,4.8,6.4,"","奇麒麟"],[982,"土龍節節",3.6,39.2,5.4,5.58,"","土龍節節"],[983,"仆斬將軍",2.0,120.0,3.0,3.1,"","仆斬將軍"],[984,"雄偉牙",2.2,320.0,3.3,4.4,"","雄偉牙"],[985,"吼叫尾",1.2,8.0,1.8,1.86,"","吼叫尾"],[986,"猛惡菇",1.2,21.0,1.8,1.86,"","猛惡菇"],[987,"振翼髮",1.4,4.0,2.1,2.17,"","振翼髮"],[988,"爬地翅",3.2,92.0,4.8,4.96,"","爬地翅"],[989,"沙鐵皮",2.3,60.0,3.45,3.565,"","沙鐵皮"],[990,"鐵轍跡",0.9,240.0,1.35,1.8,"","鐵轍跡"],[991,"鐵包袱",0.6,11.0,0.9,0.93,"","鐵包袱"],[992,"鐵臂膀",1.8,380.7,2.7,2.79,"","鐵臂膀"],[993,"鐵脖頸",1.3,111.0,1.95,2.6,"","鐵脖頸"],[994,"鐵毒蛾",1.2,36.0,1.8,2.4,"","鐵毒蛾"],[995,"鐵荊棘",1.6,303.0,2.4,3.2,"","鐵荊棘"],[996,"涼脊龍",0.5,17.0,0.75,0.875,"","涼脊龍"],[997,"凍脊龍",0.8,30.0,1.2,1.4,"","凍脊龍"],[998,"戟脊龍",2.1,210.0,3.15,3.675,"","戟脊龍"],[999,"索財靈",0.1,0.1,0.15,0.155,"","索財靈"],[1000,"賽富豪",1.2,30.0,1.8,1.86,"","賽富豪"],[1001,"古簡蝸",1.5,74.2,2.25,2.325,"","古簡蝸"],[1002,"古劍豹",1.9,152.2,2.85,2.945,"","古劍豹"],[1003,"古鼎鹿",2.7,669.7,4.05,4.185,"","古鼎鹿"],[1004,"古玉魚",0.4,4.9,0.6,0.62,"","古玉魚"],[1005,"轟鳴月",2.0,380.0,3.0,3.1,"","轟鳴月"],[1006,"鐵武者",1.4,35.0,2.1,2.17,"","鐵武者"],[1007,"故勒頓",2.5,303.0,3.75,3.875,"","故勒頓"],[1008,"密勒頓",3.5,240.0,5.25,5.425,"","密勒頓"],[1009,"波盪水",3.5,280.0,5.25,5.425,"","波盪水"],[1010,"鐵斑葉",1.5,125.0,2.25,2.325,"","鐵斑葉"],[1011,"裹蜜蟲",0.4,4.4,0.6,0.62,"","裹蜜蟲"],[1012,"斯魔茶",0.1,1.1,0.15,0.155,"","斯魔茶"],[1013,"來悲粗茶",0.2,2.2,0.3,0.31,"","來悲粗茶"],[1014,"夠讚狗",1.8,92.2,2.7,2.79,"","夠讚狗"],[1015,"願增猿",1.0,12.2,1.5,1.55,"","願增猿"],[1016,"吉雉雞",1.4,30.1,2.1,2.17,"","吉雉雞"],[1017,"厄鬼椪",1.2,39.8,1.8,1.86,"","厄鬼椪"],[1018,"鋁鋼橋龍",2.0,60.0,3.0,3.1,"","鋁鋼橋龍"],[1019,"蜜集大蛇",1.8,93.0,2.7,2.79,"","蜜集大蛇"],[1020,"破空焰",3.5,590.0,5.25,5.425,"","破空焰"],[1021,"猛雷鼓",5.2,480.0,7.8,8.06,"","猛雷鼓"],[1022,"鐵磐岩",1.5,162.5,2.25,2.325,"","鐵磐岩"],[1023,"鐵頭殼",1.6,156.0,2.4,2.48,"","鐵頭殼"],[1024,"太樂巴戈斯",0.2,6.5,0.3,0.31,"","太樂巴戈斯"],[1025,"桃歹郎",0.3,0.3,0.45,0.465,"","桃歹郎"]];
+  const $ = (id) => document.getElementById(id);
+  const byName = new Map(DATA.map((r) => [r[1], r]));
+  const icon = (r) => `mon/${r[0]}${r[6]}.webp`;
+  const img = (r, s) => `<img src="${icon(r)}" width="${s}" height="${s}" style="width:${s}px;height:${s}px" alt="" decoding="async">`;
+  const no = (r) => `#${String(r[0]).padStart(4, "0")}`;
+
+  const num = (id) => { const v = parseFloat($(id).value); return Number.isFinite(v) ? v : NaN; };
+  const clampIv = (v) => Math.max(0, Math.min(15, Math.round(v || 0)));
+  function parts(r, h, w, iv, xxl) {
+    const [, , H, W, , XX] = r;
+    const wMax = W * (XX / H + 0.5);
+    return { h: Math.min(h / XX, 1) * 800, w: Math.min(w / wMax, 1) * 150, i: iv / 45 * 50, x: xxl ? 178 : 0, wMax };
+  }
+  const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function find() {
+    const q = $("mon").value.trim();
+    if (byName.has(q)) return byName.get(q);
+    const hit = q.length > 0 && DATA.find((r) => fold(r[1]).startsWith(fold(q)));
+    return hit || null;
+  }
+  const GENS = [[1, 151], [152, 251], [252, 386], [387, 493], [494, 649], [650, 721], [722, 809], [810, 905], [906, 1025]];
+  const KANA = [], BUCKET = new Map();
+  const choOf = (n) => BUCKET.get(baseName(n)) || KANA[0];
+  const baseName = (n) => (byName.get(n) || [])[7] || n;
+  const genOf = (dex) => GENS.findIndex(([a, b]) => dex >= a && dex <= b);
+  const SORTED = [...DATA].sort((x, y) => baseName(x[1]).localeCompare(baseName(y[1]), "zh-TW") || x[1].localeCompare(y[1], "zh-TW"));
+  { const per = Math.ceil(SORTED.length / 12), fc = (k) => baseName(SORTED[k][1])[0]; let i = 0;
+    while (i < SORTED.length) { let j = Math.min(SORTED.length, i + per); while (j < SORTED.length && fc(j) === fc(j - 1)) j++;
+      const key = fc(i) + "–" + fc(j - 1); KANA.push(key); for (let k = i; k < j; k++) BUCKET.set(baseName(SORTED[k][1]), key); i = j; } }
+  let pickMode = "gen", pickKey = 0;
+  function drawPicker() {
+    const cur = find();
+    const keys = pickMode === "gen" ? GENS.map((_, i) => `第${i + 1}世代`) : KANA;
+    $("pickchips").innerHTML = keys.map((k, i) => `<button type="button" data-k="${i}" aria-pressed="${i === pickKey}">${k}</button>`).join("");
+    const rows = pickMode === "gen" ? DATA.filter((r) => genOf(r[0]) === pickKey) : SORTED.filter((r) => choOf(r[1]) === KANA[pickKey]);
+    $("monlist").innerHTML = rows.map((r) => `<button type="button" data-n="${r[1]}" data-fx-key="${r[1]}" aria-current="${cur === r}" aria-pressed="${cur === r}">${img(r, 40)}<span><small>${no(r)}</small>${r[1]}</span></button>`).join("");
+    const on = $("monlist").querySelector('[aria-current="true"]');
+    $("monlist").scrollTop = on ? on.offsetTop - $("monlist").offsetTop - 40 : 0;
+  }
+  $("pickbtn").addEventListener("click", () => {
+    const open = $("picker").hidden;
+    $("picker").hidden = !open; $("pickbtn").setAttribute("aria-expanded", open);
+    if (open) { const cur = find(); if (cur) pickKey = pickMode === "gen" ? genOf(cur[0]) : KANA.indexOf(choOf(cur[1])); drawPicker(); }
+  });
+  document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+    pickMode = b.dataset.mode;
+    document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    const cur = find(); pickKey = cur ? (pickMode === "gen" ? genOf(cur[0]) : KANA.indexOf(choOf(cur[1]))) : 0;
+    drawPicker();
+  }));
+  $("pickchips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pickKey = +b.dataset.k; drawPicker(); });
+  $("monlist").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("mon").value = b.dataset.n; userTouchedXxl = false; calc(); addRecent(b.dataset.n);
+    $("monlist").querySelectorAll("button").forEach((x) => { x.setAttribute("aria-current", x === b); x.setAttribute("aria-pressed", x === b); });
+    const close = () => { $("picker").hidden = true; $("pickbtn").setAttribute("aria-expanded", false); $("h").focus(); $("h").select(); };
+    if (window.FX && !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(close, 280); else close();
+  });
+
+  let sug = [], sugAt = -1;
+  function hideSuggest() { sug = []; sugAt = -1; $("suggest").hidden = true; $("mon").setAttribute("aria-expanded", "false"); }
+  function drawSuggest() {
+    const q = $("mon").value.trim();
+    if (!q) return hideSuggest();
+    const fq = fold(q), head = DATA.filter((r) => fold(r[1]).startsWith(fq) || fold(baseName(r[1])).startsWith(fq));
+    sug = [...head, ...DATA.filter((r) => !head.includes(r) && fold(r[1]).includes(fq))].slice(0, 8);
+    if (!sug.length || (sug.length === 1 && sug[0][1] === q)) return hideSuggest();
+    sugAt = -1;
+    $("suggest").innerHTML = sug.map((r, i) => `<button type="button" role="option" data-i="${i}" aria-selected="false" tabindex="-1">${img(r, 36)}<span>${r[1]}</span><small>${no(r)}</small></button>`).join("");
+    $("suggest").hidden = false; $("mon").setAttribute("aria-expanded", "true");
+  }
+  function choose(r) { $("mon").value = r[1]; userTouchedXxl = false; hideSuggest(); calc(); addRecent(r[1]); }
+  $("suggest").addEventListener("pointerdown", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); choose(sug[+b.dataset.i]); });
+  $("mon").addEventListener("focus", () => $("mon").select());
+  $("mon").addEventListener("blur", () => setTimeout(hideSuggest, 120));
+  $("mon").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") return hideSuggest();
+    if (!sug.length) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      sugAt = (sugAt + (e.key === "ArrowDown" ? 1 : -1) + sug.length) % sug.length;
+      [...$("suggest").children].forEach((b, i) => b.setAttribute("aria-selected", String(i === sugAt)));
+    } else if (e.key === "Enter") { e.preventDefault(); choose(sug[Math.max(0, sugAt)]); }
+  });
+
+  let userTouchedXxl = false;
+  $("xxl").addEventListener("change", () => { userTouchedXxl = true; calc(); });
+  function calc() {
+    const r = find();
+    if (!r) { $("meta").textContent = "清單中沒有這個名稱。請輸入正式的中文名稱。"; return; }
+    const [dex, name, H, W, XL, XX] = r;
+    $("topick").href = PICK + "?mon=" + dex;
+    const h = num("h"), w = num("w");
+    const iv = clampIv(num("a")) + clampIv(num("d")) + clampIv(num("s"));
+    const canXxl = XX > XL + 1e-9;
+    if (!userTouchedXxl) $("xxl").checked = canXxl && h > XL;
+    $("xxlhint").textContent = canXxl ? `（${name}超過${XL}m就是XXL）` : `（${name}沒有XXL）`;
+    const wMax = W * (XX / H + 0.5);
+    $("meta").innerHTML = `${img(r, 44)}<span>${no(r)} ${name} · 身高滿分 <b>${XX}m</b> · 體重滿分 <b>${wMax.toFixed(2)}kg</b></span>`;
+    if (!Number.isFinite(h) || !Number.isFinite(w)) return;
+    const xxl = $("xxl").checked;
+    const p = parts(r, h, w, iv, xxl);
+    const lo = parts(r, Math.max(0, h - 0.005), Math.max(0, w - 0.005), iv, xxl), hi = parts(r, h + 0.005, w + 0.005, iv, xxl);
+    const T = (o) => o.h + o.w + o.i + o.x;
+    $("tot").innerHTML = `${Math.round(T(p)).toLocaleString("zh-TW")}<small>分</small>`;
+    const a = Math.floor(T(lo)), b = Math.ceil(T(hi));
+    $("range").textContent = a === b ? "" : `因畫面四捨五入，介於${a.toLocaleString("zh-TW")}～${b.toLocaleString("zh-TW")}分之間`;
+    const pct = (v) => `${(v / 1178 * 100).toFixed(2)}%`;
+    $("bh").style.width = pct(p.h); $("bw").style.width = pct(p.w); $("bi").style.width = pct(p.i); $("bx").style.width = pct(p.x);
+    $("ph").innerHTML = `${p.h.toFixed(1)} <small>/ 800</small>`;
+    $("pw").innerHTML = `${p.w.toFixed(1)} <small>/ 150</small>`;
+    $("pi").innerHTML = `${p.i.toFixed(1)} <small>/ 50</small>`;
+    $("px").innerHTML = `${p.x} <small>/ 178</small>`;
+    const lost = [["身高", 800 - p.h], ["體重", 150 - p.w], ["個體值", 50 - p.i]];
+    if (canXxl && !xxl) lost.push(["XXL加分", 178]);
+    lost.sort((x, y) => y[1] - x[1]);
+    const [k, v] = lost[0];
+    $("tip").textContent = v < 1 ? "幾乎滿分了。這隻寶可夢已經沒有可以再提升的地方。"
+      : `失分最多的是${k}：${v.toFixed(0)}分。${k === "身高" ? "找同種類中更大的個體是最快的方法。" : k === "XXL加分" ? "只要有一隻XXL就能一口氣補回這個差距。" : k === "體重" ? "身高相同時，較重的一方獲勝。" : "個體值最多只有50分，所以先看身高和體重。"}`;
+  }
+  ["mon", "h", "w", "a", "d", "s"].forEach((id) => $(id).addEventListener("input", (e) => { if (id === "mon" || id === "h") userTouchedXxl = false; if (id === "mon" && e.isTrusted !== false) drawSuggest(); calc(); }));
+  const LANG2 = (document.documentElement.lang || "ko").slice(0, 2);
+  const PICK = "/zh/pick/";
+  const QS = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(""); } })();
+  const norm = (t) => String(t).normalize("NFKC").normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}♀♂]/gu, "");
+  const REG = [["a", "\uc54c\ub85c\ub77c", "alolan", "alola", "アローラ", "阿羅拉"], ["g", "\uac00\ub77c\ub974", "galarian", "galar", "ガラル", "伽勒爾"], ["h", "\ud788\uc2a4\uc774", "hisuian", "hisui", "ヒスイ", "洗翠"], ["p", "\ud314\ub370\uc544", "paldean", "paldea", "パルデア", "帕底亞"]];
+  const regOf = (r) => (icon(r).match(/-([aghp])\.webp$/) || [])[1] || "";
+  const byDex = (dex, reg) => DATA.find((r) => r[0] === dex && regOf(r) === (reg || "")) || (reg ? null : DATA.find((r) => r[0] === dex)) || null;
+  function monLocal(q) {
+    const t = q.trim().replace(/^#/, "");
+    if (/^\d{1,4}$/.test(t)) return byDex(+t);
+    if (byName.has(q.trim())) return byName.get(q.trim());
+    const n = norm(q); if (!n) return null;
+    return DATA.find((r) => norm(r[1]) === n) || null;
+  }
+  function monAlt(q, names) {
+    let n = norm(q), reg = "";
+    for (const [k, ...pre] of REG) { const ps = pre.map(norm), p = ps.find((x) => n.startsWith(x) && n.length > x.length); if (p) { reg = k; n = n.slice(p.length); break; } const t = ps.flatMap((x) => ["de" + x, "d" + x]).find((x) => n.endsWith(x) && n.length > x.length); if (t) { reg = k; n = n.slice(0, -t.length); break; } }
+    const find1 = (m) => { for (const dex in names) if (names[dex].some((x) => norm(x) === m)) return +dex; return 0; };
+    let dex = find1(n);
+    if (!dex && reg) { reg = ""; dex = find1(norm(q)); }
+    return dex ? byDex(dex, reg) : null;
+  }
+  function setMon(r) {
+    if (!r) return;
+    $("mon").value = r[1];
+    if (!QS.get("h")) $("h").value = "";
+    if (!QS.get("w")) $("w").value = "";
+    calc();
+    const x = QS.get("xxl");
+    if (x !== null && x !== "") { $("xxl").checked = x === "1" || x === "true"; userTouchedXxl = true; calc(); }
+  }
+  if (QS.get("mon")) {
+    const q = QS.get("mon"), r = monLocal(q);
+    if (r) setMon(r);
+    else if (!/^[#\d\s]*$/.test(q)) fetch("names.json").then((x) => x.json()).then((names) => setMon(monAlt(q, names))).catch(() => {});
+  }
+  calc();
+  const RKEY = "showcase-" + (document.documentElement.lang || "ko");
+  function drawRecent() {
+    if (!window.FX) return;
+    const rows = FX.recent.list(RKEY).map((n) => byName.get(n)).filter(Boolean);
+    $("recent").hidden = !rows.length; if (!rows.length) return;
+    $("recent").innerHTML = `<span class="rlab">最近</span>` + rows.map((r) => `<button type="button" data-n="${r[1]}">${img(r, 32)}${r[1]}</button>`).join("");
+  }
+  function addRecent(n) { if (!window.FX || !byName.has(n)) return; FX.recent.add(RKEY, n, 6); drawRecent(); }
+  $("recent").addEventListener("click", (e) => { const b = e.target.closest("button[data-n]"); if (!b) return; const r = byName.get(b.dataset.n); if (r) choose(r); });
+  window.addEventListener("load", () => { drawRecent(); if (/^#s=/.test(location.hash)) setTimeout(hideSuggest, 400); });
+</script>
+<script src="/fx/fx.js" defer></script>
+
+<script data-goatcounter="https://shinypokemongo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

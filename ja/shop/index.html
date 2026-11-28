@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/shop/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/shop/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/shop/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/shop/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/shop/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/shop/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/shop/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/shop/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/shop/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ショップボックス計算機 · 色違いコレクター", "description": "ポケモンGOのショップボックス計算機。まとめ買いと比べた本当の割引率、レイド1回あたりの値段、アイテムごとの過去最安がわかります。", "url": "https://shinypokemongo.github.io/ja/shop/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOのショップボックスの割引率はそのまま信じていいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ショップで線を引いて表示される元の価格は、中身を1個ずつ買ったときの値段です。でもプレミアムバトルパスは3枚セットなら1枚83コインなので、まとめ買いと比べた本当の割引はもっと小さくなります。"}}, {"@type": "Question", "name": "この計算機には何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ボックスの価格（コイン）と、中身のアイテム・個数を入れるだけです。本当の割引率、レイド1回の値段、これまでで一番安かった時との比較が出ます。払った金額ともらったコインを入れると、ボックスの値段を実際の金額でも表示します。"}}, {"@type": "Question", "name": "レイドパスと一緒に入っているほかのアイテムはどう計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "初期設定ではレイドパスだけを計算し、ふかそうち・ほしのかけらなどほかのアイテムは0コイン（おまけ）として扱います。「ほかのアイテムも価値に含める」にチェックすると、ほかのアイテムも価値に数えます。ハイパーボール・わざマシンのようにショップで単品販売されていないアイテムは0コインで計算します。"}}, {"@type": "Question", "name": "通常価格と過去最安はどんな基準ですか？", "acceptedAnswer": {"@type": "Answer", "text": "通常価格は2026年10月10日の韓国のゲーム内ショップ・Web Storeの画面が基準で、単品・まとめ買いのうち最も安い値です。過去最安は2023年4月（リモートレイドパス値上げ）以降のショップボックスで、ボックス価格 ÷ そのアイテムの個数が最も低かった値で、日付の残っている実際の画面キャプチャとイベント記録だけを使います。ショップのボックスはアカウント・日付・地域によって異なる場合があります。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>ショップボックス計算機 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -167,7 +173,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">ショップ</span><nav class="lang" aria-label="Language"><a href="/shop/" hreflang="ko" lang="ko">한국어</a><a href="/en/shop/" hreflang="en" lang="en">English</a><a href="/ja/shop/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">ショップ</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/shop/" hreflang="ko" lang="ko">한국어</a><a href="/en/shop/" hreflang="en" lang="en">English</a><a href="/ja/shop/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/shop/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/shop/" hreflang="es" lang="es">Español</a><a href="/pt/shop/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/shop/" hreflang="fr" lang="fr">Français</a><a href="/de/shop/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>ショップボックス計算機</h1>
   </header>
 

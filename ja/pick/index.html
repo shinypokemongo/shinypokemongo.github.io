@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/pick/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/pick/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/pick/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/pick/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/pick/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/pick/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/pick/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/pick/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/pick/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "どれを育てる？ · 色違いコレクター", "description": "ポケモンGOの個体値比較。同じポケモンのどれをレイド・GOバトルリーグ用に育てるか、必要なほしのすなと一緒にわかります。", "url": "https://shinypokemongo.github.io/ja/pick/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "この個体値比較ツールには何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンを選び、持っている個体ごとにこうげき・ぼうぎょ・HPの個体値（0〜15）を入れます。CPまで入れると今のレベルを割り出して目標レベルまでのほしのすなを計算し、空欄ならレベル20と仮定します。"}}, {"@type": "Question", "name": "レイドで使う個体はどうやって比べますか？", "acceptedAnswer": {"@type": "Answer", "text": "同じポケモンなので技は同じとみなし、目標レベルでのこうげき・ぼうぎょ・HPだけを比べます。大人数のレイドはこうげきを重く見て、少人数・ソロは長く耐える力も一緒に見ます。シャドウポケモンは与えるダメージ1.2倍、受けるダメージ1.2倍で計算します。"}}, {"@type": "Question", "name": "GOバトルリーグの個体値順位はどうやって計算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "CP上限の中でいちばん高いレベルに合わせたときのこうげき×ぼうぎょ×HP（ステータス積）で比べます。順位は同じポケモンの個体値4,096通りの中で何位かです。CMPと特定の相手とのブレイクポイントは反映していません。"}}, {"@type": "Question", "name": "性能がほぼ同じときはどちらを選びますか？", "acceptedAnswer": {"@type": "Answer", "text": "性能差が1%以内なら、ほしのすなが少なくて済む方（キラ、すでに育てた個体）を選びます。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>どれを育てる？ · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +196,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">個体値比較</span><nav class="lang" aria-label="Language"><a href="/pick/" hreflang="ko" lang="ko">한국어</a><a href="/en/pick/" hreflang="en" lang="en">English</a><a href="/ja/pick/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">個体値比較</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/pick/" hreflang="ko" lang="ko">한국어</a><a href="/en/pick/" hreflang="en" lang="en">English</a><a href="/ja/pick/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/pick/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/pick/" hreflang="es" lang="es">Español</a><a href="/pt/pick/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/pick/" hreflang="fr" lang="fr">Français</a><a href="/de/pick/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>どれを育てる？ 同じポケモンの個体値比較</h1>
   </header>
 

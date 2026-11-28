@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/pick/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/pick/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/pick/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/pick/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/pick/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/pick/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/pick/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/pick/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/pick/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Which to Power Up? · Shiny Collector Tools", "description": "Pokémon GO IV comparison: pick which of the same Pokémon to power up for raids or GO Battle League, with the Stardust needed.", "url": "https://shinypokemongo.github.io/en/pick/", "inLanguage": "en", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I enter in this IV comparison tool?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a Pokémon, then enter the Attack, Defense and HP IVs (0–15) of each one you have. Add the CP too and it works out the current level to give the Stardust needed to the target level; left blank, level 20 is assumed."}}, {"@type": "Question", "name": "How does it compare Pokémon for raids?", "acceptedAnswer": {"@type": "Answer", "text": "Since it is the same Pokémon, moves are assumed to be the same; only Attack, Defense and HP at the target level are compared. In big-group raids Attack is weighted heavily, and for small groups and solo, staying power counts too. Shadow Pokémon are calculated as dealing 1.2× damage and taking 1.2× damage."}}, {"@type": "Question", "name": "How is the GO Battle League IV rank calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It compares Attack × Defense × HP (stat product) at the highest level under the CP cap. The rank is its place among all 4,096 IV combinations of the same Pokémon. CMP and breakpoints against specific opponents are not reflected."}}, {"@type": "Question", "name": "Which one does it pick when they are about the same?", "acceptedAnswer": {"@type": "Answer", "text": "If the difference is within 1%, it picks the one that needs less Stardust (Lucky, or already powered up)."}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>Which to Power Up? · Shiny Collector Tools</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -190,7 +196,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/en/">Pokémon GO <b>Shiny Collector</b> Tools</a><span class="here">IV compare</span><nav class="lang" aria-label="Language"><a href="/pick/" hreflang="ko" lang="ko">한국어</a><a href="/en/pick/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/pick/" hreflang="ja" lang="ja">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/en/">Pokémon GO <b>Shiny Collector</b> Tools</a><span class="here">IV compare</span><details class="lang langmenu"><summary aria-label="Language">English</summary><nav><a href="/pick/" hreflang="ko" lang="ko">한국어</a><a href="/en/pick/" hreflang="en" lang="en" aria-current="page">English</a><a href="/ja/pick/" hreflang="ja" lang="ja">日本語</a><a href="/zh/pick/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/pick/" hreflang="es" lang="es">Español</a><a href="/pt/pick/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/pick/" hreflang="fr" lang="fr">Français</a><a href="/de/pick/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>Which one to power up? Compare IVs of the same Pokémon</h1>
   </header>
 

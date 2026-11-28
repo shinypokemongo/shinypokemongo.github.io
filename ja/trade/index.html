@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/trade/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/trade/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/trade/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/trade/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/trade/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/trade/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/trade/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/trade/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/trade/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ポケモン交換リストメーカー · 色違いコレクター", "description": "ポケモンGOの交換リスト画像を作るツール。「ほしい」「あげられる」の色違い・コスチュームを選び、背景やレガシー技を付けて1枚の画像で保存できます。", "url": "https://shinypokemongo.github.io/ja/trade/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOの交換リスト画像はどうやって作りますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のリストでポケモンをタップすると、カードの「ほしい」か「あげられる」に入ります。色違い・コスチュームを選び、背景つきの個体は背景も付けて、レガシー技をマスの下に書いてから「画像で保存」を押すと1枚の画像になります。1枚に入るのは96マスまでです。"}}, {"@type": "Question", "name": "作った交換リストはどこに保存されますか？", "acceptedAnswer": {"@type": "Answer", "text": "作ったリストはこのブラウザだけに保存され、サーバーには送られません。ほかの端末では最初から作り直す必要があります。"}}, {"@type": "Question", "name": "リストにある色違いはすべてゲームに実装済みですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。ここにある色違いはゲームファイルに絵が入っているものすべてです。絵はイベントの数週間前に先に入ることもあり、入っているだけでまだ出ていないものもあります。"}}, {"@type": "Question", "name": "背景に付く緑の表示はどういう意味ですか？", "acceptedAnswer": {"@type": "Answer", "text": "そのポケモンがその背景で出た記録があるという意味です。記録は図鑑番号だけなので、コスチュームには同じく表示し、ガラル・アローラなどの別の姿やアーマード・APEXなどのフォルムには表示しません。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>ポケモン交換リストメーカー · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,7 +169,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">交換</span><nav class="lang" aria-label="Language"><a href="/trade/" hreflang="ko" lang="ko">한국어</a><a href="/en/trade/" hreflang="en" lang="en">English</a><a href="/ja/trade/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">交換</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/trade/" hreflang="ko" lang="ko">한국어</a><a href="/en/trade/" hreflang="en" lang="en">English</a><a href="/ja/trade/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/trade/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/trade/" hreflang="es" lang="es">Español</a><a href="/pt/trade/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/trade/" hreflang="fr" lang="fr">Français</a><a href="/de/trade/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>ポケモン交換リストを作る</h1>
   </header>
 

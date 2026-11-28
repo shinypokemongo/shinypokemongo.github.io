@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/powerup/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/powerup/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/powerup/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/powerup/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/powerup/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/powerup/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/powerup/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/powerup/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/powerup/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "強化コスト計算機 · 色違いコレクター", "description": "ポケモンGOの強化コスト計算機。強化ボタンの数字だけで、目標レベルまでのほしのすな・アメ・アメXLがわかります。シャドウ・ライト・キラにも対応。", "url": "https://shinypokemongo.github.io/ja/powerup/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ポケモンGOの強化コストは何で決まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "CPではなくレベルで決まります。同じCP 1500でも種類によってコストが違います。1回の強化でレベルが0.5上がり、同じコストが4回（2レベル分）続いてから次の段階に移ります。"}}, {"@type": "Question", "name": "レベルがわからないとき、この計算機には何を入れればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "強化ボタンに書かれたほしのすなの数字を選ぶだけです。ボタンの数字だけでレベルを2レベル以内にしぼれ、正確なレベルがわからなければ結果を範囲で表示します。目標レベルか強化回数を決めると、必要なほしのすな・アメ・アメXLが出ます。"}}, {"@type": "Question", "name": "レベル40から50まで強化するにはほしのすながどれだけ必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "レベル1から40までがほしのすな約27万、40から50までが25万です。最後の10レベルがそれまで全部とほぼ同じです。40からはアメの代わりにアメXLが296個必要です。"}}, {"@type": "Question", "name": "キラ・シャドウ・ライトポケモンは強化コストがどれだけ違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "キラポケモンはほしのすなが半分で、アメはそのままです。シャドウはほしのすな・アメとも1.2倍、ライトにすると0.9倍。ライトポケモンがキラにもなると0.45倍で一番安くなります。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>強化コスト計算機 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +180,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">強化</span><nav class="lang" aria-label="Language"><a href="/powerup/" hreflang="ko" lang="ko">한국어</a><a href="/en/powerup/" hreflang="en" lang="en">English</a><a href="/ja/powerup/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">強化</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/powerup/" hreflang="ko" lang="ko">한국어</a><a href="/en/powerup/" hreflang="en" lang="en">English</a><a href="/ja/powerup/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/powerup/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/powerup/" hreflang="es" lang="es">Español</a><a href="/pt/powerup/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/powerup/" hreflang="fr" lang="fr">Français</a><a href="/de/powerup/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>強化コスト計算機</h1>
   </header>
 

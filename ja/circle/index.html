@@ -9,6 +9,11 @@
 <link rel="alternate" hreflang="ko" href="https://shinypokemongo.github.io/circle/">
 <link rel="alternate" hreflang="en" href="https://shinypokemongo.github.io/en/circle/">
 <link rel="alternate" hreflang="ja" href="https://shinypokemongo.github.io/ja/circle/">
+<link rel="alternate" hreflang="zh" href="https://shinypokemongo.github.io/zh/circle/">
+<link rel="alternate" hreflang="es" href="https://shinypokemongo.github.io/es/circle/">
+<link rel="alternate" hreflang="pt" href="https://shinypokemongo.github.io/pt/circle/">
+<link rel="alternate" hreflang="fr" href="https://shinypokemongo.github.io/fr/circle/">
+<link rel="alternate" hreflang="de" href="https://shinypokemongo.github.io/de/circle/">
 <link rel="alternate" hreflang="x-default" href="https://shinypokemongo.github.io/circle/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shiny Collector Tools">
@@ -27,6 +32,7 @@
 <meta name="theme-color" content="#0F0D1C">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "サークル固定スロー練習 · 色違いコレクター", "description": "ポケモンGOのサークル固定スローをブラウザで練習。サークルを止めて、暴れるのを待ち、Nice・Great・Excellentを連続で決めましょう。", "url": "https://shinypokemongo.github.io/ja/circle/", "inLanguage": "ja", "applicationCategory": "GameApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@type": "WebSite", "name": "Shiny Collector Tools", "url": "https://shinypokemongo.github.io/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "サークル固定とは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "サークルを好きな大きさで止めておき、ポケモンが暴れているすきに投げて、毎回同じ大きさに当てる方法です。ボールを押しているだけでサークルが縮み、好きな大きさで指を離すと、サークルは見えなくてもその大きさのまま残ります。"}}, {"@type": "Question", "name": "サークル固定ではいつボールを投げますか？", "acceptedAnswer": {"@type": "Answer", "text": "暴れる動きが終わる1秒前に投げます。ボールが飛ぶのに1秒ほどかかるので、動きが終わったのを見てから投げると遅れます。投げる瞬間ではなく、届く瞬間にポケモンがじっとしている必要があります。"}}, {"@type": "Question", "name": "この練習ツールはどう使いますか？", "acceptedAnswer": {"@type": "Answer", "text": "下のボールを長押ししてサークルを縮めて指を離し、ポケモンが暴れ始めたらボールをつかんで、終わる1秒前に投げます。Niceから始めて3回連続で成功すると次の段階に上がります。通常・シャドウ、短い動き0.8秒・長い動き1.8秒を選んで練習でき、連続記録は暴れている間に投げたものだけ数えます。"}}, {"@type": "Question", "name": "実際のゲームと違うところはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ポケモンごとに暴れる動きの長さと形が違います。シャドウポケモンはずっとよく暴れます。ここでは通常・シャドウ、短い動き・長い動きだけで練習するので、ゲームでは捕まえたいポケモンの動きがどう終わるかを先に1〜2回見てください。カーブボールは入れていません。"}}]}</script>
+<style id="langmenu">details.lang.langmenu{margin-left:auto;position:relative;display:block;letter-spacing:0}details.lang.langmenu>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);color:var(--text,#F1EEFA);font-size:12.5px;font-weight:600}details.lang.langmenu>summary::-webkit-details-marker{display:none}details.lang.langmenu>summary::after{content:"▾";font-size:11px;opacity:.7}details.lang.langmenu>nav{position:absolute;right:0;top:calc(100% + 6px);z-index:50;display:grid;gap:2px;min-width:150px;padding:6px;border-radius:12px;border:1px solid var(--line,#34305A);background:var(--surface,#1A1830);box-shadow:0 12px 30px -10px rgba(0,0,0,.55)}details.lang.langmenu>nav a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:0;background:none;color:var(--text,#F1EEFA);text-decoration:none;font-size:14px;white-space:nowrap}details.lang.langmenu>nav a[aria-current]{background:var(--surface-2,rgba(127,127,127,.18));font-weight:700}</style>
 <title>サークル固定スロー練習 · 色違いコレクター</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +162,7 @@
 
 <div class="wrap">
   <header>
-    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">サークル固定</span><nav class="lang" aria-label="Language"><a href="/circle/" hreflang="ko" lang="ko">한국어</a><a href="/en/circle/" hreflang="en" lang="en">English</a><a href="/ja/circle/" hreflang="ja" lang="ja" aria-current="page">日本語</a></nav></div>
+    <div class="brand"><a class="home" href="/ja/">ポケモンGO <b>色違いコレクター</b> ツール</a><span class="here">サークル固定</span><details class="lang langmenu"><summary aria-label="Language">日本語</summary><nav><a href="/circle/" hreflang="ko" lang="ko">한국어</a><a href="/en/circle/" hreflang="en" lang="en">English</a><a href="/ja/circle/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="/zh/circle/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="/es/circle/" hreflang="es" lang="es">Español</a><a href="/pt/circle/" hreflang="pt-BR" lang="pt-BR">Português</a><a href="/fr/circle/" hreflang="fr" lang="fr">Français</a><a href="/de/circle/" hreflang="de" lang="de">Deutsch</a></nav></details></div>
     <h1>サークル固定スロー練習</h1>
   </header>
 
